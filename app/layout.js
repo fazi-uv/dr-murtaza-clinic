@@ -1,4 +1,5 @@
 import "./globals.css";
+export const viewport={width:"device-width",initialScale:1,viewportFit:"cover"};
 export const metadata = {
   title: "Dr. Murtaza Clinic | Homeopathic Clinic in White Rock, BC",
   description: "Dr. Murtaza Clinic, 15388 24 Ave, White Rock, BC. Book a 30-minute homeopathic consultation, in-person or online. Care, Heal, Inspire.",
