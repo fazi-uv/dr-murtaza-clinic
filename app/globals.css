@@ -10,7 +10,7 @@ body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);backgrou
 @keyframes flowA{from{transform:translate(-8vw,-3vh) rotate(0deg) scale(.96)}to{transform:translate(25vw,7vh) rotate(40deg) scale(1.14)}}
 @keyframes flowB{from{transform:translate(8vw,4vh) rotate(0deg) scale(1.1)}to{transform:translate(-24vw,-6vh) rotate(-40deg) scale(.96)}}
 @media(prefers-reduced-motion:reduce){.blob,.phone:before,.phone:after,.chatOverlay:before,.chatOverlay:after{animation:none!important}}
-.phone{position:relative;width:100%;max-width:580px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 14px 20px;overflow:hidden;background:radial-gradient(600px 500px at 110% 0%,rgba(186,232,116,.98),transparent 60%),radial-gradient(550px 500px at -10% 20%,rgba(96,196,162,.92),transparent 60%),radial-gradient(550px 520px at 110% 46%,rgba(150,222,182,.95),transparent 60%),radial-gradient(550px 520px at -10% 72%,rgba(198,234,146,.95),transparent 60%),radial-gradient(550px 500px at 110% 98%,rgba(92,188,154,.92),transparent 60%),linear-gradient(165deg,#d7ead3,#aecfb4 48%,#c9e2c6)}
+.phone{position:relative;width:100%;max-width:580px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 14px 20px;overflow-x:clip;overflow-y:visible;background:radial-gradient(600px 500px at 110% 0%,rgba(186,232,116,.98),transparent 60%),radial-gradient(550px 500px at -10% 20%,rgba(96,196,162,.92),transparent 60%),radial-gradient(550px 520px at 110% 46%,rgba(150,222,182,.95),transparent 60%),radial-gradient(550px 520px at -10% 72%,rgba(198,234,146,.95),transparent 60%),radial-gradient(550px 500px at 110% 98%,rgba(92,188,154,.92),transparent 60%),linear-gradient(165deg,#d7ead3,#aecfb4 48%,#c9e2c6)}
 .phone:before,.phone:after{content:"";position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(420px 320px at 20% 15%,rgba(120,220,90,.55),transparent 65%),radial-gradient(420px 320px at 85% 55%,rgba(40,190,140,.5),transparent 65%);animation:washA 13s ease-in-out infinite alternate}
 .phone:after{background:radial-gradient(380px 300px at 80% 25%,rgba(190,235,110,.5),transparent 65%),radial-gradient(380px 300px at 15% 80%,rgba(70,200,160,.45),transparent 65%);animation:washB 17s ease-in-out infinite alternate}
 @keyframes washA{from{transform:translateX(-12%) rotate(-3deg)}to{transform:translateX(12%) rotate(3deg)}}
@@ -22,7 +22,7 @@ body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);backgrou
 .card{margin-top:16px;padding:24px 19px;border-radius:32px}
 .card h2,.section h2{font-size:32px;line-height:1.06;letter-spacing:-.03em;margin:14px 0 12px}
 .lede{font-size:15.5px;line-height:1.72;color:var(--muted);margin:0}
-.topbar{display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 8px 8px 13px;border-radius:999px}
+.phone>.topbar{position:sticky;top:calc(10px + env(safe-area-inset-top));z-index:60;display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 8px 8px 13px;border-radius:999px}
 .leaf{width:36px;height:36px;flex:0 0 36px;border-radius:50% 6px 50% 6px;background:var(--dark);color:#b7e06e;display:grid;place-items:center;font-size:16px}
 .brand{font-size:15.5px;font-weight:800;letter-spacing:-.02em;line-height:1.15}.brand small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-top:2px}
 .bookBtn{margin-left:auto;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--dark);color:#fff;font:800 13px Manrope,system-ui,sans-serif;cursor:pointer}
