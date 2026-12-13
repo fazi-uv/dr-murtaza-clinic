@@ -9,7 +9,7 @@ body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);backgrou
 .b3{width:58vmax;height:58vmax;background:radial-gradient(circle,rgba(176,226,104,.46),transparent 65%);bottom:-25%;left:10%;animation:flowA 21s ease-in-out infinite alternate-reverse}
 @keyframes flowA{from{transform:translate(-8vw,-3vh) rotate(0deg) scale(.96)}to{transform:translate(25vw,7vh) rotate(40deg) scale(1.14)}}
 @keyframes flowB{from{transform:translate(8vw,4vh) rotate(0deg) scale(1.1)}to{transform:translate(-24vw,-6vh) rotate(-40deg) scale(.96)}}
-@media(prefers-reduced-motion:reduce){.blob,.phone:before,.phone:after{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.blob,.phone:before,.phone:after,.chatOverlay:before,.chatOverlay:after{animation:none!important}}
 .phone{position:relative;width:100%;max-width:580px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 14px 20px;overflow:hidden;background:radial-gradient(600px 500px at 110% 0%,rgba(186,232,116,.98),transparent 60%),radial-gradient(550px 500px at -10% 20%,rgba(96,196,162,.92),transparent 60%),radial-gradient(550px 520px at 110% 46%,rgba(150,222,182,.95),transparent 60%),radial-gradient(550px 520px at -10% 72%,rgba(198,234,146,.95),transparent 60%),radial-gradient(550px 500px at 110% 98%,rgba(92,188,154,.92),transparent 60%),linear-gradient(165deg,#d7ead3,#aecfb4 48%,#c9e2c6)}
 .phone:before,.phone:after{content:"";position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(420px 320px at 20% 15%,rgba(120,220,90,.55),transparent 65%),radial-gradient(420px 320px at 85% 55%,rgba(40,190,140,.5),transparent 65%);animation:washA 13s ease-in-out infinite alternate}
 .phone:after{background:radial-gradient(380px 300px at 80% 25%,rgba(190,235,110,.5),transparent 65%),radial-gradient(380px 300px at 15% 80%,rgba(70,200,160,.45),transparent 65%);animation:washB 17s ease-in-out infinite alternate}
@@ -39,10 +39,10 @@ body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);backgrou
 .chip small{display:block;font-size:11px;font-weight:800;color:#4c5f52}.chip b{font-size:16.5px;letter-spacing:-.02em}
 .chipA{right:10px;top:34px}.chipB{left:10px;bottom:18px}
 .productSpot{position:relative;margin-top:14px;padding:18px 18px 16px;border-radius:26px}
-.bottleWrap{position:absolute;z-index:3;right:18px;top:-136px;width:84px;pointer-events:none}
-.bottleWrap img{width:84px;height:auto;display:block;filter:drop-shadow(0 16px 14px rgba(12,28,18,.35))}
+.bottleWrap{position:absolute;z-index:3;right:18px;top:-116px;width:72px;pointer-events:none}
+.bottleWrap img{width:72px;height:auto;display:block;filter:drop-shadow(0 16px 14px rgba(12,28,18,.35))}
 .bottleLabel{position:absolute;top:62%;left:6%;right:6%;text-align:center;color:#24402a}.bottleLabel i{color:var(--accent);font-style:normal;font-size:14px}.bottleLabel b{display:block;font-size:7px;font-weight:800;letter-spacing:.05em}.bottleLabel span{font-size:11px;font-weight:800;letter-spacing:.18em}
-.productCopy{padding-right:100px;min-height:80px}.productCopy small{font-size:10.5px;font-weight:800;letter-spacing:.15em;color:var(--accent)}.productCopy h3{font-size:23px;letter-spacing:-.025em;margin:6px 0 5px}.productCopy p{margin:0;font-size:13px;font-weight:700;color:var(--muted)}
+.productCopy{padding-right:86px;min-height:80px}.productCopy small{font-size:10.5px;font-weight:800;letter-spacing:.15em;color:var(--accent)}.productCopy h3{font-size:23px;letter-spacing:-.025em;margin:6px 0 5px}.productCopy p{margin:0;font-size:13px;font-weight:700;color:var(--muted)}
 .addBtn{min-height:54px;margin-top:14px;border:0;background:var(--dark);color:#fff;font-size:15px}.addBtn:active{transform:scale(.985)}
 .cartRow{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:10px 12px 10px 16px;border-radius:18px;background:rgba(255,255,255,.55);font-size:13.5px;font-weight:800}.cartRow small{display:block;font-size:11.5px;color:#46594d;font-weight:600}
 .qty{display:flex;align-items:center;gap:10px}.qty button{width:38px;height:38px;border-radius:50%;border:1px solid var(--stroke);background:#fff;font-size:18px;cursor:pointer}
@@ -74,30 +74,34 @@ fieldset{border:0;padding:0;margin:0}legend{font-size:13px;font-weight:800;margi
 .botBubble{max-width:88%;margin-top:18px;padding:13px 15px;border-radius:20px;border-bottom-left-radius:7px;font-size:14px;line-height:1.65}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips button{min-height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--stroke);background:var(--glass-soft);font:800 13px Manrope,system-ui,sans-serif;cursor:pointer}.chips button.dark{background:var(--dark);color:#fff}
 .footnote{font-size:12px;line-height:1.6;color:var(--muted);margin:13px 0 0}
-.contact{margin-top:16px;border-radius:32px;padding:12px;position:relative;overflow:hidden;color:#fff;background:url('/bottles.jpg') center/cover}
-.contactInner{position:relative;padding:28px 20px;border-radius:24px;background:linear-gradient(150deg,rgba(20,38,26,.58),rgba(20,38,26,.38));border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(18px)}
+.contact{margin-top:16px;border-radius:32px;padding:12px;position:relative;overflow:hidden;isolation:isolate;color:#fff;background:#16241b}
+.contact:before{content:"";position:absolute;inset:-28px;z-index:-1;background:url('/bottles.jpg') center/cover;filter:blur(22px) saturate(135%) brightness(.82);transform:scale(1.08)}
+.contactInner{position:relative;padding:28px 20px;border-radius:24px;background:linear-gradient(150deg,rgba(20,38,26,.62),rgba(20,38,26,.42));border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%)}
 .contact h2{font-size:30px;line-height:1.08;margin:0 0 20px}.contact h2 span{color:#c4e884}
 .contact dl{margin:0}.contact .row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid rgba(255,255,255,.32);font-size:14px}
 .contact dt{font-weight:700;opacity:.65}.contact dd{font-weight:800;text-align:right;line-height:1.55;margin:0}.contact a{color:#fff}
-.callBtn{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:18px;border-radius:999px;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(255,255,255,.82));color:var(--dark);font-weight:800;text-decoration:none}
+.callBtn{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:18px;border-radius:999px;background:linear-gradient(145deg,rgba(22,36,27,.88),rgba(38,66,44,.78));border:1px solid rgba(196,232,132,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 14px 30px rgba(8,20,12,.35);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);color:#f2f8e8;font-weight:800;text-decoration:none}
 .foot{margin-top:16px;padding:19px 20px;border-radius:26px;display:flex;justify-content:space-between;gap:14px;font-size:12.5px;line-height:1.6}.foot b{font-size:13.5px}.foot .r{text-align:right}
 /* Full page chat */
-.chatOverlay{position:fixed;inset:0;height:100dvh;z-index:300;display:flex;background:linear-gradient(170deg,rgba(18,38,28,.55),rgba(14,30,22,.7)),url('/clinic.jpg') center/cover}
-.chat{margin:auto;width:min(680px,100%);height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-.chatHead{display:flex;gap:12px;align-items:center;padding:calc(16px + env(safe-area-inset-top)) 18px 14px}
+.chatOverlay{position:fixed;inset:0;height:100dvh;max-height:100dvh;z-index:300;display:flex;overflow:hidden;overscroll-behavior:none;touch-action:none;isolation:isolate;background:radial-gradient(620px 520px at 110% 0%,rgba(186,232,116,.95),transparent 62%),radial-gradient(560px 520px at -12% 28%,rgba(96,196,162,.9),transparent 62%),radial-gradient(560px 540px at 112% 78%,rgba(150,222,182,.92),transparent 62%),linear-gradient(165deg,#dcefd6,#b7d8ba 48%,#cfe6ca)}
+.chatOverlay:before,.chatOverlay:after{content:"";position:absolute;inset:-22%;z-index:-1;pointer-events:none;filter:blur(6px)}
+.chatOverlay:before{background:radial-gradient(430px 330px at 18% 16%,rgba(120,220,90,.58),transparent 66%),radial-gradient(430px 330px at 86% 58%,rgba(40,190,140,.52),transparent 66%);animation:washA 13s ease-in-out infinite alternate}
+.chatOverlay:after{background:radial-gradient(390px 310px at 82% 22%,rgba(205,240,125,.55),transparent 66%),radial-gradient(390px 310px at 14% 84%,rgba(70,200,160,.48),transparent 66%);animation:washB 17s ease-in-out infinite alternate}
+.chat{position:relative;margin:auto;width:min(680px,100%);height:100%;max-height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(150deg,rgba(255,255,255,.58),rgba(244,251,238,.34) 55%,rgba(255,255,255,.46))}
+.chatHead{flex:0 0 auto;display:flex;gap:12px;align-items:center;padding:calc(16px + env(safe-area-inset-top)) 18px 14px}
 .chatHead img{width:54px;height:54px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.9)}
 .chatHead b{font-size:23px}.chatHead small{display:block;color:var(--muted);font-weight:700}
 .chatHead button{margin-left:auto;border:1px solid var(--stroke);background:var(--glass-strong);width:46px;height:46px;border-radius:50%;font-size:18px;cursor:pointer}
-.progressWrap{padding:14px 20px 2px;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.progressWrap{flex:0 0 auto;padding:14px 20px 2px;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .progress{height:5px;border-radius:99px;background:rgba(127,145,132,.28);margin-top:7px;overflow:hidden}.progress i{display:block;height:100%;background:var(--accent);transition:width .3s}
-.slots{margin:14px 16px 0;padding:16px;border-radius:22px}.slots h3{margin:0 0 4px;font-size:14.5px}.slots p{margin:0 0 12px;font-size:12px;color:var(--muted)}
-.msgs{flex:1;overflow-y:auto;padding:20px 18px 24px;display:flex;flex-direction:column;gap:9px}
+.slots{flex:0 1 auto;max-height:44dvh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;margin:14px 16px 0;padding:16px;border-radius:22px}.slots h3{margin:0 0 4px;font-size:14.5px}.slots p{margin:0 0 12px;font-size:12px;color:var(--muted)}
+.msgs{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:20px 18px 24px;display:flex;flex-direction:column;gap:9px}
 .msg{max-width:84%;padding:13px 15px;border-radius:20px;font-size:15px;line-height:1.6;white-space:pre-line}
-.bot{align-self:flex-start;background:var(--glass-soft);border:1px solid var(--stroke);border-bottom-left-radius:7px;backdrop-filter:blur(18px)}
+.bot{align-self:flex-start;background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(248,252,242,.68));border:1px solid rgba(255,255,255,.92);border-bottom-left-radius:7px;box-shadow:0 10px 26px rgba(20,42,30,.08);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
 .user{align-self:flex-end;background:var(--dark);color:#fff;border-bottom-right-radius:7px}
-.chatFoot{padding:13px 16px calc(13px + env(safe-area-inset-bottom))}
+.chatFoot{flex:0 0 auto;padding:13px 16px calc(13px + env(safe-area-inset-bottom))}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.quick button{min-height:42px;padding:0 15px;border-radius:999px;border:1px solid var(--stroke);background:var(--glass-soft);font:800 13px Manrope,system-ui,sans-serif;cursor:pointer}
 .chatForm{display:flex;gap:8px}.chatForm input{flex:1;min-width:0;min-height:52px;border-radius:16px;background:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.9);padding:0 15px;font:600 16px Manrope,system-ui,sans-serif}
 .chatForm .send{min-height:52px;padding:0 19px;border:0;border-radius:999px;background:var(--dark);color:#fff;font:800 14px Manrope,system-ui,sans-serif;cursor:pointer}
 @media(min-width:621px){.phone{margin:18px auto;border-radius:40px}}
-@media(max-width:380px){.phone{padding:calc(12px + env(safe-area-inset-top)) 10px 16px}.brand{font-size:14.5px}.bookBtn{padding:0 15px}.hero{padding:23px 16px 16px}.hero h1{font-size:47px}.card{padding:21px 16px}.bottleWrap{right:12px;top:-122px;width:78px}.bottleWrap img{width:78px}.productCopy{padding-right:90px}.productCopy h3{font-size:21px}.svcGrid{gap:8px}.svc{padding:16px 13px 18px;min-height:150px}}
+@media(max-width:380px){.phone{padding:calc(12px + env(safe-area-inset-top)) 10px 16px}.brand{font-size:14.5px}.bookBtn{padding:0 15px}.hero{padding:23px 16px 16px}.hero h1{font-size:47px}.card{padding:21px 16px}.bottleWrap{right:12px;top:-106px;width:66px}.bottleWrap img{width:66px}.productCopy{padding-right:76px}.productCopy h3{font-size:21px}.svcGrid{gap:8px}.svc{padding:16px 13px 18px;min-height:150px}}
