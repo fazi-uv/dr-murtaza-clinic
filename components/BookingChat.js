@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { clinicSlots, onlineSlots } from "../lib/clinic";
 
 const questions = [
@@ -21,8 +22,41 @@ export default function BookingChat({ open, onClose }) {
   const [done, setDone] = useState(false);
   const [sending, setSending] = useState(false);
   const msgsRef = useRef(null);
+  const overlayRef = useRef(null);
+  const [vp, setVp] = useState(null);
   useEffect(() => { const el = msgsRef.current; if (el) requestAnimationFrame(() => { el.scrollTop = el.scrollHeight; }); }, [step, done, slot, open]);
-  useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [open ]);
+  // Hard scroll-lock: pin body at current scroll pos so background cannot move/be touched (iOS ignores overflow:hidden alone)
+  useEffect(() => {
+    if (!open) return;
+    const y = window.scrollY;
+    const b = document.body, h = document.documentElement;
+    const prev = { position: b.style.position, top: b.style.top, left: b.style.left, right: b.style.right, width: b.style.width, overflow: b.style.overflow, hOverflow: h.style.overflow, overscroll: h.style.overscrollBehavior };
+    b.style.position = "fixed"; b.style.top = `-${y}px`; b.style.left = "0"; b.style.right = "0"; b.style.width = "100%"; b.style.overflow = "hidden";
+    h.style.overflow = "hidden"; h.style.overscrollBehavior = "none";
+    const main = document.querySelector("main.phone");
+    if (main) { main.inert = true; main.setAttribute("aria-hidden", "true"); }
+    return () => {
+      b.style.position = prev.position; b.style.top = prev.top; b.style.left = prev.left; b.style.right = prev.right; b.style.width = prev.width; b.style.overflow = prev.overflow;
+      h.style.overflow = prev.hOverflow; h.style.overscrollBehavior = prev.overscroll;
+      if (main) { main.inert = false; main.removeAttribute("aria-hidden"); }
+      window.scrollTo(0, y);
+    };
+  }, [open]);
+  // Track visual viewport (mobile keyboard) so overlay shrinks instead of page scrolling up / question hiding
+  useEffect(() => {
+    if (!open || !window.visualViewport) return;
+    const vv = window.visualViewport;
+    const update = () => setVp({ height: vv.height, top: vv.offsetTop });
+    update(); vv.addEventListener("resize", update); vv.addEventListener("scroll", update);
+    return () => { vv.removeEventListener("resize", update); vv.removeEventListener("scroll", update); setVp(null); };
+  }, [open]);
+  // Block touch-scroll everywhere except messages/slots (background untouchable)
+  useEffect(() => {
+    const el = overlayRef.current; if (!open || !el) return;
+    const block = (e) => { if (!e.target.closest(".msgs,.slots")) e.preventDefault(); };
+    el.addEventListener("touchmove", block, { passive: false });
+    return () => el.removeEventListener("touchmove", block);
+  }, [open]);
   if (!open) return null;
 
   const showSlots = step >= questions.length && !done;
@@ -43,8 +77,9 @@ export default function BookingChat({ open, onClose }) {
   }
   function reset() { setStep(0); setAnswers({}); setInput(""); setSlot(""); setDone(false); onClose(); }
 
-  return (
-    <div className="chatOverlay" role="dialog" aria-modal="true" aria-label="Book consultation">
+  const currentQ = !done && step < questions.length ? questions[step].text : showSlots ? "Please choose an available slot from the boxes below." : "";
+  return createPortal(
+    <div className="chatOverlay" ref={overlayRef} role="dialog" aria-modal="true" aria-label="Book consultation" style={vp ? { height: `${vp.height}px`, maxHeight: `${vp.height}px`, top: `${vp.top}px`, bottom: "auto" } : undefined}>
       <div className="chat glass">
         <div className="chatHead">
           <img src="/dr-murtaza-portrait.jpg" alt="Dr. Murtaza" />
@@ -52,6 +87,7 @@ export default function BookingChat({ open, onClose }) {
           <button onClick={reset} aria-label="Close">✕</button>
         </div>
         <div className="progressWrap">Question {Math.min(step+1,8)} of 8<div className="progress"><i style={{ width: `${Math.min(100, (step / questions.length) * 100)}%` }} /></div></div>
+        {currentQ && <div className="currentQ" aria-live="polite">{currentQ}</div>}
 
         {showSlots && (
           <div className="slots glassSoft">
@@ -80,12 +116,13 @@ export default function BookingChat({ open, onClose }) {
         )}
         {!showSlots && !done && (
           <form className="chatForm" onSubmit={(e) => { e.preventDefault(); answer(input); }}>
-            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Type your answer…" autoFocus />
+            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Type your answer…" />
             <button className="send" type="submit">Send</button>
           </form>
         )}
         {done && <div className="chatForm"><button className="submitBtn" onClick={reset}>Done</button></div>}</div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
