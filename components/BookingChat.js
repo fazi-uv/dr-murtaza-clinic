@@ -10,7 +10,7 @@ const questions = [
   { key: "concern", text: "What is your main health concern? (Booking intake only — the doctor will discuss details with you.)" },
   { key: "duration", text: "How long have you had this concern?", quick: ["Less than 1 month", "1–6 months", "6–12 months", "More than 1 year"] },
   { key: "medication", text: "Are you currently taking any medication? If yes, please write its name. If no, write: None", quick: ["None"] },
-  { key: "preferred", text: "Which date would you prefer for your consultation? (e.g. Monday, or 20 Dec)" },
+  { key: "preferred", text: "What is your preferred date for the consultation? (e.g. Monday, or 20 Dec)" },
   { key: "type", text: "Would you like an online consultation or in-person at the clinic?", quick: ["In-person", "Online"] },
 ];
 
