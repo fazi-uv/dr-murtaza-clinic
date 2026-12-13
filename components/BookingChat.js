@@ -20,8 +20,8 @@ export default function BookingChat({ open, onClose }) {
   const [slot, setSlot] = useState("");
   const [done, setDone] = useState(false);
   const [sending, setSending] = useState(false);
-  const endRef = useRef(null);
-  useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [step, done, slot]);
+  const msgsRef = useRef(null);
+  useEffect(() => { const el = msgsRef.current; if (el) requestAnimationFrame(() => { el.scrollTop = el.scrollHeight; }); }, [step, done, slot, open]);
   useEffect(() => { document.body.style.overflow = open ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [open ]);
   if (!open) return null;
 
@@ -64,7 +64,7 @@ export default function BookingChat({ open, onClose }) {
           </div>
         )}
 
-        <div className="msgs">
+        <div className="msgs" ref={msgsRef}>
           {questions.slice(0, Math.min(step + 1, questions.length)).map((q, i) => (
             <div key={q.key} style={{ display: "contents" }}>
               <div className="msg bot">{i < questions.length ? `Question ${Math.min(i + 1, 8)} of 8\n${q.text}` : q.text}</div>
@@ -73,7 +73,6 @@ export default function BookingChat({ open, onClose }) {
           ))}
           {showSlots && <div className="msg bot">Thank you. Please choose an available slot from the boxes above.</div>}
           {done && <div className="msg bot">{`Thank you, ${answers.name || ""}. Your request is recorded for ${slot} (${answers.type || ""}, ${answers.preferred || ""}).\n\nNote: Booking email is not connected yet, so no email has been sent. Once connected, the clinic will receive your full intake and you will receive a confirmation at ${answers.email || "your email"}. For urgent booking, please call +1 778-885-5548.`}</div>}
-          <div ref={endRef} />
         </div>
 
         <div className="chatFoot glassSoft">{!showSlots && !done && questions[step]?.quick && (
