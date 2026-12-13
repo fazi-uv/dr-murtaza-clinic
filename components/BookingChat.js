@@ -48,19 +48,19 @@ export default function BookingChat({ open, onClose }) {
       <div className="chat glass">
         <div className="chatHead">
           <img src="/dr-murtaza-portrait.jpg" alt="Dr. Murtaza" />
-          <div><b>Book Consultation</b><br /><small>Dr. Murtaza Clinic · 30 minutes</small></div>
+          <div><b>Book Consultation</b><br /><small>Dr. Murtaza Clinic · intake assistant</small></div>
           <button onClick={reset} aria-label="Close">✕</button>
         </div>
-        <div className="progress"><i style={{ width: `${Math.min(100, (step / questions.length) * 100)}%` }} /></div>
+        <div className="progressWrap">Question {Math.min(step+1,8)} of 8<div className="progress"><i style={{ width: `${Math.min(100, (step / questions.length) * 100)}%` }} /></div></div>
 
         {showSlots && (
-          <div className="slots">
-            <h3>Available slots — please select one</h3>
+          <div className="slots glassSoft">
+            <h3>Available slots — {(answers.type||"In-person")}</h3><p>30 minutes + 15-minute gap. Please select one.</p>
             <div className="slotGrid">
-              {slots.map((s) => <button key={s} className={`slot ${slot === s ? "sel" : ""}`} onClick={() => setSlot(s)}>{s}</button>)}
+              {slots.map((s) => <button key={s} className={`slotBox ${slot === s ? "sel" : ""}`} onClick={() => setSlot(s)}>{s}</button>)}
             </div>
             <p><small>Each consultation is 30 minutes, with a 15-minute gap after it. The clinic will confirm your selected slot.</small></p>
-            <button className="btn" disabled={!slot || sending} onClick={confirm}>{sending ? "Sending…" : slot ? `Confirm ${slot}` : "Select a slot first"}</button>
+            <button className="submitBtn" disabled={!slot || sending} onClick={confirm}>{sending ? "Sending…" : slot ? `Confirm ${slot}` : "Select a slot first"}</button>
           </div>
         )}
 
@@ -76,16 +76,16 @@ export default function BookingChat({ open, onClose }) {
           <div ref={endRef} />
         </div>
 
-        {!showSlots && !done && questions[step]?.quick && (
+        <div className="chatFoot glassSoft">{!showSlots && !done && questions[step]?.quick && (
           <div className="quick">{questions[step].quick.map((q) => <button key={q} onClick={() => answer(q)}>{q}</button>)}</div>
         )}
         {!showSlots && !done && (
           <form className="chatForm" onSubmit={(e) => { e.preventDefault(); answer(input); }}>
             <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Type your answer…" autoFocus />
-            <button className="btn" type="submit">Send</button>
+            <button className="send" type="submit">Send</button>
           </form>
         )}
-        {done && <div className="chatForm"><button className="btn" onClick={reset} style={{ flex: 1 }}>Done</button></div>}
+        {done && <div className="chatForm"><button className="submitBtn" onClick={reset}>Done</button></div>}</div>
       </div>
     </div>
   );
