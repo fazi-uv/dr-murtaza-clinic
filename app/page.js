@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import BookingChat from "../components/BookingChat";
 import BottomNav from "../components/BottomNav";
@@ -81,54 +81,15 @@ function Slider({ items, interval, render, label }) {
 
 export default function Home() {
   const [chatOpen, setChatOpen] = useState(false);
-  const frameRef = useRef(null);
   useReveal();
 
-  // Sound: browsers block unmuted autoplay, so intro starts muted and
-  // unmutes low on first interaction. No sound button. Playback is left
-  // to the embed (autoplay+mute+loop) — no JS seeking/pausing.
-  useEffect(() => {
-    let done = false;
-    const unlock = () => {
-      if (done) return; done = true;
-      try {
-        const w = frameRef.current?.contentWindow;
-        if (w) {
-          w.postMessage(JSON.stringify({ event: "command", func: "unMute", args: [] }), "*");
-          w.postMessage(JSON.stringify({ event: "command", func: "setVolume", args: [18] }), "*");
-          w.postMessage(JSON.stringify({ event: "command", func: "playVideo", args: [] }), "*");
-        }
-      } catch {}
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) {
-          const ctx = new Ctx();
-          const gain = ctx.createGain(); gain.gain.value = 0.012;
-          const filter = ctx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 600;
-          [174.61, 261.63, 349.23].forEach((f) => {
-            const o = ctx.createOscillator(); o.type = "sine"; o.frequency.value = f;
-            o.connect(filter); o.start();
-          });
-          const lfo = ctx.createOscillator(); lfo.frequency.value = 0.07;
-          const lfoGain = ctx.createGain(); lfoGain.gain.value = 0.006;
-          lfo.connect(lfoGain); lfoGain.connect(gain.gain); lfo.start();
-          filter.connect(gain); gain.connect(ctx.destination);
-        }
-      } catch {}
-      window.removeEventListener("pointerdown", unlock);
-      window.removeEventListener("keydown", unlock);
-    };
-    window.addEventListener("pointerdown", unlock);
-    window.addEventListener("keydown", unlock);
-    return () => { window.removeEventListener("pointerdown", unlock); window.removeEventListener("keydown", unlock); };
-  }, []);
-
+  // Hero video visuals only (muted). The soft intro sound for the whole
+  // website comes from components/IntroSound.js in the root layout.
   return (
     <main className="site">
       <section className="heroStage" id="home">
         <div className="heroVideo" aria-hidden="true">
           <iframe
-            ref={frameRef}
             src={`https://www.youtube-nocookie.com/embed/${INTRO_ID}?autoplay=1&mute=1&loop=1&playlist=${INTRO_ID}&start=0&end=17&controls=0&rel=0&playsinline=1&modestbranding=1&enablejsapi=1`}
             title="Dr. Murtaza Clinic introduction"
             allow="autoplay; encrypted-media; picture-in-picture"

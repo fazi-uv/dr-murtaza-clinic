@@ -393,3 +393,6 @@ body{background:var(--navy);color:var(--ink)}
   .reveal.fromLeft{transform:translateX(-36px)}
   .reveal.fromRight{transform:translateX(36px)}
 }
+
+/* Persistent soft intro sound player (invisible, layout-level) */
+.introSoundPlayer{position:fixed;left:0;bottom:0;width:160px;height:90px;border:0;opacity:0;pointer-events:none;z-index:0}
