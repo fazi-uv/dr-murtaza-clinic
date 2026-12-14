@@ -3,8 +3,8 @@ import ReviewForm from "../../components/ReviewForm";
 import { publishedReviews } from "../../lib/reviews";
 
 export const metadata = {
-  title: "Patient Reviews | Dr. Murtaza Clinic",
-  description: "Patient reviews for Dr. Murtaza Clinic, White Rock, BC. Share your experience — approved reviews are published here.",
+  title: "Patient Reviews | Dr Murtaza Clinic Canada",
+  description: "Patient reviews for Dr Murtaza Clinic Canada, White Rock, BC. Share your experience — approved reviews are published here.",
 };
 
 export default function ReviewsPage() {
@@ -31,7 +31,7 @@ export default function ReviewsPage() {
       <section className="card glass">
         <span className="eyebrow glassSoft">Your experience</span>
         <h2>Write a <span style={{ color: "var(--accent)" }}>review</span></h2>
-        <p className="lede">Were you a patient at Dr. Murtaza Clinic? Share your experience below.</p>
+        <p className="lede">Were you a patient at Dr Murtaza Clinic Canada? Share your experience below.</p>
         <ReviewForm />
       </section>
     </PageShell>

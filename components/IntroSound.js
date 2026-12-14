@@ -58,7 +58,7 @@ export default function IntroSound() {
       className="introSoundPlayer"
       data-intro-sound={`${INTRO_ID}-soft-${SOFT_VOLUME}-sitewide`}
       src={`https://www.youtube-nocookie.com/embed/${INTRO_ID}?autoplay=1&mute=1&loop=1&playlist=${INTRO_ID}&start=0&end=17&controls=0&rel=0&playsinline=1&modestbranding=1&enablejsapi=1`}
-      title="Dr. Murtaza Clinic intro sound"
+      title="Dr Murtaza Clinic Canada intro sound"
       allow="autoplay; encrypted-media"
       aria-hidden="true"
       tabIndex={-1}

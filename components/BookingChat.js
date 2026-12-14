@@ -4,7 +4,7 @@ import { createPortal } from "react-dom";
 import { clinicSlots, onlineSlots } from "../lib/clinic";
 
 const questions = [
-  { key: "name", text: "Assalamualaikum, welcome to Dr. Murtaza Clinic. I will help you book a 30-minute consultation. What is your full name?" },
+  { key: "name", text: "Assalamualaikum, welcome to Dr Murtaza Clinic Canada. I will help you book a 30-minute consultation. What is your full name?" },
   { key: "phone", text: "Thank you. What is your phone number?" },
   { key: "email", text: "What is your email address? Your booking confirmation will be sent there." },
   { key: "concern", text: "What is your main health concern? (Booking intake only — the doctor will discuss details with you.)" },
@@ -83,7 +83,7 @@ export default function BookingChat({ open, onClose }) {
       <div className="chat glass">
         <div className="chatHead">
           <img src="/dr-murtaza-portrait.jpg" alt="Dr. Murtaza" />
-          <div><b>Book Consultation</b><br /><small>Dr. Murtaza Clinic · intake assistant</small></div>
+          <div><b>Book Consultation</b><br /><small>Dr Murtaza Clinic Canada · intake assistant</small></div>
           <button onClick={reset} aria-label="Close">✕</button>
         </div>
         <div className="progressWrap">Question {Math.min(step+1,8)} of 8<div className="progress"><i style={{ width: `${Math.min(100, (step / questions.length) * 100)}%` }} /></div></div>

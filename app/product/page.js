@@ -2,8 +2,8 @@ import PageShell from "../../components/PageShell";
 import ProductDetail from "../../components/ProductDetail";
 
 export const metadata = {
-  title: "Homeopathic Drops | Dr. Murtaza Clinic",
-  description: "Clinic product at Dr. Murtaza Clinic, White Rock, BC. Final name, ingredients, size and price to be confirmed by Dr. Murtaza.",
+  title: "Homeopathic Drops | Dr Murtaza Clinic Canada",
+  description: "Clinic product at Dr Murtaza Clinic Canada, White Rock, BC. Final name, ingredients, size and price to be confirmed by Dr. Murtaza.",
 };
 
 export default function ProductPage() {

@@ -34,7 +34,7 @@ export default function ProductDetail() {
         <span className="eyebrow glassSoft">Product details</span>
         <h2>All the <span style={{ color: "var(--accent)" }}>details</span></h2>
         <dl className="detailList">
-          {[["Product name","Homeopathic Drops (final name to be confirmed)"],["Brand / clinic","Dr. Murtaza Clinic"],["Size","To be confirmed"],["Ingredients","To be confirmed"],["How to use","To be confirmed by Dr. Murtaza"],["Price","To be confirmed"],["Availability","Please ask the clinic"],["Pickup / delivery","To be confirmed"]].map(([k,v]) => (
+          {[["Product name","Homeopathic Drops (final name to be confirmed)"],["Brand / clinic","Dr Murtaza Clinic Canada"],["Size","To be confirmed"],["Ingredients","To be confirmed"],["How to use","To be confirmed by Dr. Murtaza"],["Price","To be confirmed"],["Availability","Please ask the clinic"],["Pickup / delivery","To be confirmed"]].map(([k,v]) => (
             <div className="row" key={k}><dt>{k}</dt><dd>{v}</dd></div>
           ))}
         </dl>

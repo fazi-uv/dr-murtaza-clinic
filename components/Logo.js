@@ -15,11 +15,11 @@ export function LogoMark({ size = 46 }) {
 
 export default function Logo() {
   return (
-    <Link className="logo" href="/" aria-label="Dr Murtaza Clinic — home">
+    <Link className="logo" href="/" aria-label="Dr Murtaza Clinic Canada — home">
       <LogoMark />
       <span className="logoText">
         <b>Dr Murtaza</b>
-        <small>CLINIC · HOMEOPATHY</small>
+        <small>CLINIC · CANADA</small>
       </span>
     </Link>
   );

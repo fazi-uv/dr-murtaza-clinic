@@ -2,7 +2,7 @@ import PageShell from "../../components/PageShell";
 import BookingForm from "../../components/BookingForm";
 
 export const metadata = {
-  title: "Book a Consultation | Dr. Murtaza Clinic",
+  title: "Book a Consultation | Dr Murtaza Clinic Canada",
   description: "Book a 30-minute homeopathic consultation with Dr. Murtaza Iqbal, in-person in White Rock, BC or online.",
 };
 

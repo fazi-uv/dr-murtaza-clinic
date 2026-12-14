@@ -396,3 +396,52 @@ body{background:var(--navy);color:var(--ink)}
 
 /* Persistent soft intro sound player (invisible, layout-level) */
 .introSoundPlayer{position:fixed;left:0;bottom:0;width:160px;height:90px;border:0;opacity:0;pointer-events:none;z-index:0}
+
+/* ===== Mobile + video-from-top fix (Faraz 14 Dec 22:56-22:58) ===== */
+/* Video starts at y=0, header transparent ON the video, no navy strip */
+.heroStage{background:linear-gradient(180deg,#0d2140,#0a1729 70%)}
+.heroVideo{inset:auto;top:0;left:0;right:0;height:100svh;min-height:600px}
+.heroVideo iframe{width:max(100vw,177.78svh);height:max(100svh,56.25vw);min-width:0;min-height:0}
+.heroShade{inset:auto;top:0;left:0;right:0;height:100svh;min-height:600px;background:linear-gradient(180deg,rgba(8,20,38,.42) 0%,rgba(8,20,38,.5) 38%,rgba(8,20,38,.72) 72%,#0a1729 100%)}
+.siteHeader{background:transparent;padding-top:calc(18px + env(safe-area-inset-top))}
+.heroInner>*{min-width:0}
+img{max-width:100%}
+@media(max-width:900px){
+  .siteHeader{padding-left:18px;padding-right:18px}
+  .logoText b{font-size:22px}
+  .logoText small{font-size:10px;letter-spacing:.3em}
+  .heroInner{grid-template-columns:minmax(0,1fr);padding:26px 18px 8px;gap:30px}
+  .pillBadge{font-size:13px;padding:9px 14px;max-width:100%}
+  .heroCopy h1{font-size:clamp(40px,12vw,52px);margin:20px 0 16px}
+  .heroCopy p{font-size:16.5px}
+  .heroBtns{margin-top:24px}
+  .connectRow{flex-wrap:wrap;margin-top:24px}
+  .roundBtn{width:52px;height:52px;flex-basis:52px}
+  .heroPortrait{width:min(340px,88vw)}
+  .badgeOnline{top:6%;right:0}
+  .badgeConsult{bottom:8%;left:0}
+  .glassBadge{padding:10px 14px}
+  .glassBadge b{font-size:16px}
+  .serviceRow{padding:22px 18px 42px}
+  .section{padding:52px 18px 4px}
+  .sectionTitle{font-size:clamp(32px,9vw,42px)}
+  .diabetesGlass,.contactGlass{padding:32px 22px;border-radius:28px}
+  .contactList{grid-template-columns:minmax(0,1fr)}
+  .remedyCopy{padding:28px 22px}
+  .remedyCard img{min-height:240px;height:260px}
+  .videoThumb img{height:220px}
+  .videoCopy{padding:20px 22px 24px}
+  .reveal.fromLeft{transform:translateX(-28px)}
+  .reveal.fromRight{transform:translateX(28px)}
+  .reveal.visible{transform:none}
+  .bottomNav{width:min(552px,calc(100vw - 20px))}
+  .siteFoot{padding:30px 18px}
+  .footMeta{text-align:left}
+}
+@media(max-width:520px){
+  .heroBtns .btnBlue,.heroBtns .btnGhost{width:100%;justify-content:center;padding:0 18px}
+  .serviceRow{grid-template-columns:minmax(0,1fr)}
+  .serviceIcon{margin-bottom:20px}
+}
+.heroVideo{background:radial-gradient(900px 600px at 80% 0%,#1d4e89,#0d2b52 55%,#081a33)}
+.heroShade{background:linear-gradient(180deg,rgba(8,20,38,.5) 0%,rgba(8,20,38,.55) 38%,rgba(8,20,38,.78) 74%,#0a1729 100%)}

@@ -32,7 +32,7 @@ const videos = [
   { title: "Is Homeopathy Safe or Dangerous? Truth for Canadians!", caption: "Dr. Murtaza explains homeopathy safety for Canadian patients.", href: `https://www.youtube.com/watch?v=${INTRO_ID}`, img: `https://i.ytimg.com/vi/${INTRO_ID}/hqdefault.jpg` },
   ...Array.from({ length: 9 }, (_, i) => ({
     title: "Dr. Murtaza on YouTube",
-    caption: "Watch more talks and guidance from Dr. Murtaza Clinic on the official channel.",
+    caption: "Watch more talks and guidance from Dr Murtaza Clinic Canada on the official channel.",
     href: `${YT}/videos`,
     img: ["/clinic.jpg", "/consult.jpg", "/bottles.jpg"][i % 3],
   })),
@@ -91,7 +91,7 @@ export default function Home() {
         <div className="heroVideo" aria-hidden="true">
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${INTRO_ID}?autoplay=1&mute=1&loop=1&playlist=${INTRO_ID}&start=0&end=17&controls=0&rel=0&playsinline=1&modestbranding=1&enablejsapi=1`}
-            title="Dr. Murtaza Clinic introduction"
+            title="Dr Murtaza Clinic Canada introduction"
             allow="autoplay; encrypted-media; picture-in-picture"
             allowFullScreen
           />
@@ -111,7 +111,7 @@ export default function Home() {
 
         <div className="heroInner">
           <div className="heroCopy">
-            <span className="pillBadge"><i /> Dr Murtaza Clinic · White Rock, BC</span>
+            <span className="pillBadge"><i /> Dr Murtaza Clinic Canada · White Rock, BC</span>
             <h1>Care that starts<br />with <em>listening.</em></h1>
             <p>Homeopathic and Spiritual Treatments with Dr. Murtaza Iqbal — a full conversation about your health, your history and your life, before any remedy is chosen.</p>
             <div className="heroBtns">
@@ -136,7 +136,7 @@ export default function Home() {
             <svg className="orbitText" viewBox="0 0 200 200">
               <defs><path id="orbitCircle" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" /></defs>
               <circle cx="100" cy="100" r="72" fill="none" stroke="rgba(147,197,253,.45)" strokeDasharray="3 6" />
-              <text><textPath href="#orbitCircle">DR MURTAZA CLINIC • CARE HEAL INSPIRE • HOMEOPATHY • </textPath></text>
+              <text><textPath href="#orbitCircle">DR MURTAZA CLINIC CANADA • CARE HEAL INSPIRE • </textPath></text>
             </svg>
             <img src="/dr-murtaza-portrait.jpg" alt="" />
             <div className="glassBadge badgeOnline"><small>ONLINE</small><b>9am – 5pm daily</b></div>
@@ -190,7 +190,7 @@ export default function Home() {
           <div className="diabetesGlow" aria-hidden="true" />
           <span className="eyebrowNavy">Specialist Clinic of Diabetes</span>
           <h2 className="sectionTitle">Diabetes care,<br />every minute <em>counts.</em></h2>
-          <p className="sectionLede">Living with diabetes needs steady, personal support. At Dr. Murtaza Clinic we take time to understand your history, your routine and your goals, and build a homeopathic care plan alongside your regular medical care.</p>
+          <p className="sectionLede">Living with diabetes needs steady, personal support. At Dr Murtaza Clinic Canada we take time to understand your history, your routine and your goals, and build a homeopathic care plan alongside your regular medical care.</p>
           <div className="diabetesPoints">
             <div><b>Full history first</b><span>Your story, medicines and lifestyle — listened to properly.</span></div>
             <div><b>Personal plan</b><span>Remedies chosen for you, reviewed at every follow-up.</span></div>
@@ -207,7 +207,7 @@ export default function Home() {
       <section className="section reveal fromRight" id="hoffman">
         <span className="eyebrowNavy">Our inspiration</span>
         <h2 className="sectionTitle">The Hoffman <em>tradition</em></h2>
-        <p className="sectionLede">Dr. Murtaza Clinic follows the classical homeopathic tradition associated with Hoffman — careful case-taking, one remedy chosen for the whole person, and honest follow-up. The clinic&apos;s full Hoffman profile will be shared here once confirmed by Dr. Murtaza.</p>
+        <p className="sectionLede">Dr Murtaza Clinic Canada follows the classical homeopathic tradition associated with Hoffman — careful case-taking, one remedy chosen for the whole person, and honest follow-up. The clinic&apos;s full Hoffman profile will be shared here once confirmed by Dr. Murtaza.</p>
         <div className="hoffmanGrid">
           {["Listen first, prescribe second.", "Treat the person, not only the symptom.", "Gentle remedies, honest follow-up."].map((q, idx) => (
             <blockquote className={`quoteCard reveal ${idx % 2 ? "fromRight" : "fromLeft"}`} key={q} style={{ transitionDelay: `${idx * 90}ms` }}>
@@ -222,7 +222,7 @@ export default function Home() {
           <span className="eyebrowNavy">Visit or call</span>
           <h2 className="sectionTitle">Your healthier journey<br />starts <em>today.</em></h2>
           <dl className="contactList">
-            <div><dt>Clinic</dt><dd>Dr. Murtaza Clinic</dd></div>
+            <div><dt>Clinic</dt><dd>Dr Murtaza Clinic Canada</dd></div>
             <div><dt>Doctor</dt><dd>Dr. Murtaza Iqbal</dd></div>
             <div><dt>Address</dt><dd>{clinic.address}</dd></div>
             {clinic.hours.map((h) => (

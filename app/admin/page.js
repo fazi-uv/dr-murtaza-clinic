@@ -2,7 +2,7 @@ import PageShell from "../../components/PageShell";
 import AdminReviews from "../../components/AdminReviews";
 
 export const metadata = {
-  title: "Admin — Reviews | Dr. Murtaza Clinic",
+  title: "Admin — Reviews | Dr Murtaza Clinic Canada",
   description: "Clinic admin panel for approving, hiding and deleting patient reviews.",
   robots: { index: false, follow: false },
 };
