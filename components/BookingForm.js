@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import BookingChat from "./BookingChat";
-import { clinic, clinicSlots, onlineSlots } from "../lib/clinic";
+import { clinic, clinicSlots, onlineSlots, bookingWhatsAppUrl } from "../lib/clinic";
 
 const endTime = (s) => {
   const m = s.match(/(\d+):(\d+) (am|pm)/); let h = +m[1] % 12; if (m[3] === "pm") h += 12;
@@ -36,12 +36,13 @@ export default function BookingForm() {
       <section className="card glass">
         <div className="emptyBox glassSoft">
           <div className="emptyIcon">✓</div>
-          <h3>Booking request prepared</h3>
+          <h3>Almost done — send on WhatsApp</h3>
           <p>{details.name} — {details.type === "online" ? "Online" : "In-person"}, {details.date}, {details.slot} to {endTime(details.slot)}.</p>
         </div>
-        <div className="note glassSoft">Booking email is not connected yet, so nothing has been sent or stored and this slot is not reserved. Please call <a href={clinic.phoneHref}>{clinic.phone}</a> to confirm your appointment. Once connected, the clinic will receive your full intake and you will receive a confirmation copy at {details.email}.</div>
+        <div className="note glassSoft">We opened WhatsApp for you. Your booking details are already written there. Please press Send in WhatsApp. The clinic will reply and confirm your time. If WhatsApp did not open, tap the green button below.</div>
         <div className="actions">
-          <a className="primary" href={clinic.phoneHref}>Call {clinic.phone} <span className="arrow">→</span></a>
+          <a className="primary" style={{ background: "#25d366" }} href={bookingWhatsAppUrl({ ...details, type: details.type === "online" ? "Online" : "In-person" })} target="_blank" rel="noreferrer">Open WhatsApp and send booking <span className="arrow">→</span></a>
+          <a className="secondary" href={clinic.phoneHref}>Call {clinic.phone}</a>
           <Link className="secondary" href="/">Back to home</Link>
         </div>
       </section>
@@ -58,9 +59,9 @@ export default function BookingForm() {
             <div className="row" key={k}><dt>{k}</dt><dd>{v}</dd></div>
           ))}
         </dl>
-        <div className="note glassSoft">Booking email is not connected yet: confirming prepares your request in preview only — nothing is sent, stored or reserved. Please call {clinic.phone} to confirm.</div>
+        <div className="note glassSoft">When you confirm, WhatsApp will open with all your details written. Just press Send there. The clinic will reply and confirm your time.</div>
         <div className="actions">
-          <button className="primary" type="button" onClick={() => { setStep(3); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Confirm booking request <span className="arrow">→</span></button>
+          <button className="primary" style={{ background: "#25d366" }} type="button" onClick={() => { const url = bookingWhatsAppUrl({ ...details, type: details.type === "online" ? "Online" : "In-person" }); const win = window.open(url, "_blank"); if (!win) window.location.href = url; setStep(3); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Confirm on WhatsApp <span className="arrow">→</span></button>
           <button className="secondary" type="button" onClick={() => setStep(1)}>← Back to details</button>
         </div>
       </section>
@@ -101,7 +102,7 @@ export default function BookingForm() {
         {error && <div className="note glassSoft" role="alert">{error}</div>}
         <button className="submitBtn" type="submit">Review &amp; confirm →</button>
       </form>
-      <div className="note glassSoft">Booking email to be confirmed: this preview does not send or store your details yet. Once connected, the clinic will receive the full intake and you will receive a confirmation copy at the email you provide.</div>
+      <div className="note glassSoft">After you confirm, WhatsApp will open with your details written. Just press Send. The clinic will reply and confirm your time.</div>
       <BookingChat open={chatOpen} onClose={() => setChatOpen(false)} />
     </section>
   );

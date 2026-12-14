@@ -1,12 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { clinicSlots, onlineSlots } from "../lib/clinic";
+import { clinic, clinicSlots, onlineSlots, bookingWhatsAppUrl } from "../lib/clinic";
 
 const questions = [
   { key: "name", text: "Assalamualaikum, welcome to Dr Murtaza Clinic Canada. I will help you book a 30-minute consultation. What is your full name?" },
   { key: "phone", text: "Thank you. What is your phone number?" },
-  { key: "email", text: "What is your email address? Your booking confirmation will be sent there." },
+  { key: "email", text: "What is your email address?" },
   { key: "concern", text: "What is your main health concern? (Booking intake only — the doctor will discuss details with you.)" },
   { key: "duration", text: "How long have you had this concern?", quick: ["Less than 1 month", "1–6 months", "6–12 months", "More than 1 year"] },
   { key: "medication", text: "Are you currently taking any medication? If yes, please write its name. If no, write: None", quick: ["None"] },
@@ -67,12 +67,13 @@ export default function BookingChat({ open, onClose }) {
     setAnswers((a) => ({ ...a, [questions[step].key]: v }));
     setInput(""); setStep((s) => s + 1);
   }
-  async function confirm() {
+  function confirm() {
     if (!slot || sending) return;
     setSending(true);
-    try {
-      await fetch("/api/booking", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...answers, slot, durationMinutes: 30, gapMinutes: 15 }) });
-    } catch {}
+    // All bookings go to WhatsApp with the full detail filled in.
+    const url = bookingWhatsAppUrl({ ...answers, slot });
+    const win = window.open(url, "_blank");
+    if (!win) window.location.href = url;
     setSending(false); setDone(true);
   }
   function reset() { setStep(0); setAnswers({}); setInput(""); setSlot(""); setDone(false); onClose(); }
@@ -96,7 +97,7 @@ export default function BookingChat({ open, onClose }) {
               {slots.map((s) => <button key={s} className={`slotBox ${slot === s ? "sel" : ""}`} onClick={() => setSlot(s)}>{s}</button>)}
             </div>
             <p><small>Each consultation is 30 minutes, with a 15-minute gap after it. The clinic will confirm your selected slot.</small></p>
-            <button className="submitBtn" disabled={!slot || sending} onClick={confirm}>{sending ? "Sending…" : slot ? `Confirm ${slot}` : "Select a slot first"}</button>
+            <button className="submitBtn" disabled={!slot || sending} onClick={confirm}>{sending ? "Opening WhatsApp…" : slot ? `Confirm ${slot} on WhatsApp` : "Select a time first"}</button>
           </div>
         )}
 
@@ -108,7 +109,7 @@ export default function BookingChat({ open, onClose }) {
             </div>
           ))}
           {showSlots && <div className="msg bot">Thank you. Please choose an available slot from the boxes above.</div>}
-          {done && <div className="msg bot">{`Thank you, ${answers.name || ""}. Your request is recorded for ${slot} (${answers.type || ""}, ${answers.preferred || ""}).\n\nNote: Booking email is not connected yet, so no email has been sent. Once connected, the clinic will receive your full intake and you will receive a confirmation at ${answers.email || "your email"}. For urgent booking, please call +1 778-885-5548.`}</div>}
+          {done && <div className="msg bot">{`Thank you, ${answers.name || ""}.\n\nWe opened WhatsApp for you. Your booking details are already written there. Please press Send in WhatsApp. The clinic will reply and confirm your time: ${slot} (${answers.type || ""}, ${answers.preferred || ""}).\n\nIf WhatsApp did not open, tap the green button below. You can also call ${clinic.phone}.`}</div>}
         </div>
 
         <div className="chatFoot glassSoft">{!showSlots && !done && questions[step]?.quick && (
@@ -120,7 +121,10 @@ export default function BookingChat({ open, onClose }) {
             <button className="send" type="submit">Send</button>
           </form>
         )}
-        {done && <div className="chatForm"><button className="submitBtn" onClick={reset}>Done</button></div>}</div>
+        {done && <div className="chatForm" style={{ flexDirection: "column", gap: 8 }}>
+          <a className="submitBtn" style={{ background: "#25d366", textDecoration: "none" }} href={bookingWhatsAppUrl({ ...answers, slot })} target="_blank" rel="noreferrer">Open WhatsApp and send booking</a>
+          <button className="submitBtn" onClick={reset}>Done</button>
+        </div>}</div>
       </div>
     </div>,
     document.body
