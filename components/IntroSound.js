@@ -1,84 +1,41 @@
 "use client";
-import { useEffect, useRef } from "react";
-import { INTRO_CUT_MARKER, introEmbedSrc, useIntroCut } from "../lib/introClip";
+import { useEffect } from "react";
 
-// Faraz 14-15 Dec 2026: hero par soft intro sound; hero se neeche jayein
-// to intro sound khatam aur bilkul halki soft ambient pad (sukoon) smooth
-// crossfade ke saath. Back to hero -> intro sound again. Starts after
-// first tap (browser rule). No sound button.
-// Hero video itself stays muted — this is the single audio source.
-const SOFT_VOLUME = 18;
+// Faraz 15 Dec 2026: ONE sound throughout — the intro clip's own sound.
+// Hero par soft-medium volume; hero se neeche jayein to WAHI intro sound
+// halki medium awaaz mein background mein chalta rahe (slightly lower).
+// The below-hero ambient pad was removed (Faraz 00:14: wo acha nahi hai).
+// Starts after first tap (browser autoplay rule). No sound button.
+// The hero <video> itself is the single audio source (self-hosted clip,
+// app/api/intro) — no YouTube player anymore.
+const HERO_VOLUME = 0.35;
+const BELOW_VOLUME = 0.18;
 
 export default function IntroSound() {
-  const frameRef = useRef(null);
-  const unlockedRef = useRef(false);
-  const heroVisibleRef = useRef(false);
-  const allowedRef = useRef(false); // unlocked && hero visible
-
-  useIntroCut(frameRef, { mode: "sound", volume: SOFT_VOLUME, unlockedRef: allowedRef });
-
   useEffect(() => {
+    let unlocked = false;
+    let heroVisible = false;
+    let video = null;
+    let io = null;
+    let observed = null;
     const timers = [];
-    const applyAmbientRef = { current: null };
-    const send = (func, args = []) => {
-      try {
-        frameRef.current?.contentWindow?.postMessage(
-          JSON.stringify({ event: "command", func, args }),
-          "*"
-        );
-      } catch {}
-    };
+
     const apply = () => {
-      allowedRef.current = unlockedRef.current && heroVisibleRef.current;
-      if (allowedRef.current) {
-        send("unMute");
-        send("setVolume", [SOFT_VOLUME]);
-        send("playVideo");
+      if (!video) return;
+      video.volume = heroVisible ? HERO_VOLUME : BELOW_VOLUME;
+      if (unlocked) {
+        video.muted = false;
+        video.play?.().catch(() => {});
       } else {
-        send("mute");
+        video.muted = true;
       }
-      applyAmbientRef.current?.();
     };
 
-    // Very soft ambient pad (WebAudio, no file): warm sine chord through
-    // a lowpass filter, gain crossfaded in below hero / out at hero.
-    let audioCtx = null, ambientGain = null;
-    const ensureAmbient = () => {
-      if (audioCtx) return;
-      try {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const filter = audioCtx.createBiquadFilter();
-        filter.type = "lowpass"; filter.frequency.value = 520;
-        ambientGain = audioCtx.createGain(); ambientGain.gain.value = 0;
-        filter.connect(ambientGain); ambientGain.connect(audioCtx.destination);
-        [174.61, 261.63, 329.63, 392].forEach((f, i) => {
-          const o = audioCtx.createOscillator(); o.type = "sine"; o.frequency.value = f;
-          const g = audioCtx.createGain(); g.gain.value = [0.5, 0.34, 0.24, 0.16][i];
-          const lfo = audioCtx.createOscillator(); lfo.frequency.value = 0.05 + i * 0.017;
-          const lfoGain = audioCtx.createGain(); lfoGain.gain.value = 0.08;
-          lfo.connect(lfoGain); lfoGain.connect(g.gain);
-          o.connect(g); g.connect(filter); o.start(); lfo.start();
-        });
-      } catch {}
-    };
-    const applyAmbient = () => {
-      const belowHero = unlockedRef.current && !heroVisibleRef.current;
-      if (belowHero) ensureAmbient();
-      if (!audioCtx || !ambientGain) return;
-      audioCtx.resume?.();
-      const t = audioCtx.currentTime;
-      ambientGain.gain.cancelScheduledValues(t);
-      ambientGain.gain.setValueAtTime(ambientGain.gain.value, t);
-      ambientGain.gain.linearRampToValueAtTime(belowHero ? 0.028 : 0, t + 1.6);
-    };
-
-    applyAmbientRef.current = applyAmbient;
     const unlock = () => {
-      if (unlockedRef.current) return;
-      unlockedRef.current = true;
+      if (unlocked) return;
+      unlocked = true;
       apply();
       timers.push(setTimeout(apply, 700));
-      timers.push(setTimeout(apply, 1800));
       window.removeEventListener("pointerdown", unlock);
       window.removeEventListener("touchstart", unlock);
       window.removeEventListener("keydown", unlock);
@@ -87,18 +44,18 @@ export default function IntroSound() {
     window.addEventListener("touchstart", unlock, { passive: true });
     window.addEventListener("keydown", unlock);
 
-    // Hero-visibility observer; re-checked periodically so client-side
-    // navigation to/from the home page is handled (no hero = no sound).
-    let io = null;
-    let observed = null;
+    // Watch hero visibility + pick up the video element across
+    // client-side navigation (home page only has the hero video).
     const watch = () => {
+      const v = document.getElementById("heroIntroVideo");
+      if (v !== video) { video = v; apply(); }
       const hero = document.querySelector(".ui2GlassCard");
       if (hero === observed) return;
       io?.disconnect();
       observed = hero;
-      if (!hero) { heroVisibleRef.current = false; apply(); return; }
+      if (!hero) { heroVisible = false; apply(); return; }
       io = new IntersectionObserver(
-        (es) => { heroVisibleRef.current = es[0].isIntersecting; apply(); },
+        (es) => { heroVisible = es[0].isIntersecting; apply(); },
         { threshold: 0.12 }
       );
       io.observe(hero);
@@ -117,16 +74,10 @@ export default function IntroSound() {
   }, []);
 
   return (
-    <iframe
-      ref={frameRef}
-      className="introSoundPlayer"
-      data-intro-sound={`${INTRO_CUT_MARKER}-soft-${SOFT_VOLUME}-hero-intro-below-ambient`}
-      data-intro-cut={INTRO_CUT_MARKER}
-      src={introEmbedSrc()}
-      title="Dr Murtaza Clinic Canada intro sound"
-      allow="autoplay; encrypted-media"
+    <span
+      hidden
+      data-intro-sound="self-hosted-intro-sound-hero-soft-medium-below-lower"
       aria-hidden="true"
-      tabIndex={-1}
     />
   );
 }

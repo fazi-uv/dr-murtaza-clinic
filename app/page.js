@@ -6,7 +6,7 @@ import BottomNav from "../components/BottomNav";
 import Logo from "../components/Logo";
 import { clinic } from "../lib/clinic";
 import { remedyImages } from "../lib/remedyImages";
-import { INTRO_CUT_MARKER, introEmbedSrc, useIntroCut } from "../lib/introClip";
+import { INTRO_POSTER } from "../lib/introPoster";
 
 const FB = "https://www.facebook.com/DrMurtazaIqbal/";
 const YT = "https://www.youtube.com/c/drmurtaza";
@@ -99,33 +99,30 @@ function Slider({ items, interval, render, label }) {
 
 export default function Home() {
   const [chatOpen, setChatOpen] = useState(false);
-  const [heroMask, setHeroMask] = useState(true);
-  const heroFrameRef = useRef(null);
   useReveal();
-  // Hard cut where Dr Murtaza's name starts appearing, then restart —
-  // never the full video in the background (Faraz, 14 Dec 23:21 PKT).
-  useIntroCut(heroFrameRef, { mode: "muted", onMask: setHeroMask });
-
-  // Hero video visuals only (muted). The soft intro sound for the whole
-  // website comes from components/IntroSound.js in the root layout.
+  // Self-hosted cut intro clip (Faraz 15 Dec 00:11 PKT: ye clip upload
+  // karo). It ENDS at the full Dr Murtaza name — no Singh/studio segment
+  // after it (00:12). Native <video>: no YouTube pause/loading/title
+  // overlays. Sound: components/IntroSound.js unmutes this same clip
+  // after first tap (hero soft-medium, below hero slightly lower).
   return (
     <main className="site">
       <section className="heroStage" id="home">
         <div className="heroVideo" aria-hidden="true">
-          <iframe
-            ref={heroFrameRef}
-            data-intro-cut={INTRO_CUT_MARKER}
-            src={introEmbedSrc()}
-            title="Dr Murtaza Clinic Canada introduction"
-            allow="autoplay; encrypted-media"
+          <video
+            id="heroIntroVideo"
+            data-intro-clip="self-hosted-ends-at-dr-murtaza-name"
+            src="/api/intro"
+            poster={INTRO_POSTER}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            disablePictureInPicture
           />
         </div>
         <div className="heroShade" aria-hidden="true" />
-        <div className="heroTitleMask" data-hero-title-mask="no-title-overlay" aria-hidden="true" />
-        <div className={`heroRestartMask${heroMask ? " on" : ""}`} data-hero-mask="no-spinner-no-controls" aria-hidden="true" />
-        <div className="heroTapShield" aria-hidden="true"
-          onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}
-          onDoubleClick={(e) => { e.preventDefault(); e.stopPropagation(); }} />
 
         <header className="siteHeader">
           <Logo />

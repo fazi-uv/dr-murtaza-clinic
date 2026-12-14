@@ -643,3 +643,7 @@ img{max-width:100%}
    cover over whole video band until PLAYING + delay, then fade out. */
 .heroRestartMask{z-index:4;background:linear-gradient(180deg,#0d2b52,#081a33)}
 .heroRestartMask.on{opacity:1}
+
+/* Self-hosted intro clip (Faraz 15 Dec 00:11 PKT): native video, object-cover
+   from top behind header, no controls/pause/loading/title overlays. */
+.heroVideo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;background:#0d2b52}
