@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { INTRO_CUT_MARKER, introEmbedSrc, useIntroCut } from "../lib/introClip";
 
 // Faraz 14 Dec 2026: the SAME sound from behind the intro video, softer,
 // playing through the whole website. This player lives in the root layout,
@@ -8,14 +9,17 @@ import { useEffect, useRef } from "react";
 // this is the single audio source, so there is no double audio.
 // Browsers block unmuted autoplay: it starts muted and unmutes at soft
 // volume on the first tap/click/keypress. No visible sound button.
-const INTRO_ID = "GTp2STmKXDA";
+// Clip cut: useIntroCut hard-restarts at the point Dr Murtaza's name
+// starts appearing in the intro — the full video never plays.
 const SOFT_VOLUME = 18;
 
 export default function IntroSound() {
   const frameRef = useRef(null);
+  const unlockedRef = useRef(false);
+
+  useIntroCut(frameRef, { mode: "sound", volume: SOFT_VOLUME, unlockedRef });
 
   useEffect(() => {
-    let unlocked = false;
     const timers = [];
     const send = (func, args = []) => {
       try {
@@ -31,8 +35,8 @@ export default function IntroSound() {
       send("playVideo");
     };
     const unlock = () => {
-      if (unlocked) return;
-      unlocked = true;
+      if (unlockedRef.current) return;
+      unlockedRef.current = true;
       // Player may still be loading on first tap — re-apply a few times.
       applySoftSound();
       timers.push(setTimeout(applySoftSound, 700));
@@ -56,8 +60,9 @@ export default function IntroSound() {
     <iframe
       ref={frameRef}
       className="introSoundPlayer"
-      data-intro-sound={`${INTRO_ID}-soft-${SOFT_VOLUME}-sitewide`}
-      src={`https://www.youtube-nocookie.com/embed/${INTRO_ID}?autoplay=1&mute=1&loop=1&playlist=${INTRO_ID}&start=0&end=17&controls=0&rel=0&playsinline=1&modestbranding=1&enablejsapi=1`}
+      data-intro-sound={`${INTRO_CUT_MARKER}-soft-${SOFT_VOLUME}-sitewide`}
+      data-intro-cut={INTRO_CUT_MARKER}
+      src={introEmbedSrc()}
       title="Dr Murtaza Clinic Canada intro sound"
       allow="autoplay; encrypted-media"
       aria-hidden="true"
