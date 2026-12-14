@@ -100,8 +100,8 @@ body{margin:0;overscroll-behavior:none;overscroll-behavior-y:none;font-family:Ma
 .progressWrap{flex:0 0 auto;padding:14px 20px 2px;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .progress{height:5px;border-radius:99px;background:rgba(127,145,132,.28);margin-top:7px;overflow:hidden}.progress i{display:block;height:100%;background:var(--accent);transition:width .3s}
 .slots{flex:0 1 auto;max-height:44dvh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;margin:14px 16px 0;padding:16px;border-radius:22px}.slots h3{margin:0 0 4px;font-size:14.5px}.slots p{margin:0 0 12px;font-size:12px;color:var(--muted)}
-.msgs{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:20px 18px 24px;display:flex;flex-direction:column;gap:9px}
-.msg{max-width:84%;padding:13px 15px;border-radius:20px;font-size:15px;line-height:1.6;white-space:pre-line}
+.msgs{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:20px 18px calc(56px + env(safe-area-inset-bottom));scroll-padding-bottom:64px;display:flex;flex-direction:column;gap:9px}
+.msg{scroll-margin-bottom:64px;max-width:84%;padding:13px 15px;border-radius:20px;font-size:15px;line-height:1.6;white-space:pre-line}
 .bot{align-self:flex-start;background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(248,252,242,.68));border:1px solid rgba(255,255,255,.92);border-bottom-left-radius:7px;box-shadow:0 10px 26px rgba(20,42,30,.08);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
 .user{align-self:flex-end;background:var(--dark);color:#fff;border-bottom-right-radius:7px}
 .chatFoot{flex:0 0 auto;position:relative;z-index:2;padding:13px 16px calc(13px + env(safe-area-inset-bottom))}

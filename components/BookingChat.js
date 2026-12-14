@@ -35,7 +35,14 @@ export default function BookingChat({ open, onClose }) {
   const overlayRef = useRef(null);
   const [vp, setVp] = useState(null);
   useEffect(() => { window.dispatchEvent(new CustomEvent("clinic-chat", { detail: { open } })); if (!open) { try { recRef.current?.stop(); } catch {} window.speechSynthesis?.cancel(); } }, [open]);
-  useEffect(() => { const el = msgsRef.current; if (el) requestAnimationFrame(() => { el.scrollTop = el.scrollHeight; }); }, [step, done, slot, open]);
+  // Auto-scroll: latest message hamesha poora visible, input/keyboard ke neeche na dhake
+  useEffect(() => {
+    const el = msgsRef.current; if (!el || !open) return;
+    const go = () => { el.scrollTop = el.scrollHeight; el.lastElementChild?.scrollIntoView({ block: "end" }); };
+    requestAnimationFrame(() => requestAnimationFrame(go));
+    const t1 = setTimeout(go, 120), t2 = setTimeout(go, 400);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, [step, done, slot, open, mode, micMsg, answers, vp]);
   // Hard scroll-lock: pin body at current scroll pos so background cannot move/be touched (iOS ignores overflow:hidden alone)
   useEffect(() => {
     if (!open) return;
@@ -200,6 +207,7 @@ export default function BookingChat({ open, onClose }) {
             </div>
           ))}
           {showSlots && <div className="msg bot">Thank you. Please choose a time from the boxes above.</div>}
+          <div aria-hidden="true" style={{ flex: "0 0 8px" }} />
           {done && <div className="msg bot">{`Thank you, ${answers.name || ""}.\n\nWe opened WhatsApp for you. Your booking details and our full chat are already written there. Please press Send in WhatsApp. The clinic will reply and confirm your time: ${slot} (${answers.type || ""}, ${answers.preferred || ""}).\n\nIf WhatsApp did not open, tap the green button below. You can also call ${clinic.phone}.`}</div>}
         </div>
 
