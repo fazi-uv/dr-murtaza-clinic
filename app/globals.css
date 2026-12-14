@@ -647,3 +647,26 @@ img{max-width:100%}
 /* Self-hosted intro clip (Faraz 15 Dec 00:11 PKT): native video, object-cover
    from top behind header, no controls/pause/loading/title overlays. */
 .heroVideo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;pointer-events:none;background:#0d2b52}
+
+/* What patients say — Google reviews, collapsed 2 + See all (15 Dec 2026) */
+.gReviews{max-width:760px}
+.gRatingBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 16px;color:#dbeafe;font:700 15px Manrope,system-ui,sans-serif}
+.gRatingBar b{font-size:22px;color:#fff}
+.gStars{color:#f5b301;font-size:20px;letter-spacing:3px}
+.gReviewCard{margin-top:14px;padding:20px;border-radius:24px;background:linear-gradient(155deg,rgba(24,50,86,.66),rgba(11,26,48,.66));border:1px solid rgba(147,197,253,.24);color:#eaf2ff}
+.gReviewHead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.gAvatar{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#2563b8;font:900 19px Manrope,system-ui,sans-serif}
+.gReviewHead b{display:block;font-size:15.5px;color:#fff}
+.gReviewHead div span{display:block;font-size:12.5px;color:#a9c6e8;margin-top:2px}
+.gReviewCard p{margin:0;font-size:16px;line-height:1.65;color:#eaf2ff}
+.gReviewsActions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.gSeeAll{min-height:50px;padding:0 26px;border-radius:999px;border:1px solid rgba(147,197,253,.45);background:rgba(37,99,184,.28);color:#fff;font:800 15px Manrope,system-ui,sans-serif;cursor:pointer}
+.gSeeAll:active{transform:scale(.97)}
+.gReadAll{color:#8fc0f5;font:800 14.5px Manrope,system-ui,sans-serif;text-decoration:none}
+.gReviewsNote{margin:14px 0 0;font-size:12.5px;line-height:1.6;color:#8fb0d4}
+/* Reviews page (light glass) adjustments */
+.card .gRatingBar{color:var(--muted)} .card .gRatingBar b{color:var(--ink)}
+.card .gReviewCard{background:var(--glass-soft);border:1px solid var(--stroke);color:var(--ink)}
+.card .gReviewHead b{color:var(--ink)} .card .gReviewHead div span{color:var(--muted)}
+.card .gReviewCard p{color:var(--ink)} .card .gReviewsNote{color:var(--muted)}
+.card .gSeeAll{background:var(--dark);border-color:var(--dark)}

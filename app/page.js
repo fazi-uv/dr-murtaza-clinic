@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import BookingChat from "../components/BookingChat";
+import GoogleReviews from "../components/GoogleReviews";
 import BottomNav from "../components/BottomNav";
 import Logo from "../components/Logo";
 import { clinic } from "../lib/clinic";
@@ -111,8 +112,8 @@ export default function Home() {
         <div className="heroVideo" aria-hidden="true">
           <video
             id="heroIntroVideo"
-            data-intro-clip="self-hosted-ends-at-dr-murtaza-name"
-            src="/api/intro"
+            data-intro-clip="self-hosted-ends-at-dr-murtaza-name-seamless-sound"
+            src="/api/intro?v=seamless-sound-2"
             poster={INTRO_POSTER}
             autoPlay
             muted
@@ -233,6 +234,14 @@ export default function Home() {
             </blockquote>
           ))}
         </div>
+      </section>
+
+
+      <section className="section reveal fromRight" id="reviews">
+        <span className="eyebrowNavy">Patient reviews</span>
+        <h2 className="sectionTitle">What patients <em>say</em></h2>
+        <p className="sectionLede">Rated 4.8 from 878 Google reviews. Here are recent words from our patients — tap See all to read more.</p>
+        <GoogleReviews />
       </section>
 
       <section className="section reveal fromLeft" id="contact">

@@ -1,6 +1,6 @@
 import PageShell from "../../components/PageShell";
 import ReviewForm from "../../components/ReviewForm";
-import { publishedReviews } from "../../lib/reviews";
+import GoogleReviews from "../../components/GoogleReviews";
 
 export const metadata = {
   title: "Patient Reviews | Dr Murtaza Clinic Canada",
@@ -13,19 +13,7 @@ export default function ReviewsPage() {
       <section className="card glass">
         <span className="eyebrow glassSoft">Previous reviews</span>
         <h2>What patients <span style={{ color: "var(--accent)" }}>say</span></h2>
-        {publishedReviews.length === 0 ? (
-          <div className="emptyBox glassSoft">
-            <div className="emptyIcon">☆</div>
-            <h3>No reviews published yet</h3>
-            <p>Approved patient reviews will appear here. Be the first to share your experience below.</p>
-          </div>
-        ) : publishedReviews.map((r, i) => (
-          <article className="reviewCard glassSoft" key={i}>
-            <div className="reviewHead"><b>{r.name}</b></div>
-            <div className="reviewStars" aria-label={`${r.rating} of 5 stars`}>{"★".repeat(r.rating)}<span>{"★".repeat(5 - r.rating)}</span></div>
-            <p>{r.text}</p>
-          </article>
-        ))}
+        <GoogleReviews />
       </section>
 
       <section className="card glass">

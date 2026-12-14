@@ -20,7 +20,7 @@ const HEADERS = {
   "Content-Type": "video/mp4",
   "Accept-Ranges": "bytes",
   "Cache-Control": "public, max-age=31536000, immutable",
-  "X-Intro-Clip": "self-hosted-ends-at-dr-murtaza-name",
+  "X-Intro-Clip": "self-hosted-ends-at-dr-murtaza-name-seamless-sound",
 };
 
 export function GET(request) {

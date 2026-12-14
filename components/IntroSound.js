@@ -6,10 +6,12 @@ import { useEffect } from "react";
 // halki medium awaaz mein background mein chalta rahe (slightly lower).
 // The below-hero ambient pad was removed (Faraz 00:14: wo acha nahi hai).
 // Starts after first tap (browser autoplay rule). No sound button.
+// Seamless loop (00:19): clip audio is crossfade-looped inside the file
+// to fill the full 14.8s — sound never ends mid-clip or at the restart.
 // The hero <video> itself is the single audio source (self-hosted clip,
 // app/api/intro) — no YouTube player anymore.
-const HERO_VOLUME = 0.35;
-const BELOW_VOLUME = 0.18;
+const HERO_VOLUME = 0.45;
+const BELOW_VOLUME = 0.25;
 
 export default function IntroSound() {
   useEffect(() => {
@@ -76,7 +78,7 @@ export default function IntroSound() {
   return (
     <span
       hidden
-      data-intro-sound="self-hosted-intro-sound-hero-soft-medium-below-lower"
+      data-intro-sound="self-hosted-intro-sound-seamless-loop-hero-soft-medium-below-lower"
       aria-hidden="true"
     />
   );
