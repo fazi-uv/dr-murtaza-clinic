@@ -112,8 +112,8 @@ export default function Home() {
         <div className="heroVideo" aria-hidden="true">
           <video
             id="heroIntroVideo"
-            data-intro-clip="self-hosted-ends-at-dr-murtaza-name-seamless-sound"
-            src="/api/intro?v=seamless-sound-2"
+            data-intro-clip="self-hosted-ends-at-dr-murtaza-name-continuous-loop-flow"
+            src="/api/intro?v=continuous-loop-3"
             poster={INTRO_POSTER}
             autoPlay
             muted
