@@ -1,10 +1,12 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import { clinic, orderWhatsAppUrl } from "../lib/clinic";
 
 export default function ProductDetail() {
   const [qty, setQty] = useState(0);
   const [added, setAdded] = useState(false);
+  const [placed, setPlaced] = useState(null);
   function add() { setQty(q => Math.min(99, q + 1)); setAdded(true); setTimeout(() => setAdded(false), 1600); }
   return (
     <>
@@ -27,7 +29,33 @@ export default function ProductDetail() {
             </div>
           </div>
         )}
-        <p className="footnote">Cart is a preview only — online payment is not connected yet, so nothing is charged or ordered.</p>
+        {qty > 0 && !placed && (
+          <form className="bookingForm" style={{ marginTop: 14 }} onSubmit={(e) => {
+            e.preventDefault();
+            const f = new FormData(e.target);
+            const order = { product: "Homeopathic Drops", qty, name: f.get("name"), phone: f.get("phone"), address: f.get("address"), note: f.get("note") };
+            const url = orderWhatsAppUrl(order);
+            const win = window.open(url, "_blank");
+            if (!win) window.location.href = url;
+            setPlaced(order);
+          }}>
+            <h3 style={{ margin: "4px 0" }}>Your details</h3>
+            <p className="lede" style={{ fontSize: 14 }}>Write your details. Then press the green button. WhatsApp will open with your order written. Just press Send there.</p>
+            <label>Full name<input name="name" required autoComplete="name" placeholder="Your full name" /></label>
+            <label>Phone<input name="phone" required type="tel" autoComplete="tel" placeholder="Your phone number" /></label>
+            <label>Address<input name="address" autoComplete="street-address" placeholder="Your home address" /></label>
+            <label>Note (if any)<input name="note" placeholder="Any message for the clinic" /></label>
+            <button className="submitBtn" style={{ background: "#25d366" }} type="submit">Place order on WhatsApp →</button>
+          </form>
+        )}
+        {placed && (
+          <div className="note glassSoft" style={{ marginTop: 14 }}>
+            <b>Almost done.</b> We opened WhatsApp for you. Your order is already written there. Please press Send in WhatsApp. The clinic will reply and confirm your order and price.
+            <a className="submitBtn" style={{ background: "#25d366", textDecoration: "none", marginTop: 10 }} href={orderWhatsAppUrl(placed)} target="_blank" rel="noreferrer">Open WhatsApp and send order</a>
+            <p className="footnote">You can also call {clinic.phone}.</p>
+          </div>
+        )}
+        <p className="footnote">Price is not set yet. The clinic will confirm the price on WhatsApp before your order is final.</p>
       </section>
 
       <section className="card glass">
