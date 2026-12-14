@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import BookingChat from "../components/BookingChat";
 import BottomNav from "../components/BottomNav";
@@ -10,6 +10,7 @@ export default function Home() {
   const [qty, setQty] = useState(0);
   const [added, setAdded] = useState(false);
   const openChat = () => setChatOpen(true);
+  useEffect(() => { const els=document.querySelectorAll(".reveal"); const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");io.unobserve(e.target)}}),{threshold:.12}); els.forEach(el=>io.observe(el)); return ()=>io.disconnect(); }, []);
   function add() { setQty(q => Math.min(99, q + 1)); setAdded(true); setTimeout(() => setAdded(false), 1600); }
   return (
     <main className="phone">
@@ -29,9 +30,9 @@ export default function Home() {
         </div>
 
         <div className="heroPhoto">
-          <img src="/consult.jpg" alt="Homeopathic consultation with two women" />
+          <video src="https://videos.pexels.com/video-files/7615582/7615582-sd_360_640_30fps.mp4" poster="/consult.jpg" autoPlay muted loop playsInline aria-label="Homeopathic ingredients video" />
           <div className="chip chipA"><small>30 minutes</small><b>1 : 1 Consultation</b></div>
-          <div className="chip chipB"><small>Care for</small><b>The whole family</b></div>
+          <div className="heroBadge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="badgeCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="58" fill="#16241b"/><circle cx="60" cy="60" r="34" fill="none" stroke="#a8d64a" strokeWidth="1.5"/><text><textPath href="#badgeCircle">DR MURTAZA CLINIC • HOMEOPATHY • </textPath></text><text x="60" y="68" textAnchor="middle" fontSize="24" fill="#c4e884">❦</text></svg></div><div className="chip chipB"><small>Care for</small><b>The whole family</b></div>
         </div>
 
         <div className="productSpot glassSoft">
@@ -65,7 +66,21 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="card glass">
+
+      <section className="socialCard glass reveal">
+        <span className="eyebrow glassSoft">Follow the clinic</span>
+        <h2 style={{fontSize:30,margin:"14px 0 4px"}}>Connect with us</h2>
+        <p className="lede">Watch, follow and stay close to Dr. Murtaza Clinic.</p>
+        <div className="socialOrbit" aria-label="Social media links">
+          <div className="socialCenter">❦</div>
+          <a className="socialBtn sbFb" href="#" aria-label="Facebook (link to be added)">f<small>Facebook</small></a>
+          <a className="socialBtn sbYt" href="#" aria-label="YouTube (link to be added)">▶<small>YouTube</small></a>
+          <a className="socialBtn sbTw" href="#" aria-label="Twitter / X (link to be added)">𝕏<small>Twitter</small></a>
+          <a className="socialBtn sbIn" href="#" aria-label="LinkedIn (link to be added)">in<small>LinkedIn</small></a>
+        </div>
+      </section>
+
+      <section className="card glass reveal fromLeft">
         <div className="doctorSlot glassSoft">
           <img src="/dr-murtaza-portrait.jpg" alt="Dr. Murtaza Iqbal" />
           <h3>Dr. Murtaza Iqbal</h3>
@@ -78,7 +93,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="card glass" id="treatments">
+      <section className="card glass reveal fromRight" id="treatments">
         <span className="eyebrow glassSoft">Our treatments</span>
         <h2>Find the right <span style={{ color: "var(--accent)" }}>care plan</span></h2>
         <p className="lede">From a first 30-minute consultation to gentle follow-ups, care that moves at your pace.</p>
@@ -89,9 +104,9 @@ export default function Home() {
         </div>
       </section>
 
-      <img className="clinicPhoto" src="/clinic.jpg" alt="Dr. Murtaza Clinic reception" />
+      <img className="clinicPhoto reveal" src="/clinic.jpg" alt="Dr. Murtaza Clinic reception" />
 
-      <section className="card glass">
+      <section className="card glass reveal fromLeft">
         <span className="eyebrow glassSoft">● Why homeopathy</span>
         <h2>Small steps.<br /><span style={{ color: "var(--accent)" }}>Big changes.</span></h2>
         <p className="lede">A holistic approach that listens first — your story, your patterns, your constitution — and then supports your body gently.</p>
@@ -102,7 +117,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="card glass" id="booking">
+      <section className="card glass reveal fromLeft" id="booking">
         <span className="eyebrow glassSoft">Online booking</span>
         <h2 style={{ fontSize: 30 }}>Book a consultation</h2>
         <p className="lede">Each consultation is 30 minutes, in-person in White Rock or online. Open the booking page to choose your date and slot and confirm.</p>
@@ -112,7 +127,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="card glass">
+      <section className="card glass reveal fromRight">
         <div className="assistantHead">
           <div className="assistantAvatar">❦</div>
           <div><h2>Clinic assistant</h2><p>Booking &amp; contact only · no diagnosis or medical advice</p></div>
@@ -127,7 +142,7 @@ export default function Home() {
         <p className="footnote">Intake and booking only — no diagnosis or medical advice. In an emergency, call 911. Nothing is emailed or stored yet.</p>
       </section>
 
-      <section className="card glass" id="blog">
+      <section className="card glass reveal fromRight" id="blog">
         <span className="eyebrow glassSoft">Blog</span>
         <h2>Clinic <span style={{ color: "var(--accent)" }}>blog</span></h2>
         <p className="lede">Articles from Dr. Murtaza Clinic will be published here soon.</p>
@@ -138,7 +153,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="contact">
+      <section className="contact reveal">
         <div className="contactInner">
           <h2>Your healthier journey starts <span>today.</span></h2>
           <dl>
