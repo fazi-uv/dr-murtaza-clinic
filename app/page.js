@@ -206,19 +206,37 @@ export default function Home() {
 
 
       <section className="section reveal fromLeft" id="diabetes">
-        <div className="diabetesGlass">
+        <div className="diabetesGlass" data-diabetes-redesign="premium-glass-v2">
           <div className="diabetesGlow" aria-hidden="true" />
-          <span className="eyebrowNavy">Specialist Clinic of Diabetes</span>
-          <h2 className="sectionTitle">Diabetes care,<br />every minute <em>counts.</em></h2>
-          <p className="sectionLede">Living with diabetes needs steady, personal support. At Dr Murtaza Clinic Canada we take time to understand your history, your routine and your goals, and build a homeopathic care plan alongside your regular medical care.</p>
+          <div className="diabetesRings" aria-hidden="true" />
+          <div className="diabetesHead">
+            <div className="diabetesEmblem" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none">
+                <circle cx="32" cy="36" r="21" stroke="url(#dGold)" strokeWidth="2.5" />
+                <circle cx="32" cy="36" r="16.5" stroke="rgba(245,197,66,.35)" strokeWidth="1" />
+                <path d="M32 8v6M26 10h12" stroke="url(#dGold)" strokeWidth="2.5" strokeLinecap="round" />
+                <path d="M32 36V26M32 36l7 4" stroke="#f5c542" strokeWidth="2.5" strokeLinecap="round" />
+                <circle cx="32" cy="36" r="2.4" fill="#f5c542" />
+                <path d="M32 19v3M32 50v3M15 36h3M46 36h3" stroke="rgba(245,197,66,.7)" strokeWidth="2" strokeLinecap="round" />
+                <defs><linearGradient id="dGold" x1="11" y1="8" x2="53" y2="57"><stop stopColor="#ffe9a8" /><stop offset=".55" stopColor="#f5c542" /><stop offset="1" stopColor="#c98f12" /></linearGradient></defs>
+              </svg>
+            </div>
+            <span className="diabetesEyebrow"><i aria-hidden="true" />Specialist Clinic of Diabetes<i aria-hidden="true" /></span>
+            <h2 className="sectionTitle diabetesTitle">Diabetes care,<br />every minute <em>counts.</em></h2>
+            <p className="sectionLede diabetesLede">Living with diabetes needs steady, personal support. At Dr Murtaza Clinic Canada we take time to understand your history, your routine and your goals, and build a homeopathic care plan alongside your regular medical care.</p>
+          </div>
           <figure className="diabetesPhoto" data-diabetes-image="client-diabetes-poster">
-            <img src={posterImages.diabetes} alt="Diabetes care at Dr Murtaza Clinic Canada" loading="lazy" />
+            <span className="diabetesImgWrap"><img src={posterImages.diabetes} alt="Golden pocket watch — in diabetes, every minute counts" loading="lazy" /></span>
+            <figcaption>
+              <b>In diabetes, every minute counts.</b>
+              <span>Hoffman tradition · Dr Murtaza Clinic Canada</span>
+            </figcaption>
           </figure>
-          <div className="heroBtns">
+          <div className="heroBtns diabetesBtns">
             <button className="btnBlue" type="button" onClick={() => setChatOpen(true)}>Book Consultation →</button>
             <a className="btnGhost" href={clinic.phoneHref}>Call {clinic.phone}</a>
           </div>
-          <p className="disclaimer">Important: no treatment can guarantee reversal or cure of diabetes. Results vary from person to person. Please never stop or change prescribed diabetes medication without your doctor&apos;s advice, and seek urgent medical care for emergencies.</p>
+          <p className="disclaimer diabetesNote"><span aria-hidden="true">ⓘ</span> Important: no treatment can guarantee reversal or cure of diabetes. Results vary from person to person. Please never stop or change prescribed diabetes medication without your doctor&apos;s advice, and seek urgent medical care for emergencies.</p>
         </div>
       </section>
 

@@ -672,3 +672,81 @@ img{max-width:100%}
 .card .gReviewHead b{color:var(--ink)} .card .gReviewHead div span{color:var(--muted)}
 .card .gReviewCard p{color:var(--ink)} .card .gReviewsNote{color:var(--muted)}
 .card .gSeeAll{background:var(--dark);border-color:var(--dark)}
+
+/* ===== Diabetes Care redesign — premium navy glass v2 (Faraz 15 Dec 00:49 PKT) =====
+   Gold clock emblem above the "Specialist Clinic of Diabetes" heading, centred
+   composition, poster integrated as an elegant cropped watch visual (full
+   garish poster no longer shown), steps stay removed, disclaimer stays. */
+.diabetesGlass{padding:64px 56px 48px;text-align:center;border-radius:40px;
+  background:
+    radial-gradient(560px 380px at 50% -8%,rgba(245,197,66,.16),transparent 62%),
+    radial-gradient(720px 520px at 88% 0%,rgba(125,211,252,.28),transparent 60%),
+    linear-gradient(160deg,rgba(52,104,172,.38),rgba(16,38,70,.5) 45%,rgba(8,22,44,.62));
+  border:1px solid rgba(191,219,254,.4);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 0 0 1px rgba(245,197,66,.08),0 40px 90px rgba(0,0,0,.45)}
+.diabetesRings{position:absolute;left:50%;top:-190px;width:520px;height:520px;transform:translateX(-50%);border-radius:50%;pointer-events:none;
+  border:1px solid rgba(245,197,66,.16);box-shadow:0 0 0 56px rgba(245,197,66,.03),0 0 0 118px rgba(125,211,252,.035)}
+.diabetesHead{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
+.diabetesEmblem{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;margin-bottom:24px;
+  background:radial-gradient(circle at 50% 32%,rgba(245,197,66,.22),rgba(13,32,58,.72) 68%);
+  border:1px solid rgba(245,197,66,.5);
+  box-shadow:0 0 0 8px rgba(245,197,66,.07),0 18px 42px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.35)}
+.diabetesEmblem svg{width:62px;height:62px;display:block}
+.diabetesEyebrow{display:inline-flex;align-items:center;gap:14px;padding:10px 20px;border-radius:999px;
+  border:1px solid rgba(245,197,66,.45);background:rgba(10,25,47,.55);backdrop-filter:blur(10px);
+  font-size:11.5px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:#f5d67a;white-space:nowrap}
+.diabetesEyebrow i{display:block;width:26px;height:1px;background:linear-gradient(90deg,transparent,rgba(245,197,66,.85))}
+.diabetesEyebrow i:last-child{background:linear-gradient(90deg,rgba(245,197,66,.85),transparent)}
+.diabetesTitle{margin:26px 0 18px}
+.diabetesTitle em{color:#f5c542}
+.diabetesLede{margin:0 auto;max-width:680px;text-align:center}
+.diabetesPhoto{position:relative;margin:42px auto 0;max-width:760px;border-radius:30px;overflow:hidden;text-align:left;
+  border:1px solid rgba(245,197,66,.42);
+  box-shadow:0 0 0 6px rgba(255,255,255,.045),0 34px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.3);
+  background:#0a1e3a}
+.diabetesPhoto img{display:block;width:100%;height:440px;max-height:none;object-fit:cover;object-position:50% 74%;
+  filter:saturate(.82) contrast(.96) brightness(.94)}
+.diabetesPhoto:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(8,22,44,.28),transparent 34%,transparent 52%,rgba(6,17,35,.88) 100%)}
+.diabetesPhoto figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:26px 32px 24px;display:flex;flex-direction:column;gap:5px}
+.diabetesPhoto figcaption b{font-family:'Playfair Display',Georgia,serif;font-size:clamp(24px,3.4vw,34px);font-weight:600;color:#fff;line-height:1.2}
+.diabetesPhoto figcaption span{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#f5d67a}
+.diabetesBtns{justify-content:center;margin-top:38px}
+.diabetesNote{margin:34px auto 0;max-width:720px;padding:18px 22px;border-radius:18px;text-align:left;
+  background:rgba(8,22,44,.45);border:1px solid rgba(147,197,253,.22);color:#a9c2de;font-size:13px}
+.diabetesNote span{color:#f5c542;margin-right:6px}
+@media(max-width:900px){
+  .diabetesGlass{padding:44px 22px 34px;border-radius:32px}
+  .diabetesEmblem{width:80px;height:80px;margin-bottom:20px}
+  .diabetesEmblem svg{width:54px;height:54px}
+  .diabetesEyebrow{font-size:10px;letter-spacing:.18em;padding:9px 14px;gap:10px;max-width:100%}
+  .diabetesEyebrow i{width:16px}
+  .diabetesTitle{margin:22px 0 14px}
+  .diabetesLede{font-size:16px}
+  .diabetesPhoto{margin-top:32px;border-radius:24px}
+  .diabetesPhoto img{height:330px;object-position:50% 76%}
+  .diabetesPhoto figcaption{padding:20px 22px 18px}
+  .diabetesBtns{margin-top:30px}
+  .diabetesNote{margin-top:26px;padding:16px 18px}
+}
+@media(max-width:400px){
+  .diabetesEyebrow{letter-spacing:.13em}
+  .diabetesPhoto img{height:300px}
+}
+/* fix: glow/rings must stay absolute (empty space above heading) + clean photo caption */
+.diabetesGlass>.diabetesGlow,.diabetesGlass>.diabetesRings{position:absolute}
+.diabetesPhoto img{height:360px;object-position:50% 88%}
+.diabetesPhoto:after{background:linear-gradient(180deg,rgba(8,22,44,.22),transparent 30%,transparent 78%,rgba(6,17,35,.55))}
+.diabetesPhoto figcaption{position:static;padding:22px 28px 24px;background:linear-gradient(160deg,rgba(24,50,86,.85),rgba(10,25,47,.92));border-top:1px solid rgba(245,197,66,.35)}
+@media(max-width:900px){.diabetesPhoto img{height:280px;object-position:50% 90%}.diabetesPhoto figcaption{padding:18px 22px 20px}}
+/* poster zoom-crop: golden pocket watch only, no garish poster text */
+.diabetesPhoto img{transform:scale(1.72);transform-origin:27% 70%}
+.diabetesImgWrap{display:block;overflow:hidden;height:360px}
+.diabetesImgWrap img{height:100%}
+.diabetesPhoto figcaption{position:relative;z-index:2}
+.diabetesPhoto:after{display:none}
+@media(max-width:900px){.diabetesImgWrap{height:280px}}
+.diabetesPhoto img{transform:scale(2.15);transform-origin:20% 74%}
+.diabetesPhoto img{transform:scale(2.5) translateX(-7%);transform-origin:18% 72%;object-position:18% 88%}
+.diabetesPhoto img{transform:scale(2.5) translateX(11%)}
+@media(min-width:901px){.diabetesPhoto img{transform:scale(1.95) translateX(9%)}.diabetesImgWrap{height:400px}}
