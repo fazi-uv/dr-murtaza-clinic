@@ -445,3 +445,5 @@ img{max-width:100%}
 }
 .heroVideo{background:radial-gradient(900px 600px at 80% 0%,#1d4e89,#0d2b52 55%,#081a33)}
 .heroShade{background:linear-gradient(180deg,rgba(8,20,38,.5) 0%,rgba(8,20,38,.55) 38%,rgba(8,20,38,.78) 74%,#0a1729 100%)}
+/* UI 1 Video Hero (Faraz 14 Dec 23:08): doctor photo small on mobile */
+@media(max-width:900px){.heroPortrait{width:min(264px,72vw)}.glassBadge{padding:8px 12px}.glassBadge b{font-size:14px}.glassBadge small{font-size:9.5px}}
