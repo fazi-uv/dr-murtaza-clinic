@@ -7,16 +7,6 @@ import Logo from "../components/Logo";
 import { clinic } from "../lib/clinic";
 import { remedyImages } from "../lib/remedyImages";
 import { INTRO_CUT_MARKER, introEmbedSrc, useIntroCut } from "../lib/introClip";
-import { posterImages } from "../lib/posterImages";
-
-// Small luxury poster slider (Faraz 14 Dec 23:23 PKT): NOT remedies.
-// Faraz will send posters; these client posters are temporary slides,
-// fitted whole (no cropping of poster text) in a luxury glass frame.
-const posters = [
-  { img: posterImages.diabetes, alt: "Diabetes care poster", label: "DIABETES CARE", name: "Diabetes" },
-  { img: posterImages.hoffman, alt: "Hoffman profile poster", label: "OUR INSPIRATION", name: "Hoffman" },
-  { img: posterImages.onion, alt: "Benefits of onions poster", label: "NATURAL REMEDY", name: "Onions" },
-];
 
 const FB = "https://www.facebook.com/DrMurtazaIqbal/";
 const YT = "https://www.youtube.com/c/drmurtaza";
@@ -175,12 +165,17 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="serviceSliderWrap posterSliderWrap" id="treatments">
-          <Slider label="Clinic posters" interval={2000} items={posters} render={(p) => (
-            <figure className="posterFrame">
-              <img src={p.img} alt={p.alt} loading="lazy" />
-              <figcaption className="posterName"><small>{p.label}</small><b>{p.name}</b></figcaption>
-            </figure>
+        <div className="serviceSliderWrap ytSliderWrap" id="treatments">
+          <span id="videos" aria-hidden="true" />
+          <Slider label="YouTube videos" interval={2000} items={videos} render={(v) => (
+            <a className="ytSlideCard" data-yt-slider="youtube-in-poster-spot" href={v.href} target="_blank" rel="noreferrer">
+              <span className="ytSlideThumb">
+                <img src={v.img} alt="" loading="lazy" />
+                <span className="playBtn" aria-hidden="true">▶</span>
+                <span className="ytSlideLabel">YOUTUBE</span>
+              </span>
+              <span className="ytSlideCopy"><b>{v.title}</b><span>{v.caption}</span></span>
+            </a>
           )} />
         </div>
       </section>
@@ -200,20 +195,6 @@ export default function Home() {
         )} />
       </section>
 
-      <section className="section reveal fromRight" id="videos">
-        <span className="eyebrowNavy">Watch &amp; learn</span>
-        <h2 className="sectionTitle">Dr. Murtaza on <em>YouTube</em></h2>
-        <p className="sectionLede">Talks and guidance from the clinic. Tap any video to watch it on YouTube.</p>
-        <Slider label="YouTube videos" interval={4500} items={videos} render={(v) => (
-          <a className="videoCard" href={v.href} target="_blank" rel="noreferrer">
-            <span className="videoThumb">
-              <img src={v.img} alt="" loading="lazy" />
-              <span className="playBtn" aria-hidden="true">▶</span>
-            </span>
-            <span className="videoCopy"><b>{v.title}</b><span>{v.caption}</span></span>
-          </a>
-        )} />
-      </section>
 
       <section className="section reveal fromLeft" id="diabetes">
         <div className="diabetesGlass">
