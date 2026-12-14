@@ -210,11 +210,6 @@ export default function Home() {
           <span className="eyebrowNavy">Specialist Clinic of Diabetes</span>
           <h2 className="sectionTitle">Diabetes care,<br />every minute <em>counts.</em></h2>
           <p className="sectionLede">Living with diabetes needs steady, personal support. At Dr Murtaza Clinic Canada we take time to understand your history, your routine and your goals, and build a homeopathic care plan alongside your regular medical care.</p>
-          <div className="diabetesPoints">
-            <div><b>Full history first</b><span>Your story, medicines and lifestyle — listened to properly.</span></div>
-            <div><b>Personal plan</b><span>Remedies chosen for you, reviewed at every follow-up.</span></div>
-            <div><b>Alongside your doctor</b><span>Homeopathic support that works with, never instead of, medical care.</span></div>
-          </div>
           <div className="heroBtns">
             <button className="btnBlue" type="button" onClick={() => setChatOpen(true)}>Book Consultation →</button>
             <a className="btnGhost" href={clinic.phoneHref}>Call {clinic.phone}</a>
