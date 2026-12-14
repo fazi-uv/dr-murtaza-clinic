@@ -621,3 +621,20 @@ img{max-width:100%}
    old .callBtn min-height/margin made it longer than the other circles. */
 .connectRow .roundBtn{width:44px;height:44px;min-width:44px;min-height:44px;flex:0 0 44px;padding:0;margin:0;box-sizing:border-box}
 .connectRow .callBtn{width:44px;height:44px;min-height:44px;margin-top:0}
+
+/* No YouTube spinner/controls visible (Faraz 14 Dec 23:57 PKT):
+   tap shield intercepts ALL taps on the video band (iframe itself is
+   pointer-events:none, header/glass/slider sit above the shield),
+   navy mask fades over initial load + every seek-restart/buffering. */
+.heroVideo iframe{pointer-events:none!important}
+.heroRestartMask{position:absolute;top:0;left:0;right:0;height:340px;min-height:340px;z-index:2;pointer-events:none;opacity:0;transition:opacity .65s ease;background:radial-gradient(720px 300px at 50% 30%,#1d4e89,#0d2b52 58%,#081a33)}
+.heroRestartMask.on{opacity:1;transition-duration:.16s}
+.heroTapShield{position:absolute;top:0;left:0;right:0;height:340px;z-index:3;pointer-events:auto;touch-action:pan-y;background:transparent;-webkit-tap-highlight-color:transparent}
+@media(max-width:900px){.heroRestartMask,.heroTapShield{height:300px;min-height:300px}}
+
+/* No YouTube title/overlays on hero (Faraz 14 Dec 23:59 PKT): crop/scale
+   the player so its top title bar is out of the band + navy top mask. */
+.heroVideo iframe{transform:translate(-50%,calc(-50% - 30px)) scale(1.24)}
+.heroTitleMask{position:absolute;top:0;left:0;right:0;height:96px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(7,17,32,.96) 0%,rgba(7,17,32,.88) 55%,rgba(7,17,32,0) 100%)}
+/* Video thumbnails clearly visible (Faraz 15 Dec 00:00 PKT) */
+.ytSlideThumb img{opacity:1;visibility:visible;object-fit:cover;object-position:center}

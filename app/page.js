@@ -95,11 +95,12 @@ function Slider({ items, interval, render, label }) {
 
 export default function Home() {
   const [chatOpen, setChatOpen] = useState(false);
+  const [heroMask, setHeroMask] = useState(true);
   const heroFrameRef = useRef(null);
   useReveal();
   // Hard cut where Dr Murtaza's name starts appearing, then restart —
   // never the full video in the background (Faraz, 14 Dec 23:21 PKT).
-  useIntroCut(heroFrameRef, { mode: "muted" });
+  useIntroCut(heroFrameRef, { mode: "muted", onMask: setHeroMask });
 
   // Hero video visuals only (muted). The soft intro sound for the whole
   // website comes from components/IntroSound.js in the root layout.
@@ -112,11 +113,15 @@ export default function Home() {
             data-intro-cut={INTRO_CUT_MARKER}
             src={introEmbedSrc()}
             title="Dr Murtaza Clinic Canada introduction"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
+            allow="autoplay; encrypted-media"
           />
         </div>
         <div className="heroShade" aria-hidden="true" />
+        <div className="heroTitleMask" data-hero-title-mask="no-title-overlay" aria-hidden="true" />
+        <div className={`heroRestartMask${heroMask ? " on" : ""}`} data-hero-mask="no-spinner-no-controls" aria-hidden="true" />
+        <div className="heroTapShield" aria-hidden="true"
+          onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}
+          onDoubleClick={(e) => { e.preventDefault(); e.stopPropagation(); }} />
 
         <header className="siteHeader">
           <Logo />
@@ -170,7 +175,8 @@ export default function Home() {
           <Slider label="YouTube videos" interval={2000} items={videos} render={(v) => (
             <a className="ytSlideCard" data-yt-slider="youtube-in-poster-spot" href={v.href} target="_blank" rel="noreferrer">
               <span className="ytSlideThumb">
-                <img src={v.img} alt="" loading="lazy" />
+                <img src={v.img} alt={v.title} loading="eager" referrerPolicy="no-referrer"
+                onError={(e) => { const el = e.currentTarget; if (!el.dataset.fbk) { el.dataset.fbk = "1"; el.src = `https://i.ytimg.com/vi/${INTRO_ID}/mqdefault.jpg`; } }} />
                 <span className="playBtn" aria-hidden="true">▶</span>
                 <span className="ytSlideLabel">YOUTUBE</span>
               </span>
