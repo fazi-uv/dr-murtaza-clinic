@@ -30,9 +30,9 @@ export default function Home() {
         </div>
 
         <div className="heroPhoto">
-          <video src="https://videos.pexels.com/video-files/7615582/7615582-sd_360_640_30fps.mp4" poster="/consult.jpg" autoPlay muted loop playsInline aria-label="Homeopathic ingredients video" />
+          <iframe src="https://www.youtube-nocookie.com/embed/GTp2STmKXDA?autoplay=1&mute=1&loop=1&playlist=GTp2STmKXDA&controls=0&rel=0&playsinline=1" title="Is Homeopathy Safe or Dangerous? Truth for Canadians! — Dr. Murtaza" allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen loading="lazy" />
           <div className="chip chipA"><small>30 minutes</small><b>1 : 1 Consultation</b></div>
-          <div className="heroBadge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="badgeCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="58" fill="#16241b"/><circle cx="60" cy="60" r="34" fill="none" stroke="#a8d64a" strokeWidth="1.5"/><text><textPath href="#badgeCircle">DR MURTAZA CLINIC • HOMEOPATHY • </textPath></text><text x="60" y="68" textAnchor="middle" fontSize="24" fill="#c4e884">❦</text></svg></div><div className="chip chipB"><small>Care for</small><b>The whole family</b></div>
+          <div className="heroBadge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="badgeCircle" d="M60,60 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0"/></defs><circle cx="60" cy="60" r="59" fill="none" stroke="#7fb32a" strokeWidth="2.5"/><circle cx="60" cy="60" r="38" fill="none" stroke="#a8d64a" strokeWidth="3"/><text><textPath href="#badgeCircle">DR MURTAZA CLINIC • HOMEOPATHY • DR MURTAZA CLINIC • </textPath></text></svg><img className="badgePhoto" src="/dr-murtaza-portrait.jpg" alt="" /></div><div className="chip chipB"><small>Care for</small><b>The whole family</b></div>
         </div>
 
         <div className="productSpot glassSoft">
@@ -73,8 +73,8 @@ export default function Home() {
         <p className="lede">Watch, follow and stay close to Dr. Murtaza Clinic.</p>
         <div className="socialOrbit" aria-label="Social media links">
           <div className="socialCenter">❦</div>
-          <a className="socialBtn sbFb" href="#" aria-label="Facebook (link to be added)">f<small>Facebook</small></a>
-          <a className="socialBtn sbYt" href="#" aria-label="YouTube (link to be added)">▶<small>YouTube</small></a>
+          <a className="socialBtn sbFb" href="https://www.facebook.com/DrMurtazaIqbal/" target="_blank" rel="noreferrer" aria-label="Facebook">f<small>Facebook</small></a>
+          <a className="socialBtn sbYt" href="https://www.youtube.com/c/drmurtaza" target="_blank" rel="noreferrer" aria-label="YouTube">▶<small>YouTube</small></a>
           <a className="socialBtn sbTw" href="#" aria-label="Twitter / X (link to be added)">𝕏<small>Twitter</small></a>
           <a className="socialBtn sbIn" href="#" aria-label="LinkedIn (link to be added)">in<small>LinkedIn</small></a>
         </div>

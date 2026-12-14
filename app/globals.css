@@ -179,7 +179,7 @@ body{margin:0;overscroll-behavior:none;overscroll-behavior-y:none;font-family:Ma
 @media(max-width:380px){.pageHero h1{font-size:36px}.productHeroBottle{width:128px}.adminActions{flex-direction:column}}
 
 /* Full animations: hero video, rotating socials, section reveals */
-.heroPhoto video{width:100%;height:400px;object-fit:cover;display:block;border-radius:200px 200px 26px 26px;border:1px solid rgba(255,255,255,.85);box-shadow:0 24px 50px rgba(20,42,30,.22);animation:heroZoom 18s ease-in-out infinite alternate}
+.heroPhoto video,.heroPhoto iframe{border:0;width:100%;height:400px;object-fit:cover;display:block;border-radius:200px 200px 26px 26px;border:1px solid rgba(255,255,255,.85);box-shadow:0 24px 50px rgba(20,42,30,.22);animation:heroZoom 18s ease-in-out infinite alternate}
 @keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.06)}}
 .chipA{animation:floaty 5s ease-in-out infinite alternate}.chipB{animation:floaty 6s ease-in-out infinite alternate-reverse}
 @keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-10px)}}
@@ -187,16 +187,24 @@ body{margin:0;overscroll-behavior:none;overscroll-behavior-y:none;font-family:Ma
 .reveal.fromLeft{transform:translateX(-46px)}.reveal.fromRight{transform:translateX(46px)}
 .reveal.visible{opacity:1;transform:none}
 .socialCard{margin-top:16px;padding:24px 19px;border-radius:32px;text-align:center;overflow:hidden}
-.socialOrbit{position:relative;width:250px;height:250px;margin:22px auto 6px;animation:spinSlow 24s linear infinite}
+.socialOrbit{pointer-events:none;position:relative;width:250px;height:250px;margin:22px auto 6px;animation:spinSlow 24s linear infinite}
 .socialOrbit:before{content:"";position:absolute;inset:28px;border:1.5px dashed rgba(82,127,12,.45);border-radius:50%}
 .socialCenter{position:absolute;inset:78px;border-radius:50%;background:var(--dark);color:#c4e884;display:grid;place-items:center;font-size:34px;animation:spinRev 24s linear infinite}
-.socialBtn{position:absolute;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;font-weight:800;font-size:13px;box-shadow:0 16px 32px rgba(20,42,30,.28);animation:spinRev 24s linear infinite}
+.socialBtn{pointer-events:auto;cursor:pointer;z-index:5;position:absolute;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;font-weight:800;font-size:13px;box-shadow:0 16px 32px rgba(20,42,30,.28);animation:spinRev 24s linear infinite}
 .socialBtn small{display:block;font-size:8px;letter-spacing:.06em}
 .sbFb{top:0;left:93px;background:#1877f2}.sbYt{right:0;top:93px;background:#e62117}.sbTw{bottom:0;left:93px;background:#14171a}.sbIn{left:0;top:93px;background:#0a66c2}
 @keyframes spinSlow{to{transform:rotate(360deg)}}@keyframes spinRev{to{transform:rotate(-360deg)}}
 .svc,.blogCard,.orbIcon{transition:transform .45s ease}.svc:hover,.blogCard:hover{transform:translateY(-6px) scale(1.02)}
-@media(prefers-reduced-motion:reduce){.heroPhoto video,.chipA,.chipB,.socialOrbit,.socialCenter,.socialBtn{animation:none!important}.reveal{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.heroPhoto video,.heroPhoto iframe,.chipA,.chipB,.socialOrbit,.socialCenter,.socialBtn{animation:none!important}.reveal{opacity:1;transform:none;transition:none}}
 .heroBadge{position:absolute;right:14px;bottom:74px;width:104px;height:104px;z-index:4;animation:spinSlow 16s linear infinite;filter:drop-shadow(0 14px 24px rgba(20,42,30,.3))}
 .heroBadge svg{width:100%;height:100%}
 .heroBadge text{font:800 10.5px Manrope,sans-serif;letter-spacing:.22em;fill:#f2f8e8}
 @media(prefers-reduced-motion:reduce){.heroBadge{animation:none!important}}
+
+.socialCard:hover .socialOrbit,.socialCard:focus-within .socialOrbit,.socialCard:active .socialOrbit,.socialCard:hover .socialBtn,.socialCard:focus-within .socialBtn,.socialCard:active .socialBtn,.socialCard:hover .socialCenter,.socialCard:focus-within .socialCenter{animation-play-state:paused}
+.socialOrbit:before,.socialCenter{pointer-events:none}
+.heroBadge{width:156px;height:156px;right:8px;bottom:56px;animation:none;pointer-events:none}
+.heroBadge svg{position:absolute;inset:0;z-index:1;animation:spinSlow 16s linear infinite}
+.heroBadge text{fill:#2e5a1e;font-size:9.5px}
+.badgePhoto{position:absolute;z-index:2;inset:30px;width:96px;height:96px;object-fit:cover;border-radius:50%;border:4px solid #7fb32a;box-shadow:0 14px 30px rgba(20,42,30,.35)}
+@media(prefers-reduced-motion:reduce){.heroBadge svg{animation:none!important}}
