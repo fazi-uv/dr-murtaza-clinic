@@ -8,6 +8,7 @@ import Logo from "../components/Logo";
 import { clinic } from "../lib/clinic";
 import { remedyImages } from "../lib/remedyImages";
 import { INTRO_POSTER } from "../lib/introPoster";
+import { posterImages } from "../lib/posterImages";
 
 const FB = "https://www.facebook.com/DrMurtazaIqbal/";
 const YT = "https://www.youtube.com/c/drmurtaza";
@@ -210,6 +211,9 @@ export default function Home() {
           <span className="eyebrowNavy">Specialist Clinic of Diabetes</span>
           <h2 className="sectionTitle">Diabetes care,<br />every minute <em>counts.</em></h2>
           <p className="sectionLede">Living with diabetes needs steady, personal support. At Dr Murtaza Clinic Canada we take time to understand your history, your routine and your goals, and build a homeopathic care plan alongside your regular medical care.</p>
+          <figure className="diabetesPhoto" data-diabetes-image="client-diabetes-poster">
+            <img src={posterImages.diabetes} alt="Diabetes care at Dr Murtaza Clinic Canada" loading="lazy" />
+          </figure>
           <div className="heroBtns">
             <button className="btnBlue" type="button" onClick={() => setChatOpen(true)}>Book Consultation →</button>
             <a className="btnGhost" href={clinic.phoneHref}>Call {clinic.phone}</a>
