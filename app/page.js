@@ -148,7 +148,7 @@ export default function Home() {
             <img src="/dr-murtaza-portrait.jpg" alt="" />
           </div>
           <div className="ui2Name">Dr. Murtaza Iqbal<small>CLINIC · CANADA</small></div>
-          <h1 className="ui2Headline">Care that starts<br />with <em>listening.</em></h1>
+          <h1 className="ui2Headline">Care that starts<br />with <em>love.</em></h1>
           <p className="ui2Lede">A full conversation about your health, your history and your life — before any remedy is chosen.</p>
           <div className="ui2Stats">
             <div><b>30 min</b><span>CONSULTATION</span></div>
