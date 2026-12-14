@@ -27,16 +27,20 @@ const remedies = [
   { name: "Honey", img: remedyImages.honey, benefits: ["Soothing for throat and cough", "Natural energy from simple sugars", "Traditionally used on minor skin irritations", "A gentle alternative to refined sugar"] },
 ];
 
-// First video verified from the channel; remaining slides open the channel
-// videos page until the exact first-10 list is confirmed — titles not invented.
+// Real videos from youtube.com/@DRMurtaza (channel RSS UC5NnZ6T2xJAFAbjLxIYZXxA,
+// fetched 15 Dec 2026): intro video first, then latest channel videos.
+// Real titles/thumbnails/links — nothing invented.
 const videos = [
-  { title: "Is Homeopathy Safe or Dangerous? Truth for Canadians!", caption: "Dr. Murtaza explains homeopathy safety for Canadian patients.", href: `https://www.youtube.com/watch?v=${INTRO_ID}`, img: `https://i.ytimg.com/vi/${INTRO_ID}/hqdefault.jpg` },
-  ...Array.from({ length: 9 }, (_, i) => ({
-    title: "Dr. Murtaza on YouTube",
-    caption: "Watch more talks and guidance from Dr Murtaza Clinic Canada on the official channel.",
-    href: `${YT}/videos`,
-    img: ["/clinic.jpg", "/consult.jpg", "/bottles.jpg"][i % 3],
-  })),
+  { title: "Is Homeopathy Safe or Dangerous? Truth for Canadians!", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=GTp2STmKXDA", img: "https://i.ytimg.com/vi/GTp2STmKXDA/hqdefault.jpg" },
+  { title: "November 21, 2026", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=2q0TPR-6Zms", img: "https://i.ytimg.com/vi/2q0TPR-6Zms/hqdefault.jpg" },
+  { title: "What is Relation between Arthritis and Honey Bee? Listen unique treatment by Dr. Murtaza", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=YO_MNOWxBw0", img: "https://i.ytimg.com/vi/YO_MNOWxBw0/hqdefault.jpg" },
+  { title: "A Thing of Beauty is a joy forever. Dr. Murtaza gave simple tips for beautiful face.", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=mm9gXSiHY8I", img: "https://i.ytimg.com/vi/mm9gXSiHY8I/hqdefault.jpg" },
+  { title: "Dr. Murtaza on Digestion Issues.", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=dYMwHlY4mtE", img: "https://i.ytimg.com/vi/dYMwHlY4mtE/hqdefault.jpg" },
+  { title: "March 31, 2026", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=fw1EgP9BK78", img: "https://i.ytimg.com/vi/fw1EgP9BK78/hqdefault.jpg" },
+  { title: "Watch Dr. Murtaza Canada", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=LY13qNhmcPw", img: "https://i.ytimg.com/vi/LY13qNhmcPw/hqdefault.jpg" },
+  { title: "January 25, 2026", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=ZiZClh1HeCA", img: "https://i.ytimg.com/vi/ZiZClh1HeCA/hqdefault.jpg" },
+  { title: "Vericose Veins, watch Dr. Murtaza Canada.", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=w_JKuUotNMs", img: "https://i.ytimg.com/vi/w_JKuUotNMs/hqdefault.jpg" },
+  { title: "Simple Tips to Stay Fit – Easy Diet Plan for Everyday Life | Stay Healthy Daily", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=FRpxP63oOOk", img: "https://i.ytimg.com/vi/FRpxP63oOOk/hqdefault.jpg" },
 ];
 
 function useReveal() {
@@ -176,7 +180,7 @@ export default function Home() {
             <a className="ytSlideCard" data-yt-slider="youtube-in-poster-spot" href={v.href} target="_blank" rel="noreferrer">
               <span className="ytSlideThumb">
                 <img src={v.img} alt={v.title} loading="eager" referrerPolicy="no-referrer"
-                onError={(e) => { const el = e.currentTarget; if (!el.dataset.fbk) { el.dataset.fbk = "1"; el.src = `https://i.ytimg.com/vi/${INTRO_ID}/mqdefault.jpg`; } }} />
+                onError={(e) => { const el = e.currentTarget; if (!el.dataset.fbk) { el.dataset.fbk = "1"; el.src = v.img.replace("hqdefault","mqdefault"); } }} />
                 <span className="playBtn" aria-hidden="true">▶</span>
                 <span className="ytSlideLabel">YOUTUBE</span>
               </span>
