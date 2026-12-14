@@ -110,3 +110,36 @@ body{margin:0;overscroll-behavior:none;overscroll-behavior-y:none;font-family:Ma
 .chatForm .send{min-height:52px;padding:0 19px;border:0;border-radius:999px;background:var(--dark);color:#fff;font:800 14px Manrope,system-ui,sans-serif;cursor:pointer}
 @media(min-width:621px){.phone{margin:18px auto;border-radius:40px}}
 @media(max-width:380px){.phone{padding:calc(12px + env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom))}.brand{font-size:14.5px}.bookBtn{padding:0 15px}.hero{padding:23px 16px 16px}.hero h1{font-size:47px}.card{padding:21px 16px}.bottleWrap{right:10px;top:-118px;width:78px}.bottleWrap img{width:78px}.productCopy{padding-right:88px}.productCopy h3{font-size:21px}.svcGrid{gap:8px}.svc{padding:16px 13px 18px;min-height:150px}}
+/* Bottom glass menu + product/reviews/blog sections */
+.phone{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+#home,#product,#reviews,#blog,#treatments,#booking{scroll-margin-top:calc(88px + env(safe-area-inset-top))}
+.bottomNav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:70;width:min(552px,calc(100% - 24px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;border-radius:999px}
+.bottomNav button{min-height:56px;border:0;border-radius:999px;background:transparent;color:var(--ink);font:800 12px Manrope,system-ui,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bottomNav button span{font-size:19px;line-height:1}
+.bottomNav button.active{background:var(--dark);color:#fff;box-shadow:0 10px 24px rgba(18,36,24,.3)}
+.bottomNav button.active span{color:#c4e884}
+.productDetail{display:flex;gap:16px;align-items:center;margin-top:18px;padding:18px;border-radius:24px}
+.productDetailImg{flex:0 0 104px;text-align:center}
+.productDetailImg img{width:92px;height:auto;display:block;margin:0 auto;filter:drop-shadow(0 14px 12px rgba(12,28,18,.3))}
+.productDetailCopy h3{font-size:22px;letter-spacing:-.02em;margin:0 0 5px}
+.productDetailCopy p{font-size:13.5px;line-height:1.65;color:var(--muted);margin:0}
+.productDetailCopy .priceLine{font-size:14px;font-weight:800;color:var(--accent);margin:0 0 8px}
+.detailList{margin:16px 0 0}
+.detailList .row{display:flex;justify-content:space-between;gap:16px;padding:12px 2px;border-top:1px solid rgba(255,255,255,.65);font-size:13.5px}
+.detailList dt{font-weight:700;color:var(--muted)}
+.detailList dd{font-weight:800;text-align:right;margin:0}
+.emptyBox{margin-top:18px;padding:28px 20px;border-radius:24px;text-align:center}
+.emptyIcon{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:var(--glass-strong);border:1px solid var(--stroke);display:grid;place-items:center;font-size:26px;color:#4c7609}
+.emptyBox h3{font-size:19px;margin:0 0 7px}
+.emptyBox p{font-size:13.5px;line-height:1.65;color:var(--muted);margin:0}
+.blogList{display:grid;gap:10px;margin-top:18px}
+.blogCard{padding:18px;border-radius:22px}
+.blogCard span{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(22,36,27,.9);color:#c4e884;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.blogCard h3{font-size:17px;letter-spacing:-.02em;margin:11px 0 6px}
+.blogCard p{font-size:13px;line-height:1.6;color:var(--muted);margin:0}
+.reviewForm textarea{display:block;border-radius:16px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);padding:14px 15px;font:600 16px/1.55 Manrope,system-ui,sans-serif;color:var(--ink);width:100%;min-width:0;max-width:100%;resize:vertical}
+.starRow{display:flex;align-items:center;gap:4px}
+.star{width:48px;height:48px;border:0;border-radius:14px;background:rgba(255,255,255,.55);color:rgba(22,36,27,.28);font-size:27px;line-height:1;cursor:pointer}
+.star.on{color:#e8a20c;background:rgba(255,255,255,.9);box-shadow:0 6px 16px rgba(232,162,12,.28)}
+.starHint{font-size:13px;font-weight:800;color:var(--muted);margin-left:6px}
+@media(max-width:380px){.phone{padding-bottom:calc(108px + env(safe-area-inset-bottom))}.bottomNav{width:calc(100% - 16px)}.productDetail{gap:12px;padding:15px}.productDetailImg{flex-basis:84px}.productDetailImg img{width:76px}.star{width:44px;height:44px}}
