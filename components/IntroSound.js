@@ -14,7 +14,7 @@ import { useEffect } from "react";
 // previous pass ends, equal-power crossfading tail into head, so there
 // is no pause, click or dip at the loop point — flow lagataar rehta hai.
 const HERO_VOLUME = 0.45;
-const BELOW_VOLUME = 0.25;
+const BELOW_VOLUME = 0; // Faraz 15 Dec 01:41: sound sirf hero tak, neeche fade out
 const CROSSFADE = 2.0; // seconds of tail/head overlap at every loop point
 const CLIP_URL = "/api/intro?v=continuous-loop-3";
 
@@ -36,7 +36,7 @@ export default function IntroSound() {
 
     const applyVolume = () => {
       if (ctx && master) {
-        master.gain.setTargetAtTime(targetVolume(), ctx.currentTime, 0.4);
+        master.gain.setTargetAtTime(targetVolume(), ctx.currentTime, 0.6); // smooth fade
       }
     };
 
@@ -153,7 +153,7 @@ export default function IntroSound() {
   return (
     <span
       hidden
-      data-intro-sound="continuous-loop-flow-no-pause-crossfade-hero-soft-medium-below-lower"
+      data-intro-sound="hero-only-sound-fade-out-below-continuous-loop"
       aria-hidden="true"
     />
   );

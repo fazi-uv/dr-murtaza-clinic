@@ -4,14 +4,14 @@ import { createPortal } from "react-dom";
 import { clinic, clinicSlots, onlineSlots, bookingWhatsAppUrl } from "../lib/clinic";
 
 const questions = [
-  { key: "name", text: "Assalamualaikum, welcome to Dr Murtaza Clinic Canada. I will help you book a 30-minute consultation. What is your full name?" },
+  { key: "name", text: "Hello. Welcome to Dr Murtaza Clinic Canada. I will help you book your visit. What is your name?" },
   { key: "phone", text: "Thank you. What is your phone number?" },
   { key: "email", text: "What is your email address?" },
-  { key: "concern", text: "What is your main health concern? (Booking intake only — the doctor will discuss details with you.)" },
-  { key: "duration", text: "How long have you had this concern?", quick: ["Less than 1 month", "1–6 months", "6–12 months", "More than 1 year"] },
-  { key: "medication", text: "Are you currently taking any medication? If yes, please write its name. If no, write: None", quick: ["None"] },
-  { key: "preferred", text: "What is your preferred date for the consultation? (e.g. Monday, or 20 Dec)" },
-  { key: "type", text: "Would you like an online consultation or in-person at the clinic?", quick: ["In-person", "Online"] },
+  { key: "concern", text: "What health problem do you have? Please tell me in simple words. The doctor will talk with you about it." },
+  { key: "duration", text: "How long do you have this problem?", quick: ["Less than 1 month", "1 to 6 months", "6 to 12 months", "More than 1 year"] },
+  { key: "medication", text: "Do you take any medicine now? If yes, write the name. If no, write: No medicine", quick: ["No medicine"] },
+  { key: "preferred", text: "Which day do you want to come? For example: Monday, or 20 December." },
+  { key: "type", text: "Do you want to come to the clinic, or talk online on video?", quick: ["Come to clinic", "Online video"] },
 ];
 
 export default function BookingChat({ open, onClose }) {
@@ -21,6 +21,8 @@ export default function BookingChat({ open, onClose }) {
   const [slot, setSlot] = useState("");
   const [done, setDone] = useState(false);
   const [sending, setSending] = useState(false);
+  const [voiceOn, setVoiceOn] = useState(true);
+  const [listening, setListening] = useState(false);
   const msgsRef = useRef(null);
   const overlayRef = useRef(null);
   const [vp, setVp] = useState(null);
@@ -57,6 +59,16 @@ export default function BookingChat({ open, onClose }) {
     el.addEventListener("touchmove", block, { passive: false });
     return () => el.removeEventListener("touchmove", block);
   }, [open]);
+  // Assistant speaks each question in simple English (patient can turn voice off).
+  useEffect(() => {
+    if (!open || !voiceOn || done || typeof window === "undefined" || !window.speechSynthesis) return;
+    const text = step < questions.length ? questions[step].text : "Please choose a time from the boxes. Then press Confirm on WhatsApp.";
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-CA"; u.rate = 0.92;
+    window.speechSynthesis.speak(u);
+    return () => window.speechSynthesis?.cancel();
+  }, [open, step, done, voiceOn]);
   if (!open) return null;
 
   const showSlots = step >= questions.length && !done;
@@ -76,15 +88,27 @@ export default function BookingChat({ open, onClose }) {
     if (!win) window.location.href = url;
     setSending(false); setDone(true);
   }
-  function reset() { setStep(0); setAnswers({}); setInput(""); setSlot(""); setDone(false); onClose(); }
+  function listen() {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { alert("Voice typing is not available on this phone. Please type your answer."); return; }
+    const rec = new SR();
+    rec.lang = "en-CA"; rec.interimResults = false;
+    setListening(true);
+    rec.onresult = (e) => { const t = e.results?.[0]?.[0]?.transcript || ""; setListening(false); if (t.trim()) answer(t); };
+    rec.onerror = () => setListening(false);
+    rec.onend = () => setListening(false);
+    try { rec.start(); } catch { setListening(false); }
+  }
+  function reset() { window.speechSynthesis?.cancel(); setStep(0); setAnswers({}); setInput(""); setSlot(""); setDone(false); onClose(); }
 
-  const currentQ = !done && step < questions.length ? questions[step].text : showSlots ? "Please choose an available slot from the boxes below." : "";
+  const currentQ = !done && step < questions.length ? questions[step].text : showSlots ? "Please choose a time from the boxes below." : "";
   return createPortal(
     <div className="chatOverlay" ref={overlayRef} role="dialog" aria-modal="true" aria-label="Book consultation" style={vp ? { height: `${vp.height}px`, maxHeight: `${vp.height}px`, top: `${vp.top}px`, bottom: "auto" } : undefined}>
       <div className="chat glass">
         <div className="chatHead">
           <img src="/dr-murtaza-portrait.jpg" alt="Dr. Murtaza" />
-          <div><b>Book Consultation</b><br /><small>Dr Murtaza Clinic Canada · intake assistant</small></div>
+          <div><b>Book Consultation</b><br /><small>Speak or type your answer · simple English</small></div>
+          <button onClick={() => { setVoiceOn(v => !v); window.speechSynthesis?.cancel(); }} aria-label="Voice on or off" title="Voice on/off">{voiceOn ? "🔊" : "🔇"}</button>
           <button onClick={reset} aria-label="Close">✕</button>
         </div>
         <div className="progressWrap">Question {Math.min(step+1,8)} of 8<div className="progress"><i style={{ width: `${Math.min(100, (step / questions.length) * 100)}%` }} /></div></div>
@@ -108,7 +132,7 @@ export default function BookingChat({ open, onClose }) {
               {answers[q.key] && <div className="msg user">{answers[q.key]}</div>}
             </div>
           ))}
-          {showSlots && <div className="msg bot">Thank you. Please choose an available slot from the boxes above.</div>}
+          {showSlots && <div className="msg bot">Thank you. Please choose a time from the boxes above.</div>}
           {done && <div className="msg bot">{`Thank you, ${answers.name || ""}.\n\nWe opened WhatsApp for you. Your booking details are already written there. Please press Send in WhatsApp. The clinic will reply and confirm your time: ${slot} (${answers.type || ""}, ${answers.preferred || ""}).\n\nIf WhatsApp did not open, tap the green button below. You can also call ${clinic.phone}.`}</div>}
         </div>
 
@@ -117,7 +141,8 @@ export default function BookingChat({ open, onClose }) {
         )}
         {!showSlots && !done && (
           <form className="chatForm" onSubmit={(e) => { e.preventDefault(); answer(input); }}>
-            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Type your answer…" />
+            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Type here, or tap the mic and speak…" />
+            <button className="send" type="button" onClick={listen} aria-label="Speak your answer" style={listening ? { background: "#dc2626" } : undefined}>{listening ? "Listening…" : "🎤 Speak"}</button>
             <button className="send" type="submit">Send</button>
           </form>
         )}
