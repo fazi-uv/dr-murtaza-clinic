@@ -119,7 +119,7 @@ export default function BookingChat({ open, onClose }) {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       stream.getTracks().forEach((t) => t.stop());
     } catch {
-      setMicMsg("Microphone is blocked. Please allow microphone for this website in your browser settings, then tap Speak again. Or type your answer below.");
+      setMicMsg("Microphone is blocked. Please allow microphone for this website in your browser settings, then tap the microphone again. Or type your answer below.");
       return;
     }
     const rec = new SR();
@@ -131,7 +131,7 @@ export default function BookingChat({ open, onClose }) {
       const t = heardRef.current.trim();
       setListening(false);
       if (t && !sentRef.current) { sentRef.current = true; setMicMsg(""); answer(t); }
-      else if (!t) setMicMsg("I did not hear you. Please tap Speak and talk close to the phone, or type below.");
+      else if (!t) setMicMsg("I did not hear you. Please tap the microphone and talk close to the phone, or type below.");
     };
     rec.onstart = () => { setListening(true); setMicMsg("Listening… please speak now."); noSpeechTimer = setTimeout(() => { if (!heardRef.current.trim()) { try { rec.stop(); } catch {} } }, 8000); };
     rec.onresult = (e) => {
@@ -143,17 +143,17 @@ export default function BookingChat({ open, onClose }) {
       heardRef.current = (finalText + interim).trim();
       if (heardRef.current) { setInput(heardRef.current); setMicMsg("Listening… " + heardRef.current); }
       clearTimeout(silenceTimer);
-      if (finalText.trim()) silenceTimer = setTimeout(() => { try { rec.stop(); } catch {} }, 1600); // auto-send after short pause
+      if (heardRef.current) silenceTimer = setTimeout(() => { try { rec.stop(); } catch {} }, 1800); // bolna chhode/pause ho to auto-send
     };
     rec.onerror = (e) => {
       clearTimeout(silenceTimer); clearTimeout(noSpeechTimer); setListening(false);
-      if (e.error === "not-allowed" || e.error === "service-not-allowed") setMicMsg("Microphone is blocked. Please allow microphone for this website, then tap Speak again. Or type below.");
-      else if (e.error === "no-speech") setMicMsg("I did not hear you. Please tap Speak and talk close to the phone, or type below.");
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") setMicMsg("Microphone is blocked. Please allow microphone for this website, then tap the microphone again. Or type below.");
+      else if (e.error === "no-speech") setMicMsg("I did not hear you. Please tap the microphone and talk close to the phone, or type below.");
       else if (e.error === "language-not-supported") { rec.lang = "en-US"; try { rec.start(); } catch { setMicMsg("Voice problem. Please type your answer below."); } }
-      else if (e.error !== "aborted") setMicMsg("Voice problem (" + e.error + "). Please tap Speak again, or type below.");
+      else if (e.error !== "aborted") setMicMsg("Voice problem (" + e.error + "). Please tap the microphone again, or type below.");
     };
     rec.onend = finish;
-    try { rec.start(); } catch { setListening(false); setMicMsg("Voice could not start. Please tap Speak again, or type below."); }
+    try { rec.start(); } catch { setListening(false); setMicMsg("Voice could not start. Please tap the microphone again, or type below."); }
   }
   listenRef.current = listen;
   function reset() { window.speechSynthesis?.cancel(); setMode(null); setStep(0); setAnswers({}); setInput(""); setSlot(""); setDone(false); onClose(); }
@@ -165,7 +165,6 @@ export default function BookingChat({ open, onClose }) {
         <div className="chatHead">
           <img src="/dr-murtaza-portrait.jpg" alt="Dr. Murtaza" />
           <div><b>Book Consultation</b><br /><small>Speak or type your answer · simple English</small></div>
-          <button onClick={() => { setVoiceOn(v => !v); window.speechSynthesis?.cancel(); }} aria-label="Voice on or off" title="Voice on/off">{voiceOn ? "🔊" : "🔇"}</button>
           <button onClick={reset} aria-label="Close">✕</button>
         </div>
         <div className="progressWrap">Question {Math.min(step+1,questions.length)} of {questions.length}<div className="progress"><i style={{ width: `${Math.min(100, (step / questions.length) * 100)}%` }} /></div></div>
@@ -216,12 +215,19 @@ export default function BookingChat({ open, onClose }) {
         )}
         {micMsg && mode && !done && <div role="status" style={{margin:"8px 4px",padding:"10px 12px",borderRadius:12,background:listening?"rgba(220,38,38,.18)":"rgba(250,204,21,.16)",color:"#fff",fontWeight:700,fontSize:14}}>{listening?"🔴 ":""}{micMsg}</div>}
         {mode && !showSlots && !done && (
+          mode === "voice" ? (
+          <div className="chatForm voiceForm" data-mic-icon="only">
+            <input value={input} readOnly placeholder={listening ? "Listening… speak now" : "Tap the microphone and speak…"} aria-label="Your spoken answer" />
+            <button className={`micBtn${listening ? " listening" : ""}`} type="button" onClick={listen} aria-label={listening ? "Stop and send" : "Tap and speak"} title={listening ? "Stop and send" : "Tap and speak"}>
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor" stroke="none"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
+            </button>
+          </div>
+          ) : (
           <form className="chatForm" onSubmit={(e) => { e.preventDefault(); answer(input); }}>
-            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={listening ? "Listening… speak now" : "Type here, or tap Speak and talk…"} />
-            <button className="send" type="button" onClick={listen} aria-label="Speak your answer" style={listening ? { background: "#dc2626" } : undefined}>{listening ? "⏹ Stop" : "🎤 Speak"}</button>
-            <button className="send" type="submit">Send</button>
+            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Type your answer here…" />
+            <button className="send" type="submit" aria-label="Send answer">Send</button>
           </form>
-        )}
+          ))}
         {done && <div className="chatForm" style={{ flexDirection: "column", gap: 8 }}>
           <a className="submitBtn" style={{ background: "#25d366", textDecoration: "none" }} href={waUrl()} target="_blank" rel="noreferrer">Open WhatsApp and send booking</a>
           <button className="submitBtn" onClick={reset}>Done</button>
