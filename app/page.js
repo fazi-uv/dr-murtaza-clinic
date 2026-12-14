@@ -69,7 +69,7 @@ function Slider({ items, interval, render, label }) {
     return () => clearInterval(t);
   }, [paused, items.length, interval]);
   return (
-    <div className="slider" aria-label={label}
+    <div className="slider" aria-label={label} data-interval={interval}
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}
       onTouchStart={(e) => { setPaused(true); touchX.current = e.touches[0].clientX; }}
       onTouchEnd={(e) => {
@@ -194,7 +194,7 @@ export default function Home() {
         <span className="eyebrowNavy">Natural remedies</span>
         <h2 className="sectionTitle">Nature&apos;s <em>everyday</em> helpers</h2>
         <p className="sectionLede">Simple kitchen remedies have been valued for generations. Explore their traditional benefits — and always ask the clinic what is right for you.</p>
-        <Slider label="Natural remedies benefits" interval={4500} items={remedies} render={(r) => (
+        <Slider label="Natural remedies benefits" interval={2000} items={remedies} render={(r) => (
           <article className="remedyCard">
             <img src={r.img} alt={r.name} loading="lazy" />
             <div className="remedyCopy">
