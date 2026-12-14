@@ -33,7 +33,7 @@ export default function BookingChat({ open, onClose }) {
     const prev = { position: b.style.position, top: b.style.top, left: b.style.left, right: b.style.right, width: b.style.width, overflow: b.style.overflow, hOverflow: h.style.overflow, overscroll: h.style.overscrollBehavior };
     b.style.position = "fixed"; b.style.top = `-${y}px`; b.style.left = "0"; b.style.right = "0"; b.style.width = "100%"; b.style.overflow = "hidden";
     h.style.overflow = "hidden"; h.style.overscrollBehavior = "none";
-    const main = document.querySelector("main.phone");
+    const main = document.querySelector("main");
     if (main) { main.inert = true; main.setAttribute("aria-hidden", "true"); }
     return () => {
       b.style.position = prev.position; b.style.top = prev.top; b.style.left = prev.left; b.style.right = prev.right; b.style.width = prev.width; b.style.overflow = prev.overflow;

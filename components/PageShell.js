@@ -1,14 +1,14 @@
 import Link from "next/link";
 import BottomNav from "./BottomNav";
 import { clinic } from "../lib/clinic";
+import Logo from "./Logo";
 
 export default function PageShell({ eyebrow, title, accent, lede, children }) {
   return (
     <main className="phone">
       <header className="topbar glass">
         <Link className="backBtn" href="/" aria-label="Back to home">←</Link>
-        <div className="leaf">❦</div>
-        <div className="brand">Dr. Murtaza Clinic<small>Wellness Center · Surrey</small></div>
+        <Logo />
         <Link className="bookBtn" href="/booking">Book</Link>
       </header>
       <section className="hero glass pageHero">
