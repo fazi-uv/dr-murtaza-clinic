@@ -143,3 +143,37 @@ body{margin:0;overscroll-behavior:none;overscroll-behavior-y:none;font-family:Ma
 .star.on{color:#e8a20c;background:rgba(255,255,255,.9);box-shadow:0 6px 16px rgba(232,162,12,.28)}
 .starHint{font-size:13px;font-weight:800;color:var(--muted);margin-left:6px}
 @media(max-width:380px){.phone{padding-bottom:calc(108px + env(safe-area-inset-bottom))}.bottomNav{width:calc(100% - 16px)}.productDetail{gap:12px;padding:15px}.productDetailImg{flex-basis:84px}.productDetailImg img{width:76px}.star{width:44px;height:44px}}
+/* Full pages: product / reviews / booking / admin */
+.bottomNav a{min-height:56px;border-radius:999px;background:transparent;color:var(--ink);font:800 12px Manrope,system-ui,sans-serif;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.bottomNav a span{font-size:19px;line-height:1}
+.bottomNav a.active{background:var(--dark);color:#fff;box-shadow:0 10px 24px rgba(18,36,24,.3)}
+.bottomNav a.active span{color:#c4e884}
+.backBtn{flex:0 0 44px;width:44px;height:44px;border-radius:50%;background:var(--glass-strong);border:1px solid var(--stroke);color:var(--ink);display:grid;place-items:center;font-size:19px;font-weight:800;text-decoration:none}
+.bookBtn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.pageHero h1{font-size:42px}
+.productHero{position:relative;margin-top:4px;border-radius:26px;overflow:hidden;min-height:300px;display:grid;place-items:center;padding:26px}
+.productHeroBg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(3px) saturate(130%) brightness(1.02);transform:scale(1.06)}
+.productHeroBottle{position:relative;width:150px;height:auto;filter:drop-shadow(0 22px 18px rgba(12,28,18,.38))}
+.priceLineBig{font-size:17px;font-weight:800;color:var(--accent);margin:0 0 10px}
+.reviewCard{margin-top:14px;padding:18px;border-radius:22px}
+.reviewHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.reviewHead b{font-size:16px;letter-spacing:-.01em}
+.reviewStars{color:#e8a20c;font-size:18px;letter-spacing:2px;margin:6px 0}
+.reviewStars span{color:rgba(22,36,27,.25)}
+.reviewCard p{font-size:14.5px;line-height:1.65;color:var(--muted);margin:0}
+.statusPill{padding:5px 11px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:rgba(232,162,12,.2);color:#8a5c00}
+.statusPill.approved{background:rgba(82,127,12,.18);color:#3d6106}
+.statusPill.hidden{background:rgba(22,36,27,.14);color:var(--muted)}
+.adminStats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.adminStat{min-height:64px;border-radius:18px;border:1px solid var(--stroke);background:var(--glass-soft);font-family:Manrope,system-ui,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink)}
+.adminStat b{font-size:20px}
+.adminStat small{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.adminStat.active{background:var(--dark);color:#fff}
+.adminStat.active small{color:#cfe3c8}
+.adminActions{display:flex;gap:8px;margin-top:14px}
+.adminActions button{flex:1;min-height:46px;border-radius:999px;font:800 13px Manrope,system-ui,sans-serif;cursor:pointer;border:1px solid var(--stroke)}
+.adminActions button:disabled{opacity:.45;cursor:default}
+.approveBtn{background:var(--dark);color:#fff;border:0!important}
+.hideBtn{background:rgba(255,255,255,.65);color:var(--ink)}
+.deleteBtn{background:rgba(190,40,40,.12);color:#a11f1f;border-color:rgba(190,40,40,.35)!important}
+@media(max-width:380px){.pageHero h1{font-size:36px}.productHeroBottle{width:128px}.adminActions{flex-direction:column}}
