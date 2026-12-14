@@ -638,3 +638,8 @@ img{max-width:100%}
 .heroTitleMask{position:absolute;top:0;left:0;right:0;height:96px;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(7,17,32,.96) 0%,rgba(7,17,32,.88) 55%,rgba(7,17,32,0) 100%)}
 /* Video thumbnails clearly visible (Faraz 15 Dec 00:00 PKT) */
 .ytSlideThumb img{opacity:1;visibility:visible;object-fit:cover;object-position:center}
+
+/* Initial pause icon never visible (Faraz 15 Dec 00:02 PKT): solid navy
+   cover over whole video band until PLAYING + delay, then fade out. */
+.heroRestartMask{z-index:4;background:linear-gradient(180deg,#0d2b52,#081a33)}
+.heroRestartMask.on{opacity:1}
