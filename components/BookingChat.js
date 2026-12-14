@@ -24,10 +24,17 @@ export default function BookingChat({ open, onClose }) {
   const [sending, setSending] = useState(false);
   const [voiceOn, setVoiceOn] = useState(true);
   const [listening, setListening] = useState(false);
+  const [micMsg, setMicMsg] = useState("");
+  const recRef = useRef(null);
+  const heardRef = useRef("");
+  const sentRef = useRef(false);
+  const stepRef = useRef(0); stepRef.current = step;
+  const listenRef = useRef(null);
   const [mode, setMode] = useState(null); // "text" | "voice" — asked at chat start
   const msgsRef = useRef(null);
   const overlayRef = useRef(null);
   const [vp, setVp] = useState(null);
+  useEffect(() => { window.dispatchEvent(new CustomEvent("clinic-chat", { detail: { open } })); if (!open) { try { recRef.current?.stop(); } catch {} window.speechSynthesis?.cancel(); } }, [open]);
   useEffect(() => { const el = msgsRef.current; if (el) requestAnimationFrame(() => { el.scrollTop = el.scrollHeight; }); }, [step, done, slot, open]);
   // Hard scroll-lock: pin body at current scroll pos so background cannot move/be touched (iOS ignores overflow:hidden alone)
   useEffect(() => {
@@ -68,6 +75,7 @@ export default function BookingChat({ open, onClose }) {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     u.lang = "en-CA"; u.rate = 0.92;
+    u.onend = () => { if (mode === "voice" && step < questions.length) setTimeout(() => listenRef.current?.(), 350); };
     window.speechSynthesis.speak(u);
     return () => window.speechSynthesis?.cancel();
   }, [open, step, done, voiceOn, mode]);
@@ -93,17 +101,54 @@ export default function BookingChat({ open, onClose }) {
     if (!win) window.location.href = url;
     setSending(false); setDone(true);
   }
-  function listen() {
+  async function listen() {
+    if (listening) { try { recRef.current?.stop(); } catch {} return; }
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { alert("Voice typing is not available on this phone. Please type your answer."); return; }
+    if (!SR) { setMicMsg("Voice is not available on this phone/browser. Please type your answer below."); return; }
+    window.speechSynthesis?.cancel(); // assistant voice must not block/confuse the mic
+    setMicMsg("");
+    // Ask mic permission first (clear prompt); release stream, recognition opens its own.
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach((t) => t.stop());
+    } catch {
+      setMicMsg("Microphone is blocked. Please allow microphone for this website in your browser settings, then tap Speak again. Or type your answer below.");
+      return;
+    }
     const rec = new SR();
-    rec.lang = "en-CA"; rec.interimResults = false;
-    setListening(true);
-    rec.onresult = (e) => { const t = e.results?.[0]?.[0]?.transcript || ""; setListening(false); if (t.trim()) answer(t); };
-    rec.onerror = () => setListening(false);
-    rec.onend = () => setListening(false);
-    try { rec.start(); } catch { setListening(false); }
+    recRef.current = rec; heardRef.current = ""; sentRef.current = false;
+    rec.lang = "en-CA"; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 1;
+    let silenceTimer = null, noSpeechTimer = null;
+    const finish = () => {
+      clearTimeout(silenceTimer); clearTimeout(noSpeechTimer);
+      const t = heardRef.current.trim();
+      setListening(false);
+      if (t && !sentRef.current) { sentRef.current = true; setMicMsg(""); answer(t); }
+      else if (!t) setMicMsg("I did not hear you. Please tap Speak and talk close to the phone, or type below.");
+    };
+    rec.onstart = () => { setListening(true); setMicMsg("Listening… please speak now."); noSpeechTimer = setTimeout(() => { if (!heardRef.current.trim()) { try { rec.stop(); } catch {} } }, 8000); };
+    rec.onresult = (e) => {
+      let finalText = "", interim = "";
+      for (let i = 0; i < e.results.length; i++) {
+        const r = e.results[i];
+        if (r.isFinal) finalText += r[0].transcript + " "; else interim += r[0].transcript;
+      }
+      heardRef.current = (finalText + interim).trim();
+      if (heardRef.current) { setInput(heardRef.current); setMicMsg("Listening… " + heardRef.current); }
+      clearTimeout(silenceTimer);
+      if (finalText.trim()) silenceTimer = setTimeout(() => { try { rec.stop(); } catch {} }, 1600); // auto-send after short pause
+    };
+    rec.onerror = (e) => {
+      clearTimeout(silenceTimer); clearTimeout(noSpeechTimer); setListening(false);
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") setMicMsg("Microphone is blocked. Please allow microphone for this website, then tap Speak again. Or type below.");
+      else if (e.error === "no-speech") setMicMsg("I did not hear you. Please tap Speak and talk close to the phone, or type below.");
+      else if (e.error === "language-not-supported") { rec.lang = "en-US"; try { rec.start(); } catch { setMicMsg("Voice problem. Please type your answer below."); } }
+      else if (e.error !== "aborted") setMicMsg("Voice problem (" + e.error + "). Please tap Speak again, or type below.");
+    };
+    rec.onend = finish;
+    try { rec.start(); } catch { setListening(false); setMicMsg("Voice could not start. Please tap Speak again, or type below."); }
   }
+  listenRef.current = listen;
   function reset() { window.speechSynthesis?.cancel(); setMode(null); setStep(0); setAnswers({}); setInput(""); setSlot(""); setDone(false); onClose(); }
 
   const currentQ = !mode ? "Hello. Welcome to Dr Murtaza Clinic Canada. Do you want text chat or voice talk?" : !done && step < questions.length ? questions[step].text : showSlots ? "Thank you. Now I will send you to the doctor. Please choose a time below, then press Confirm on WhatsApp." : "";
@@ -161,10 +206,11 @@ export default function BookingChat({ open, onClose }) {
         <div className="chatFoot glassSoft">{mode && !showSlots && !done && questions[step]?.quick && (
           <div className="quick">{questions[step].quick.map((q) => <button key={q} onClick={() => answer(q)}>{q}</button>)}</div>
         )}
+        {micMsg && mode && !done && <div role="status" style={{margin:"8px 4px",padding:"10px 12px",borderRadius:12,background:listening?"rgba(220,38,38,.18)":"rgba(250,204,21,.16)",color:"#fff",fontWeight:700,fontSize:14}}>{listening?"🔴 ":""}{micMsg}</div>}
         {mode && !showSlots && !done && (
           <form className="chatForm" onSubmit={(e) => { e.preventDefault(); answer(input); }}>
-            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Type here, or tap the mic and speak…" />
-            <button className="send" type="button" onClick={listen} aria-label="Speak your answer" style={listening ? { background: "#dc2626" } : undefined}>{listening ? "Listening…" : "🎤 Speak"}</button>
+            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder={listening ? "Listening… speak now" : "Type here, or tap Speak and talk…"} />
+            <button className="send" type="button" onClick={listen} aria-label="Speak your answer" style={listening ? { background: "#dc2626" } : undefined}>{listening ? "⏹ Stop" : "🎤 Speak"}</button>
             <button className="send" type="submit">Send</button>
           </form>
         )}

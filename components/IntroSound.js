@@ -22,6 +22,7 @@ export default function IntroSound() {
   useEffect(() => {
     let unlocked = false;
     let heroVisible = false;
+    let chatOpen = false;
     let io = null;
     let observed = null;
     let ctx = null;
@@ -32,11 +33,13 @@ export default function IntroSound() {
     let scheduler = null;
     const sources = new Set();
 
-    const targetVolume = () => (heroVisible ? HERO_VOLUME : BELOW_VOLUME);
+    const targetVolume = () => (chatOpen ? 0 : heroVisible ? HERO_VOLUME : BELOW_VOLUME); // Faraz: chat on = background bilkul clear, no sound
 
     const applyVolume = () => {
+      const v = document.getElementById("heroIntroVideo");
+      if (v && !v.muted) v.volume = targetVolume();
       if (ctx && master) {
-        master.gain.setTargetAtTime(targetVolume(), ctx.currentTime, 0.6); // smooth fade
+        master.gain.setTargetAtTime(targetVolume(), ctx.currentTime, chatOpen ? 0.08 : 0.6); // chat: fast mute; else smooth fade
       }
     };
 
@@ -119,6 +122,8 @@ export default function IntroSound() {
       unlocked = true;
       startAudio();
     };
+    const onChat = (e) => { chatOpen = !!e.detail?.open; applyVolume(); };
+    window.addEventListener("clinic-chat", onChat);
     window.addEventListener("pointerdown", unlock);
     window.addEventListener("touchstart", unlock, { passive: true });
     window.addEventListener("keydown", unlock);
@@ -144,6 +149,7 @@ export default function IntroSound() {
       io?.disconnect();
       sources.forEach((s) => { try { s.stop(); } catch {} });
       ctx?.close?.().catch(() => {});
+      window.removeEventListener("clinic-chat", onChat);
       window.removeEventListener("pointerdown", unlock);
       window.removeEventListener("touchstart", unlock);
       window.removeEventListener("keydown", unlock);
@@ -153,7 +159,7 @@ export default function IntroSound() {
   return (
     <span
       hidden
-      data-intro-sound="hero-only-sound-fade-out-below-continuous-loop"
+      data-intro-sound="hero-only-muted-during-chat-clear-background"
       aria-hidden="true"
     />
   );
