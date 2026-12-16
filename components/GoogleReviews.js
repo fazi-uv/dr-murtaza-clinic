@@ -83,10 +83,11 @@ export default function GoogleReviews() {
               aria-label={`Review ${i + 1} of ${count}`}
             >
               <div className="gReviewHead">
-                <span className="gAvatar" aria-hidden="true">G</span>
+                <span className="gAvatar" aria-hidden="true">{(r.name||"G").charAt(0).toUpperCase()}</span>
                 <div>
-                  <b>Google patient review</b>
-                  <span>Dr. Murtaza Clinic · White Rock, BC</span>
+                  <b>{r.name || "Google patient review"}</b>
+                  <span className="gReviewStars" aria-label={`${r.stars||5} out of 5 stars`}>{"★".repeat(r.stars||5)}</span>
+                  <span>Dr. Murtaza Clinic · White Rock, BC{r.date ? ` · ${r.date}` : ""}</span>
                 </div>
               </div>
               <p>“{r.text}”</p>

@@ -9,6 +9,7 @@ import { clinic } from "../lib/clinic";
 import { remedyImages } from "../lib/remedyImages";
 import { INTRO_POSTER } from "../lib/introPoster";
 import { posterImages } from "../lib/posterImages";
+import { galleryImages } from "../lib/galleryImages";
 
 const FB = "https://www.facebook.com/DrMurtazaIqbal/";
 const YT = "https://www.youtube.com/c/drmurtaza";
@@ -253,6 +254,20 @@ export default function Home() {
         </div>
       </section>
 
+
+      <section className="section reveal fromLeft" id="gallery">
+        <span className="eyebrowNavy">Gallery</span>
+        <h2 className="sectionTitle">Dr. Murtaza in <em>pictures</em></h2>
+        <p className="sectionLede">Moments from the clinic, talks and community events. Swipe to see more.</p>
+        <div className="galleryWrap">
+          <Slider items={galleryImages} interval={3000} label="Clinic gallery photos"
+            render={(src) => (
+              <figure className="galleryCard">
+                <img src={src} alt="Dr Murtaza Clinic Canada gallery photo" loading="lazy" />
+              </figure>
+            )} />
+        </div>
+      </section>
 
       <section className="section reveal fromRight" id="reviews">
         <span className="eyebrowNavy">Patient reviews</span>
