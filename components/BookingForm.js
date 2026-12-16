@@ -26,7 +26,7 @@ export default function BookingForm() {
     if (type === "inperson" && date && new Date(date + "T12:00:00").getDay() === 5) { setError("The clinic is closed on Fridays. Please choose another date, or select Online."); return; }
     if (!slot) { setError("Please select an available slot."); return; }
     setError("");
-    setDetails({ name: f.get("name"), phone: f.get("phone"), email: f.get("email"), concern: f.get("concern"), date, type, slot });
+    setDetails({ name: f.get("name"), phone: f.get("phone"), email: f.get("email"), concern: f.get("concern"), painWhere: f.get("painWhere"), duration: f.get("duration"), medication: f.get("medication"), date, type, slot });
     setStep(2);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -55,7 +55,7 @@ export default function BookingForm() {
         <span className="eyebrow glassSoft">Step 2 of 2 · Review</span>
         <h2>Confirm your <span style={{ color: "var(--accent)" }}>booking</span></h2>
         <dl className="detailList">
-          {[["Name",details.name],["Phone",details.phone],["Email",details.email],["Type",details.type === "online" ? "Online" : "In-person — 15388 24 Ave, White Rock"],["Date",details.date],["Time",`${details.slot} to ${endTime(details.slot)} (30 min)`],["Main concern",details.concern || "—"]].map(([k,v]) => (
+          {[["Name",details.name],["Phone",details.phone],["Email",details.email],["Type",details.type === "online" ? "Online" : "In-person — 15388 24 Ave, White Rock"],["Date",details.date],["Time",`${details.slot} to ${endTime(details.slot)} (30 min)`],["Health problem",details.concern || "—"],["Pain where",details.painWhere || "—"],["Since when",details.duration || "—"],["Medicines now",details.medication || "—"]].map(([k,v]) => (
             <div className="row" key={k}><dt>{k}</dt><dd>{v}</dd></div>
           ))}
         </dl>
@@ -78,9 +78,12 @@ export default function BookingForm() {
       </div>
       <form className="bookingForm" onSubmit={toReview}>
         <label>Full name<input name="name" required autoComplete="name" defaultValue={details?.name || ""} /></label>
-        <label>Phone<input name="phone" required type="tel" autoComplete="tel" defaultValue={details?.phone || ""} /></label>
-        <label>Email<input name="email" required type="email" autoComplete="email" defaultValue={details?.email || ""} /></label>
-        <label>Main concern (optional)<input name="concern" placeholder="What would you like help with?" defaultValue={details?.concern || ""} /></label>
+        <label>Phone / WhatsApp number<input name="phone" required type="tel" autoComplete="tel" placeholder="Your WhatsApp number" defaultValue={details?.phone || ""} /></label>
+        <label>Email (optional)<input name="email" type="email" autoComplete="email" defaultValue={details?.email || ""} /></label>
+        <label>Your health problem<input name="concern" placeholder="What is your problem?" defaultValue={details?.concern || ""} /></label>
+        <label>Pain — where? (if any)<input name="painWhere" placeholder="Where is the pain?" defaultValue={details?.painWhere || ""} /></label>
+        <label>Since when?<input name="duration" placeholder="How long have you had this problem?" defaultValue={details?.duration || ""} /></label>
+        <label>Medicines you take now<input name="medication" placeholder="Medicine names, or write: none" defaultValue={details?.medication || ""} /></label>
         <label>Consultation type
           <select value={type} onChange={e => { setType(e.target.value); setSlot(""); }}>
             <option value="inperson">In-person — 15388 24 Ave, White Rock</option>

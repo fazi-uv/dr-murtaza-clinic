@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-const BookingChat = dynamic(() => import("../components/BookingChat"), { ssr: false });
+const BookingForm = dynamic(() => import("../components/BookingForm"), { ssr: false });
 import GoogleReviews from "../components/GoogleReviews";
 import BottomNav from "../components/BottomNav";
 import Logo from "../components/Logo";
@@ -178,7 +178,7 @@ const loadGallery = () => Promise.all([import("../lib/galleryImages"), import(".
 const loadLifeMoments = () => Promise.all([import("../lib/lifeMomentsA"), import("../lib/lifeMomentsB"), import("../lib/lifeMomentsC"), import("../lib/lifeMomentsD")]).then(([a, b, c, d]) => [...a.lifeMomentsA, ...b.lifeMomentsB, ...c.lifeMomentsC, ...d.lifeMomentsD]);
 
 export default function Home() {
-  const [chatOpen, setChatOpen] = useState(false);
+  const [formOpen, setFormOpen] = useState(false);
   useReveal();
   // Self-hosted cut intro clip (Faraz 15 Dec 00:11 PKT: ye clip upload
   // karo). It ENDS at the full Dr Murtaza name — no Singh/studio segment
@@ -227,7 +227,7 @@ export default function Home() {
             <div><b>White Rock</b><span>BC · CANADA</span></div>
           </div>
           <div className="ui2Btns">
-            <button className="btnBlue" type="button" onClick={() => setChatOpen(true)}>Book Consultation →</button>
+            <button className="btnBlue" type="button" onClick={() => setFormOpen(true)}>Book Consultation →</button>
             <a className="btnGhost" href={clinic.phoneHref}>{clinic.phone}</a>
           </div>
           <div className="connectRow">
@@ -331,7 +331,7 @@ export default function Home() {
             <span className="diabetesPosterFoot">Hoffman tradition · Dr Murtaza Clinic Canada</span>
           </div>
           <div className="heroBtns diabetesBtns">
-            <button className="btnBlue" type="button" onClick={() => setChatOpen(true)}>Book Consultation →</button>
+            <button className="btnBlue" type="button" onClick={() => setFormOpen(true)}>Book Consultation →</button>
             <a className="btnGhost" href={clinic.phoneHref}>Call {clinic.phone}</a>
           </div>
           <p className="disclaimer diabetesNote"><span aria-hidden="true">ⓘ</span> Important: no treatment can guarantee reversal or cure of diabetes. Results vary from person to person. Please never stop or change prescribed diabetes medication without your doctor&apos;s advice, and seek urgent medical care for emergencies.</p>
@@ -375,7 +375,7 @@ export default function Home() {
             <div><dt>Website</dt><dd><a href="https://chclinic.ca">chclinic.ca</a></dd></div>
           </dl>
           <div className="heroBtns">
-            <button className="btnBlue" type="button" onClick={() => setChatOpen(true)}>Book Consultation →</button>
+            <button className="btnBlue" type="button" onClick={() => setFormOpen(true)}>Book Consultation →</button>
             <a className="btnGhost" href={clinic.phoneHref}>Call {clinic.phone}</a>
           </div>
           <p className="disclaimer">Booking intake only — no diagnosis or medical advice online. In an emergency, call 911.</p>
@@ -397,7 +397,7 @@ export default function Home() {
           </span>
           Call {clinic.phone}
         </a>
-        <button className="floatBtn floatBook" type="button" onClick={() => setChatOpen(true)} aria-label="Book Consultation">
+        <button className="floatBtn floatBook" type="button" onClick={() => setFormOpen(true)} aria-label="Book Consultation">
           <span className="floatIcon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
           </span>
@@ -406,7 +406,12 @@ export default function Home() {
       </div>
 
       <BottomNav />
-      <BookingChat open={chatOpen} onClose={() => setChatOpen(false)} />
+      {formOpen && (
+        <div className="bookingModal" role="dialog" aria-modal="true" aria-label="Book Consultation form">
+          <button type="button" className="bookingModalClose" aria-label="Close booking form" onClick={() => setFormOpen(false)}>✕</button>
+          <div className="bookingModalInner"><BookingForm /></div>
+        </div>
+      )}
     </main>
   );
 }
