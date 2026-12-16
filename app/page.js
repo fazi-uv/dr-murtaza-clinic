@@ -131,7 +131,7 @@ function LazyPhotoSlider({ load, interval, label, alt }) {
     </div>
   );
 }
-const loadGallery = () => Promise.all([import("../lib/galleryImages"), import("../lib/meetupsImages")]).then(([g, m]) => [...g.galleryImages, ...m.meetupsImages]);
+const loadGallery = () => Promise.all([import("../lib/galleryImages"), import("../lib/meetupsImages"), import("../lib/meetupsImages2")]).then(([g, m, m2]) => [...g.galleryImages, ...m.meetupsImages, ...m2.meetupsImages2]);
 const loadMoments = () => import("../lib/momentsImages").then((m) => m.momentsImages);
 
 export default function Home() {
@@ -176,7 +176,7 @@ export default function Home() {
             <img src="/dr-murtaza-portrait.jpg" alt="" />
           </div>
           <div className="ui2Name"><strong>Dr Murtaza</strong><small>CLINIC · CANADA</small></div>
-          <h1 className="ui2Headline">Care that starts<br />with <em>love.</em></h1>
+          <h1 className="ui2Headline">Care that starts<br />with <em>Love.</em></h1>
           <p className="ui2Lede">A full conversation about your health, your history and your life — before any remedy is chosen.</p>
           <div className="ui2Stats">
             <div><b>30 min</b><span>CONSULTATION</span></div>
