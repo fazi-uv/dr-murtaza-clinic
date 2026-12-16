@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import BookingChat from "../components/BookingChat";
+import dynamic from "next/dynamic";
+const BookingChat = dynamic(() => import("../components/BookingChat"), { ssr: false });
 import GoogleReviews from "../components/GoogleReviews";
 import BottomNav from "../components/BottomNav";
 import Logo from "../components/Logo";
@@ -9,8 +10,6 @@ import { clinic } from "../lib/clinic";
 import { remedyImages } from "../lib/remedyImages";
 import { INTRO_POSTER } from "../lib/introPoster";
 import { posterImages } from "../lib/posterImages";
-import { galleryImages } from "../lib/galleryImages";
-import { momentsImages } from "../lib/momentsImages";
 
 const FB = "https://www.facebook.com/DrMurtazaIqbal/";
 const YT = "https://www.youtube.com/c/drmurtaza";
@@ -107,6 +106,34 @@ function Slider({ items, interval, render, label }) {
     </div>
   );
 }
+
+// Heavy photo data (gallery/moments base64) lazy-loads near the section,
+// so Home + bottom-menu navigation stay fast (Faraz 16 Dec 2026).
+function LazyPhotoSlider({ load, interval, label, alt }) {
+  const [items, setItems] = useState([]);
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    let done = false;
+    const go = () => { if (!done) { done = true; load().then(setItems).catch(() => {}); } };
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { go(); io.disconnect(); } }, { rootMargin: "700px 0px" });
+    io.observe(el);
+    const idle = window.requestIdleCallback ? window.requestIdleCallback(go, { timeout: 4000 }) : setTimeout(go, 2500);
+    return () => { io.disconnect(); if (window.cancelIdleCallback) window.cancelIdleCallback(idle); else clearTimeout(idle); };
+  }, [load]);
+  return (
+    <div ref={ref}>
+      {items.length ? (
+        <Slider items={items} interval={interval} label={label}
+          render={(src) => (<figure className="galleryCard"><img src={src} alt={alt} loading="lazy" decoding="async" /></figure>)} />
+      ) : (
+        <div className="slider" aria-label={label}><figure className="galleryCard" aria-hidden="true" /></div>
+      )}
+    </div>
+  );
+}
+const loadGallery = () => import("../lib/galleryImages").then((m) => m.galleryImages);
+const loadMoments = () => import("../lib/momentsImages").then((m) => m.momentsImages);
 
 export default function Home() {
   const [chatOpen, setChatOpen] = useState(false);
@@ -224,12 +251,7 @@ export default function Home() {
         <h2 className="sectionTitle">Dr. Murtaza in <em>pictures</em></h2>
         <p className="sectionLede">Moments from the clinic, talks and community events. Swipe to see more.</p>
         <div className="galleryWrap">
-          <Slider items={galleryImages} interval={3000} label="Clinic gallery photos"
-            render={(src) => (
-              <figure className="galleryCard">
-                <img src={src} alt="Dr Murtaza Clinic Canada gallery photo" loading="lazy" />
-              </figure>
-            )} />
+          <LazyPhotoSlider load={loadGallery} interval={3000} label="Clinic gallery photos" alt="Dr Murtaza Clinic Canada gallery photo" />
         </div>
       </section>
 
@@ -238,12 +260,7 @@ export default function Home() {
         <h2 className="sectionTitle">More <em>moments</em></h2>
         <p className="sectionLede">More photos from Dr. Murtaza, the clinic and the community. Swipe to see more.</p>
         <div className="galleryWrap momentsWrap">
-          <Slider items={momentsImages} interval={1000} label="More clinic moments photos"
-            render={(src) => (
-              <figure className="galleryCard">
-                <img src={src} alt="Dr Murtaza Clinic Canada moments photo" loading="lazy" />
-              </figure>
-            )} />
+          <LazyPhotoSlider load={loadMoments} interval={1000} label="More clinic moments photos" alt="Dr Murtaza Clinic Canada moments photo" />
         </div>
       </section>
 
