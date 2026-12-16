@@ -88,11 +88,22 @@ function Slider({ items, interval, render, label }) {
       <div className="dots">
         <button type="button" className="slideArrow" aria-label="Previous slide"
           onClick={() => setI((v) => (v - 1 + items.length) % items.length)}>‹</button>
-        {items.length > 20 ? (
-          <div className="slideCounter" aria-label={`Slide ${i + 1} of ${items.length}`}>
-            <span className="slideCounterNum">{i + 1} / {items.length}</span>
-          </div>
-        ) : items.map((_, idx) => (
+        {items.length > 20 ? (() => {
+          // Reviews-style dots (Faraz 17 Dec 2026): brackets + dots in middle.
+          // Windowed to 9 dots so 63/106 slides never overflow; edge dots shrink.
+          const W = 9;
+          const start = Math.max(0, Math.min(i - Math.floor(W / 2), items.length - W));
+          return (
+            <div className="slideDotsWindow" aria-label={`Slide ${i + 1} of ${items.length}`}>
+              {Array.from({ length: W }, (_, k) => start + k).map((idx) => (
+                <button key={idx} type="button" aria-label={`Go to slide ${idx + 1}`}
+                  aria-current={idx === i}
+                  className={idx === i ? "dot on" : (idx === start && start > 0) || (idx === start + W - 1 && start + W < items.length) ? "dot edge" : "dot"}
+                  onClick={() => setI(idx)} />
+              ))}
+            </div>
+          );
+        })() : items.map((_, idx) => (
           <button key={idx} type="button" aria-label={`Go to slide ${idx + 1}`}
             className={idx === i ? "dot on" : "dot"} onClick={() => setI(idx)} />
         ))}

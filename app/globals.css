@@ -826,13 +826,24 @@ img{max-width:100%}
 .dots .dot{flex:none;align-self:center}
 .ytSliderWrap .dots{flex-wrap:nowrap}
 .momentsWrap .dots{flex-wrap:nowrap;align-items:center;justify-content:center;gap:14px;max-width:none;margin:0 auto;padding:12px 14px 16px}
-.slideCounter{flex:none;display:flex;align-items:center;justify-content:center;align-self:center}
-.slideCounterNum{flex:none;font:800 13px Manrope,system-ui,sans-serif;color:#cfe5fb;letter-spacing:.06em;white-space:nowrap}
+/* Meetups/Life Moments controls like Reviews (Faraz 17 Dec 2026):
+   ‹ bracket, dots in middle, › bracket, one aligned line, no counter */
+.galleryWrap .dots{gap:16px}
+.galleryWrap .slideArrow{width:44px;height:44px;flex:0 0 44px;border-radius:50%;border:1px solid rgba(147,197,253,.45);background:rgba(37,99,184,.28);color:#fff;font-size:24px;line-height:1}
+.galleryWrap .slideArrow:active{transform:scale(.96)}
+.slideDotsWindow{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;align-self:center}
+.galleryWrap .slideDotsWindow .dot{width:9px;height:9px;background:rgba(147,197,253,.4);transition:width .25s ease,background .25s ease}
+.galleryWrap .slideDotsWindow .dot.on{width:26px;background:#7dd3fc}
+.galleryWrap .slideDotsWindow .dot.edge{width:5px;height:5px;opacity:.55}
 @media(max-width:900px){
   .momentsWrap .dots{gap:10px;padding:10px 10px 14px}
   .momentsWrap .slideArrow{width:38px;height:38px;flex:0 0 38px}
-  .slideCounter{gap:9px}
-  .slideCounterNum{font-size:12.5px}
+  .galleryWrap .dots{gap:10px}
+  .galleryWrap .slideArrow{width:38px;height:38px;flex:0 0 38px}
+  .slideDotsWindow{gap:5px}
+  .galleryWrap .slideDotsWindow .dot{width:6px;height:6px}
+  .galleryWrap .slideDotsWindow .dot.on{width:18px}
+  .galleryWrap .slideDotsWindow .dot.edge{width:4px;height:4px}
   /* Reviews slider (19 dots): mobile par chhote dots, ek hi line */
   .gSliderControls{gap:10px;flex-wrap:nowrap}
   .gSliderArrow{width:38px;height:38px;flex:none}
