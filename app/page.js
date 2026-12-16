@@ -252,7 +252,7 @@ export default function Home() {
         <h2 className="sectionTitle">More <em>moments</em></h2>
         <p className="sectionLede">More photos from Dr. Murtaza, the clinic and the community. Swipe to see more.</p>
         <div className="galleryWrap momentsWrap">
-          <LazyPhotoSlider load={loadMoments} interval={1000} label="More clinic moments photos" alt="Dr Murtaza Clinic Canada moments photo" />
+          <LazyPhotoSlider load={loadMoments} interval={3000} label="More clinic moments photos" alt="Dr Murtaza Clinic Canada moments photo" />
         </div>
       </section>
 
