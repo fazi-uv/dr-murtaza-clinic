@@ -533,7 +533,7 @@ img{max-width:100%}
 .ui2GlassCard{position:relative;z-index:6;max-width:760px;margin:0 auto;padding:24px 20px 20px;border-radius:28px;border:1px solid rgba(175,215,250,.28);background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(18,42,71,.88) 45%);backdrop-filter:blur(18px);box-shadow:0 26px 60px rgba(0,0,0,.45);text-align:center}
 .ui2Portrait{position:relative;width:132px;height:132px;margin:0 auto 8px}
 .ui2Portrait img{position:absolute;left:50%;top:50%;width:72px;height:72px;transform:translate(-50%,-50%) scale(1.22);border-radius:50%;object-fit:cover;border:2px solid #6fe3a1}
-.ui2Name{font-size:14px;font-weight:700;color:#fff;text-align:center}
+.ui2Name{font-size:15px;font-weight:800;color:#fff;text-align:center}
 .ui2Name small{display:block;font-size:10px;font-weight:800;letter-spacing:.2em;padding-left:.2em;color:#4da9f5;margin-top:3px}
 .ui2Headline{font-size:33px;font-weight:800;line-height:1.06;letter-spacing:-.035em;color:#fff;margin:16px 0 10px;text-align:center}
 .ui2Headline em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;color:#4da9f5}
@@ -551,13 +551,13 @@ img{max-width:100%}
 .ytBtn{background:#e62117!important;color:#fff!important}
 .callBtn{background:rgba(0,193,83,.18)!important;color:#6fe3a1!important}
 @media(max-width:900px){
-  .ui2GlassCard{margin:-118px 16px 0}
+  .ui2GlassCard{margin:-58px 16px 0}
   .ui2BandSpacer{height:118px}
   .heroVideo,.heroShade{height:300px;min-height:300px}
   .heroVideo iframe{width:max(100vw,534px);height:max(300px,56.25vw)}
 }
 @media(min-width:901px){
-  .ui2GlassCard{margin-top:-90px}
+  .ui2GlassCard{margin-top:-34px}
   .ui2BandSpacer{height:90px}
   .siteHeader{flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
   .siteHeader .logo{flex-direction:column;align-items:center;gap:6px;margin:0 auto}

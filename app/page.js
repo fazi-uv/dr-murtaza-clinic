@@ -164,13 +164,6 @@ export default function Home() {
 
         <header className="siteHeader">
           <Logo />
-          <nav className="mainNav" aria-label="Main">
-            <a href="#home">Home</a>
-            <a href="#treatments">Treatments</a>
-            <a href="#diabetes">Diabetes</a>
-            <Link href="/reviews">Reviews</Link>
-            <a href="#contact">Contact</a>
-          </nav>
         </header>
 
         <div className="ui2BandSpacer" aria-hidden="true" />
@@ -183,7 +176,7 @@ export default function Home() {
             </svg>
             <img src="/dr-murtaza-portrait.jpg" alt="" />
           </div>
-          <div className="ui2Name">Dr. Murtaza Iqbal<small>CLINIC · CANADA</small></div>
+          <div className="ui2Name"><strong>Dr Murtaza</strong><small>CLINIC · CANADA</small></div>
           <h1 className="ui2Headline">Care that starts<br />with <em>love.</em></h1>
           <p className="ui2Lede">A full conversation about your health, your history and your life — before any remedy is chosen.</p>
           <div className="ui2Stats">
@@ -336,7 +329,7 @@ export default function Home() {
           <h2 className="sectionTitle">Your healthier journey<br />starts <em>today.</em></h2>
           <dl className="contactList">
             <div><dt>Clinic</dt><dd>Dr Murtaza Clinic Canada</dd></div>
-            <div><dt>Doctor</dt><dd>Dr. Murtaza Iqbal</dd></div>
+            <div><dt>Doctor</dt><dd><strong>Dr Murtaza</strong></dd></div>
             <div><dt>Address</dt><dd>{clinic.address}</dd></div>
             {clinic.hours.map((h) => (
               <div key={h.days}><dt>{h.days}</dt><dd>{h.time}</dd></div>

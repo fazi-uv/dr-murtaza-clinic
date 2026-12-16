@@ -3,7 +3,7 @@ import BookingForm from "../../components/BookingForm";
 
 export const metadata = {
   title: "Book a Consultation | Dr Murtaza Clinic Canada",
-  description: "Book a 30-minute homeopathic consultation with Dr. Murtaza Iqbal, in-person in White Rock, BC or online.",
+  description: "Book a 30-minute homeopathic consultation with Dr Murtaza, in-person in White Rock, BC or online.",
 };
 
 export default function BookingPage() {
