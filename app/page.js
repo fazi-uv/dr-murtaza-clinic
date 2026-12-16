@@ -144,7 +144,7 @@ export default function Home() {
             <svg className="orbitText" viewBox="0 0 200 200">
               <defs><path id="orbitCircle" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" /></defs>
               <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(147,197,253,.45)" strokeDasharray="3 6" />
-              <text><textPath href="#orbitCircle">DR MURTAZA CLINIC CANADA • CARE HEAL INSPIRE • </textPath></text>
+              <text><textPath href="#orbitCircle" textLength="526" lengthAdjust="spacingAndGlyphs">DR MURTAZA CLINIC CANADA • CARE HEAL INSPIRE •</textPath></text>
             </svg>
             <img src="/dr-murtaza-portrait.jpg" alt="" />
           </div>
@@ -188,6 +188,27 @@ export default function Home() {
             </a>
           )} />
         </div>
+      </section>
+
+      <div className="announceBar" aria-label="Clinic announcements">
+        <div className="announceTrack">
+          {[0, 1].map((copy) => (
+            <div className="announceGroup" key={copy} aria-hidden={copy === 1}>
+              <span>Book your consultation today</span><i>✦</i>
+              <span>Watch Dr. Murtaza health talks on YouTube</span><i>✦</i>
+              <span>Call +1 778-885-5548</span><i>✦</i>
+              <span>Online and in-clinic consultations</span><i>✦</i>
+              <span>Simple, personal care in White Rock, BC</span><i>✦</i>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <section className="section reveal fromRight reviewsAfterVideos" id="reviews">
+        <span className="eyebrowNavy">Patient reviews</span>
+        <h2 className="sectionTitle">What patients <em>say</em></h2>
+        <p className="sectionLede">Rated 4.8 from 878 Google reviews. Here are kind words from our patients — swipe to read more.</p>
+        <GoogleReviews />
       </section>
 
       <section className="section reveal fromLeft" id="remedies">
@@ -267,13 +288,6 @@ export default function Home() {
               </figure>
             )} />
         </div>
-      </section>
-
-      <section className="section reveal fromRight" id="reviews">
-        <span className="eyebrowNavy">Patient reviews</span>
-        <h2 className="sectionTitle">What patients <em>say</em></h2>
-        <p className="sectionLede">Rated 4.8 from 878 Google reviews. Here are kind words from our patients — swipe to read more.</p>
-        <GoogleReviews />
       </section>
 
       <section className="section reveal fromLeft" id="contact">
