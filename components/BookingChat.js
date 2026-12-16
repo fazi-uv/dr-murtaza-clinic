@@ -4,15 +4,15 @@ import { createPortal } from "react-dom";
 import { clinic, clinicSlots, onlineSlots, bookingWhatsAppUrl } from "../lib/clinic";
 
 const questions = [
-  { key: "name", text: "Hello. Welcome to Dr Murtaza Clinic Canada. I will help you book your visit. What is your name?" },
-  { key: "phone", text: "Thank you. What is your phone number?" },
-  { key: "email", text: "What is your email address?" },
-  { key: "concern", text: "What is your health problem? Please tell me in simple words." },
-  { key: "pain", text: "Do you have pain? If yes, where is the pain? If no pain, write: No pain", quick: ["No pain"] },
-  { key: "duration", text: "How long do you have this problem?", quick: ["Less than 1 month", "1 to 6 months", "6 to 12 months", "More than 1 year"] },
-  { key: "medication", text: "Do you take any medicine now? If yes, write the name. If no, write: No medicine", quick: ["No medicine"] },
-  { key: "preferred", text: "Which day do you want to come? For example: Monday, or 20 December." },
-  { key: "type", text: "Do you want to come to the clinic, or talk online on video?", quick: ["Come to clinic", "Online video"] },
+  { key: "name", en: "Name", text: "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਜੀ। ਡਾ. ਮੁਰਤਜ਼ਾ ਕਲੀਨਿਕ ਕੈਨੇਡਾ ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ। ਮੈਂ ਤੁਹਾਡੀ ਮੁਲਾਕਾਤ ਬੁੱਕ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਾਂਗਾ। ਤੁਹਾਡਾ ਨਾਂ ਕੀ ਹੈ?" },
+  { key: "phone", en: "Phone number", text: "ਧੰਨਵਾਦ ਜੀ। ਤੁਹਾਡਾ ਫ਼ੋਨ ਨੰਬਰ ਕੀ ਹੈ?" },
+  { key: "email", en: "Email address", text: "ਤੁਹਾਡਾ ਈਮੇਲ ਪਤਾ ਕੀ ਹੈ?" },
+  { key: "concern", en: "Health problem", text: "ਤੁਹਾਨੂੰ ਸਿਹਤ ਦੀ ਕੀ ਤਕਲੀਫ਼ ਹੈ? ਸੌਖੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਦੱਸੋ ਜੀ।" },
+  { key: "pain", en: "Pain", text: "ਕੀ ਤੁਹਾਨੂੰ ਦਰਦ ਹੈ? ਜੇ ਹਾਂ, ਤਾਂ ਦਰਦ ਕਿੱਥੇ ਹੈ? ਜੇ ਦਰਦ ਨਹੀਂ, ਤਾਂ ਲਿਖੋ: ਕੋਈ ਦਰਦ ਨਹੀਂ", quick: ["ਕੋਈ ਦਰਦ ਨਹੀਂ (No pain)"] },
+  { key: "duration", en: "How long", text: "ਇਹ ਤਕਲੀਫ਼ ਕਿੰਨੇ ਸਮੇਂ ਤੋਂ ਹੈ?", quick: ["1 ਮਹੀਨੇ ਤੋਂ ਘੱਟ (Less than 1 month)", "1 ਤੋਂ 6 ਮਹੀਨੇ (1 to 6 months)", "6 ਤੋਂ 12 ਮਹੀਨੇ (6 to 12 months)", "1 ਸਾਲ ਤੋਂ ਵੱਧ (More than 1 year)"] },
+  { key: "medication", en: "Medicine now", text: "ਕੀ ਤੁਸੀਂ ਹੁਣ ਕੋਈ ਦਵਾਈ ਲੈ ਰਹੇ ਹੋ? ਜੇ ਹਾਂ, ਤਾਂ ਦਵਾਈ ਦਾ ਨਾਂ ਲਿਖੋ। ਜੇ ਨਹੀਂ, ਤਾਂ ਲਿਖੋ: ਕੋਈ ਦਵਾਈ ਨਹੀਂ", quick: ["ਕੋਈ ਦਵਾਈ ਨਹੀਂ (No medicine)"] },
+  { key: "preferred", en: "Preferred day", text: "ਤੁਸੀਂ ਕਿਸ ਦਿਨ ਆਉਣਾ ਚਾਹੁੰਦੇ ਹੋ? ਜਿਵੇਂ: ਸੋਮਵਾਰ, ਜਾਂ 20 ਦਸੰਬਰ।" },
+  { key: "type", en: "Visit type", text: "ਤੁਸੀਂ ਕਲੀਨਿਕ ਆਉਣਾ ਚਾਹੁੰਦੇ ਹੋ, ਜਾਂ ਔਨਲਾਈਨ ਵੀਡੀਓ ਤੇ ਗੱਲ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?", quick: ["ਕਲੀਨਿਕ ਆਉਣਾ ਹੈ (Come to clinic)", "ਔਨਲਾਈਨ ਵੀਡੀਓ (Online video)"] },
 ];
 
 export default function BookingChat({ open, onClose }) {
@@ -78,10 +78,10 @@ export default function BookingChat({ open, onClose }) {
   // Assistant speaks each question in simple English (patient can turn voice off).
   useEffect(() => {
     if (!open || mode !== "voice" || !voiceOn || done || typeof window === "undefined" || !window.speechSynthesis) return;
-    const text = step < questions.length ? questions[step].text : "Please choose a time from the boxes. Then press Confirm on WhatsApp.";
+    const text = step < questions.length ? questions[step].text : "ਕਿਰਪਾ ਕਰਕੇ ਹੇਠਾਂ ਦਿੱਤੇ ਸਮਿਆਂ ਵਿੱਚੋਂ ਇੱਕ ਸਮਾਂ ਚੁਣੋ। ਫਿਰ ਵਟਸਐਪ ਤੇ ਪੱਕਾ ਕਰੋ ਵਾਲਾ ਬਟਨ ਦਬਾਓ।";
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-CA"; u.rate = 0.92;
+    u.lang = "pa-IN"; u.rate = 0.92;
     u.onend = () => { if (mode === "voice" && step < questions.length) setTimeout(() => listenRef.current?.(), 350); };
     window.speechSynthesis.speak(u);
     return () => window.speechSynthesis?.cancel();
@@ -89,9 +89,9 @@ export default function BookingChat({ open, onClose }) {
   if (!open) return null;
 
   const showSlots = mode && step >= questions.length && !done;
-  const transcript = questions.filter(q => answers[q.key]).map(q => `Assistant: ${q.text}\nPatient: ${answers[q.key]}`).join("\n");
-  const waUrl = () => bookingWhatsAppUrl({ ...answers, concern: [answers.concern, answers.pain ? `Pain: ${answers.pain}` : ""].filter(Boolean).join(" | "), slot, transcript });
-  const urgent = /chest pain|breath|bleeding|faint|unconscious|suicide|heart attack|stroke/i.test(`${answers.concern || ""} ${answers.pain || ""}`);
+  const transcript = questions.filter(q => answers[q.key]).map(q => `Assistant (${q.en}): ${q.text}\nPatient: ${answers[q.key]}`).join("\n");
+  const waUrl = () => bookingWhatsAppUrl({ ...answers, concern: [answers.concern, answers.pain ? `Pain / ਦਰਦ: ${answers.pain}` : ""].filter(Boolean).join(" | "), slot, transcript });
+  const urgent = /chest pain|breath|bleeding|faint|unconscious|suicide|heart attack|stroke|ਛਾਤੀ.*ਦਰਦ|ਸਾਹ.*(ਔਖਾ|ਨਹੀਂ|ਰੁਕ)|ਖੂਨ|ਬੇਹੋਸ਼|ਦਿਲ ਦਾ ਦੌਰਾ/i.test(`${answers.concern || ""} ${answers.pain || ""}`);
   const slots = (answers.type || "").toLowerCase().includes("online") ? onlineSlots : clinicSlots;
 
   function answer(value) {
@@ -111,7 +111,7 @@ export default function BookingChat({ open, onClose }) {
   async function listen() {
     if (listening) { try { recRef.current?.stop(); } catch {} return; }
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { setMicMsg("Voice is not available on this phone/browser. Please type your answer below."); return; }
+    if (!SR) { setMicMsg("ਇਸ ਫ਼ੋਨ ਤੇ ਆਵਾਜ਼ ਵਾਲੀ ਸਹੂਲਤ ਨਹੀਂ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਹੇਠਾਂ ਜਵਾਬ ਲਿਖੋ ਜੀ।"); return; }
     window.speechSynthesis?.cancel(); // assistant voice must not block/confuse the mic
     setMicMsg("");
     // Ask mic permission first (clear prompt); release stream, recognition opens its own.
@@ -119,21 +119,21 @@ export default function BookingChat({ open, onClose }) {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       stream.getTracks().forEach((t) => t.stop());
     } catch {
-      setMicMsg("Microphone is blocked. Please allow microphone for this website in your browser settings, then tap the microphone again. Or type your answer below.");
+      setMicMsg("ਮਾਈਕ ਬੰਦ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਵੈੱਬਸਾਈਟ ਲਈ ਮਾਈਕ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ, ਫਿਰ ਮਾਈਕ ਦੁਬਾਰਾ ਦਬਾਓ। ਜਾਂ ਹੇਠਾਂ ਜਵਾਬ ਲਿਖੋ ਜੀ।");
       return;
     }
     const rec = new SR();
     recRef.current = rec; heardRef.current = ""; sentRef.current = false;
-    rec.lang = "en-CA"; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 1;
+    rec.lang = "pa-IN"; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 1;
     let silenceTimer = null, noSpeechTimer = null;
     const finish = () => {
       clearTimeout(silenceTimer); clearTimeout(noSpeechTimer);
       const t = heardRef.current.trim();
       setListening(false);
       if (t && !sentRef.current) { sentRef.current = true; setMicMsg(""); answer(t); }
-      else if (!t) setMicMsg("I did not hear you. Please tap the microphone and talk close to the phone, or type below.");
+      else if (!t) setMicMsg("ਮੈਨੂੰ ਤੁਹਾਡੀ ਆਵਾਜ਼ ਨਹੀਂ ਸੁਣੀ। ਮਾਈਕ ਦਬਾ ਕੇ ਫ਼ੋਨ ਦੇ ਨੇੜੇ ਬੋਲੋ, ਜਾਂ ਹੇਠਾਂ ਲਿਖੋ ਜੀ।");
     };
-    rec.onstart = () => { setListening(true); setMicMsg("Listening… please speak now."); noSpeechTimer = setTimeout(() => { if (!heardRef.current.trim()) { try { rec.stop(); } catch {} } }, 8000); };
+    rec.onstart = () => { setListening(true); setMicMsg("ਸੁਣ ਰਿਹਾ ਹਾਂ… ਹੁਣ ਬੋਲੋ ਜੀ।"); noSpeechTimer = setTimeout(() => { if (!heardRef.current.trim()) { try { rec.stop(); } catch {} } }, 8000); };
     rec.onresult = (e) => {
       let finalText = "", interim = "";
       for (let i = 0; i < e.results.length; i++) {
@@ -141,73 +141,77 @@ export default function BookingChat({ open, onClose }) {
         if (r.isFinal) finalText += r[0].transcript + " "; else interim += r[0].transcript;
       }
       heardRef.current = (finalText + interim).trim();
-      if (heardRef.current) { setInput(heardRef.current); setMicMsg("Listening… " + heardRef.current); }
+      if (heardRef.current) { setInput(heardRef.current); setMicMsg("ਸੁਣ ਰਿਹਾ ਹਾਂ… " + heardRef.current); }
       clearTimeout(silenceTimer);
       if (heardRef.current) silenceTimer = setTimeout(() => { try { rec.stop(); } catch {} }, 1800); // bolna chhode/pause ho to auto-send
     };
     rec.onerror = (e) => {
       clearTimeout(silenceTimer); clearTimeout(noSpeechTimer); setListening(false);
-      if (e.error === "not-allowed" || e.error === "service-not-allowed") setMicMsg("Microphone is blocked. Please allow microphone for this website, then tap the microphone again. Or type below.");
-      else if (e.error === "no-speech") setMicMsg("I did not hear you. Please tap the microphone and talk close to the phone, or type below.");
-      else if (e.error === "language-not-supported") { rec.lang = "en-US"; try { rec.start(); } catch { setMicMsg("Voice problem. Please type your answer below."); } }
-      else if (e.error !== "aborted") setMicMsg("Voice problem (" + e.error + "). Please tap the microphone again, or type below.");
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") setMicMsg("ਮਾਈਕ ਬੰਦ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਵੈੱਬਸਾਈਟ ਲਈ ਮਾਈਕ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ, ਫਿਰ ਮਾਈਕ ਦੁਬਾਰਾ ਦਬਾਓ। ਜਾਂ ਹੇਠਾਂ ਲਿਖੋ ਜੀ।");
+      else if (e.error === "no-speech") setMicMsg("ਮੈਨੂੰ ਤੁਹਾਡੀ ਆਵਾਜ਼ ਨਹੀਂ ਸੁਣੀ। ਮਾਈਕ ਦਬਾ ਕੇ ਫ਼ੋਨ ਦੇ ਨੇੜੇ ਬੋਲੋ, ਜਾਂ ਹੇਠਾਂ ਲਿਖੋ ਜੀ।");
+      else if (e.error === "language-not-supported") { rec.lang = "en-CA"; try { rec.start(); } catch { setMicMsg("ਆਵਾਜ਼ ਵਿੱਚ ਮੁਸ਼ਕਲ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਹੇਠਾਂ ਜਵਾਬ ਲਿਖੋ ਜੀ।"); } }
+      else if (e.error !== "aborted") setMicMsg("ਆਵਾਜ਼ ਵਿੱਚ ਮੁਸ਼ਕਲ ਹੈ। ਮਾਈਕ ਦੁਬਾਰਾ ਦਬਾਓ, ਜਾਂ ਹੇਠਾਂ ਲਿਖੋ ਜੀ।");
     };
     rec.onend = finish;
-    try { rec.start(); } catch { setListening(false); setMicMsg("Voice could not start. Please tap the microphone again, or type below."); }
+    try { rec.start(); } catch { setListening(false); setMicMsg("ਆਵਾਜ਼ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਈ। ਮਾਈਕ ਦੁਬਾਰਾ ਦਬਾਓ, ਜਾਂ ਹੇਠਾਂ ਲਿਖੋ ਜੀ।"); }
   }
   listenRef.current = listen;
   function reset() { window.speechSynthesis?.cancel(); setMode(null); setStep(0); setAnswers({}); setInput(""); setSlot(""); setDone(false); onClose(); }
 
-  const currentQ = !mode ? "Hello. Welcome to Dr Murtaza Clinic Canada. Do you want text chat or voice talk?" : !done && step < questions.length ? questions[step].text : showSlots ? "Thank you. Now I will send you to the doctor. Please choose a time below, then press Confirm on WhatsApp." : "";
+  const currentQ = !mode ? "ਸਤਿ ਸ੍ਰੀ ਅਕਾਲ ਜੀ। ਡਾ. ਮੁਰਤਜ਼ਾ ਕਲੀਨਿਕ ਕੈਨੇਡਾ ਵਿੱਚ ਜੀ ਆਇਆਂ ਨੂੰ। ਤੁਸੀਂ ਲਿਖ ਕੇ ਗੱਲ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ ਜਾਂ ਬੋਲ ਕੇ?" : !done && step < questions.length ? questions[step].text : showSlots ? "ਧੰਨਵਾਦ ਜੀ। ਹੁਣ ਮੈਂ ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਡਾਕਟਰ ਸਾਹਿਬ ਨੂੰ ਭੇਜਾਂਗਾ। ਕਿਰਪਾ ਕਰਕੇ ਹੇਠਾਂ ਸਮਾਂ ਚੁਣੋ, ਫਿਰ ਵਟਸਐਪ ਤੇ ਪੱਕਾ ਕਰੋ।" : "";
   return createPortal(
     <div className="chatOverlay" ref={overlayRef} role="dialog" aria-modal="true" aria-label="Book consultation" style={vp ? { height: `${vp.height}px`, maxHeight: `${vp.height}px`, top: `${vp.top}px`, bottom: "auto" } : undefined}>
       <div className="chat glass">
         <div className="chatHead">
           <img src="/dr-murtaza-portrait.jpg" alt="Dr. Murtaza" />
-          <div><b>Book Consultation</b><br /><small>Speak or type your answer · simple English</small></div>
+          <div><b>ਮੁਲਾਕਾਤ ਬੁੱਕ ਕਰੋ</b><br /><small>ਬੋਲੋ ਜਾਂ ਲਿਖੋ · ਸੌਖੀ ਪੰਜਾਬੀ</small></div>
           <button onClick={reset} aria-label="Close">✕</button>
         </div>
-        <div className="progressWrap">Question {Math.min(step+1,questions.length)} of {questions.length}<div className="progress"><i style={{ width: `${Math.min(100, (step / questions.length) * 100)}%` }} /></div></div>
+        <div className="progressWrap">ਸਵਾਲ {Math.min(step+1,questions.length)} / {questions.length}<div className="progress"><i style={{ width: `${Math.min(100, (step / questions.length) * 100)}%` }} /></div></div>
         {currentQ && <div className="currentQ" aria-live="polite">{currentQ}</div>}
 
         {!mode && (
           <div className="slots glassSoft">
-            <h3>How do you want to talk?</h3>
-            <p>Simple English. I will ask small questions. Then I will send you to the doctor.</p>
+            <h3>ਤੁਸੀਂ ਕਿਵੇਂ ਗੱਲ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?</h3>
+            <p>ਸੌਖੀ ਪੰਜਾਬੀ ਵਿੱਚ ਮੈਂ ਛੋਟੇ-ਛੋਟੇ ਸਵਾਲ ਪੁੱਛਾਂਗਾ। ਫਿਰ ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਡਾਕਟਰ ਸਾਹਿਬ ਨੂੰ ਭੇਜਾਂਗਾ।</p>
             <div className="slotGrid">
-              <button className="slotBox" onClick={() => { setMode("text"); setVoiceOn(false); }}>💬 Text chat<br /><small>I will type</small></button>
-              <button className="slotBox" onClick={() => { setMode("voice"); setVoiceOn(true); }}>🎤 Voice talk<br /><small>I will speak</small></button>
+              <button className="slotBox" onClick={() => { setMode("text"); setVoiceOn(false); }}>💬 ਲਿਖ ਕੇ ਗੱਲ<br /><small>ਮੈਂ ਲਿਖਾਂਗਾ</small></button>
+              <button className="slotBox" onClick={() => { setMode("voice"); setVoiceOn(true); }}>🎤 ਬੋਲ ਕੇ ਗੱਲ<br /><small>ਮੈਂ ਬੋਲਾਂਗਾ</small></button>
             </div>
-            <p><small>I cannot give medical advice. I only take your details for the doctor. If this is urgent, please call 911 or go to urgent care now.</small></p>
+            <p><small>ਮੈਂ ਡਾਕਟਰੀ ਸਲਾਹ ਨਹੀਂ ਦੇ ਸਕਦਾ। ਮੈਂ ਸਿਰਫ਼ ਡਾਕਟਰ ਸਾਹਿਬ ਲਈ ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਲੈਂਦਾ ਹਾਂ। ਜੇ ਬਹੁਤ ਜ਼ਰੂਰੀ ਹਾਲਤ ਹੈ, ਤਾਂ ਹੁਣੇ 911 ਤੇ ਫ਼ੋਨ ਕਰੋ ਜਾਂ ਨੇੜਲੇ ਹਸਪਤਾਲ ਜਾਓ।</small></p>
           </div>
         )}
         {urgent && mode && (
           <div className="slots glassSoft" role="alert" style={{ borderColor: "#dc2626" }}>
-            <h3>⚠ This may be urgent</h3>
-            <p>If you have chest pain, hard breathing, heavy bleeding, or you feel faint, please call <a href="tel:911">911</a> or go to urgent care now. Do not wait for this booking.</p>
+            <h3>⚠ ਇਹ ਜ਼ਰੂਰੀ ਹਾਲਤ ਹੋ ਸਕਦੀ ਹੈ</h3>
+            <p>ਜੇ ਛਾਤੀ ਵਿੱਚ ਦਰਦ ਹੈ, ਸਾਹ ਲੈਣਾ ਔਖਾ ਹੈ, ਬਹੁਤ ਖੂਨ ਵਗ ਰਿਹਾ ਹੈ, ਜਾਂ ਚੱਕਰ ਆ ਰਹੇ ਹਨ, ਤਾਂ ਹੁਣੇ <a href="tel:911">911</a> ਤੇ ਫ਼ੋਨ ਕਰੋ ਜਾਂ ਨੇੜਲੇ ਹਸਪਤਾਲ ਜਾਓ। ਇਸ ਬੁਕਿੰਗ ਦੀ ਉਡੀਕ ਨਾ ਕਰੋ।</p>
           </div>
         )}
         {showSlots && (
           <div className="slots glassSoft">
-            <h3>Available slots — {(answers.type||"In-person")}</h3><p>30 minutes + 15-minute gap. Please select one.</p>
+            <h3>ਸਮਾਂ ਚੁਣੋ — {(answers.type||"ਕਲੀਨਿਕ")}</h3><p>ਹਰ ਮੁਲਾਕਾਤ 30 ਮਿੰਟ ਦੀ ਹੈ। ਇੱਕ ਸਮਾਂ ਚੁਣੋ ਜੀ।</p>
             <div className="slotGrid">
               {slots.map((s) => <button key={s} className={`slotBox ${slot === s ? "sel" : ""}`} onClick={() => setSlot(s)}>{s}</button>)}
             </div>
-            <p><small>Each consultation is 30 minutes, with a 15-minute gap after it. The clinic will confirm your selected slot.</small></p>
-            <button className="submitBtn" disabled={!slot || sending} onClick={confirm}>{sending ? "Opening WhatsApp…" : slot ? `Confirm ${slot} on WhatsApp` : "Select a time first"}</button>
+            <p><small>ਹਰ ਮੁਲਾਕਾਤ 30 ਮਿੰਟ ਦੀ ਹੈ, ਉਸ ਤੋਂ ਬਾਅਦ 15 ਮਿੰਟ ਦਾ ਵਕਫ਼ਾ ਹੈ। ਕਲੀਨਿਕ ਤੁਹਾਡਾ ਚੁਣਿਆ ਸਮਾਂ ਪੱਕਾ ਕਰੇਗਾ।</small></p>
+            <button className="submitBtn" disabled={!slot || sending} onClick={confirm}>{sending ? "ਵਟਸਐਪ ਖੁੱਲ੍ਹ ਰਿਹਾ ਹੈ…" : slot ? `${slot} ਵਟਸਐਪ ਤੇ ਪੱਕਾ ਕਰੋ` : "ਪਹਿਲਾਂ ਸਮਾਂ ਚੁਣੋ"}</button>
           </div>
         )}
 
         <div className="msgs" ref={msgsRef}>
           {mode && questions.slice(0, Math.min(step + 1, questions.length)).map((q, i) => (
             <div key={q.key} style={{ display: "contents" }}>
-              <div className="msg bot">{i < questions.length ? `Question ${Math.min(i + 1, questions.length)} of ${questions.length}\n${q.text}` : q.text}</div>
+              <div className="msg bot">{i < questions.length ? `ਸਵਾਲ ${Math.min(i + 1, questions.length)} / ${questions.length}\n${q.text}` : q.text}</div>
               {answers[q.key] && <div className="msg user">{answers[q.key]}</div>}
             </div>
           ))}
-          {showSlots && <div className="msg bot">Thank you. Please choose a time from the boxes above.</div>}
+          {showSlots && <div className="msg bot">ਧੰਨਵਾਦ ਜੀ। ਕਿਰਪਾ ਕਰਕੇ ਉੱਪਰ ਦਿੱਤੇ ਸਮਿਆਂ ਵਿੱਚੋਂ ਇੱਕ ਸਮਾਂ ਚੁਣੋ।</div>}
           <div aria-hidden="true" style={{ flex: "0 0 8px" }} />
-          {done && <div className="msg bot">{`Thank you, ${answers.name || ""}.\n\nWe opened WhatsApp for you. Your booking details and our full chat are already written there. Please press Send in WhatsApp. The clinic will reply and confirm your time: ${slot} (${answers.type || ""}, ${answers.preferred || ""}).\n\nIf WhatsApp did not open, tap the green button below. You can also call ${clinic.phone}.`}</div>}
+          {done && <div className="msg bot">{`ਧੰਨਵਾਦ ਜੀ, ${answers.name || ""}।
+
+ਅਸੀਂ ਤੁਹਾਡੇ ਲਈ ਵਟਸਐਪ ਖੋਲ੍ਹ ਦਿੱਤਾ ਹੈ। ਤੁਹਾਡੀ ਬੁਕਿੰਗ ਦੀ ਜਾਣਕਾਰੀ ਤੇ ਸਾਡੀ ਸਾਰੀ ਗੱਲਬਾਤ ਉੱਥੇ ਲਿਖੀ ਹੋਈ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਵਟਸਐਪ ਵਿੱਚ Send ਦਬਾਓ। ਕਲੀਨਿਕ ਜਵਾਬ ਦੇ ਕੇ ਤੁਹਾਡਾ ਸਮਾਂ ਪੱਕਾ ਕਰੇਗਾ: ${slot} (${answers.type || ""}, ${answers.preferred || ""})।
+
+ਜੇ ਵਟਸਐਪ ਨਹੀਂ ਖੁੱਲ੍ਹਿਆ, ਤਾਂ ਹੇਠਾਂ ਹਰਾ ਬਟਨ ਦਬਾਓ। ਤੁਸੀਂ ${clinic.phone} ਤੇ ਫ਼ੋਨ ਵੀ ਕਰ ਸਕਦੇ ਹੋ।`}</div>}
         </div>
 
         <div className="chatFoot glassSoft">{mode && !showSlots && !done && questions[step]?.quick && (
@@ -217,20 +221,20 @@ export default function BookingChat({ open, onClose }) {
         {mode && !showSlots && !done && (
           mode === "voice" ? (
           <div className="chatForm voiceForm" data-mic-icon="only">
-            <input value={input} readOnly placeholder={listening ? "Listening… speak now" : "Tap the microphone and speak…"} aria-label="Your spoken answer" />
-            <button className={`micBtn${listening ? " listening" : ""}`} type="button" onClick={listen} aria-label={listening ? "Stop and send" : "Tap and speak"} title={listening ? "Stop and send" : "Tap and speak"}>
+            <input value={input} readOnly placeholder={listening ? "ਸੁਣ ਰਿਹਾ ਹਾਂ… ਹੁਣ ਬੋਲੋ" : "ਮਾਈਕ ਦਬਾਓ ਤੇ ਬੋਲੋ…"} aria-label="ਤੁਹਾਡਾ ਬੋਲਿਆ ਜਵਾਬ" />
+            <button className={`micBtn${listening ? " listening" : ""}`} type="button" onClick={listen} aria-label={listening ? "ਰੋਕੋ ਤੇ ਭੇਜੋ" : "ਦਬਾਓ ਤੇ ਬੋਲੋ"} title={listening ? "ਰੋਕੋ ਤੇ ਭੇਜੋ" : "ਦਬਾਓ ਤੇ ਬੋਲੋ"}>
               <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3" fill="currentColor" stroke="none"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>
             </button>
           </div>
           ) : (
           <form className="chatForm" onSubmit={(e) => { e.preventDefault(); answer(input); }}>
-            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Type your answer here…" />
-            <button className="send" type="submit" aria-label="Send answer">Send</button>
+            <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="ਇੱਥੇ ਆਪਣਾ ਜਵਾਬ ਲਿਖੋ…" />
+            <button className="send" type="submit" aria-label="ਜਵਾਬ ਭੇਜੋ">ਭੇਜੋ</button>
           </form>
           ))}
         {done && <div className="chatForm" style={{ flexDirection: "column", gap: 8 }}>
-          <a className="submitBtn" style={{ background: "#25d366", textDecoration: "none" }} href={waUrl()} target="_blank" rel="noreferrer">Open WhatsApp and send booking</a>
-          <button className="submitBtn" onClick={reset}>Done</button>
+          <a className="submitBtn" style={{ background: "#25d366", textDecoration: "none" }} href={waUrl()} target="_blank" rel="noreferrer">ਵਟਸਐਪ ਖੋਲ੍ਹੋ ਤੇ ਬੁਕਿੰਗ ਭੇਜੋ</a>
+          <button className="submitBtn" onClick={reset}>ਹੋ ਗਿਆ</button>
         </div>}</div>
       </div>
     </div>,
