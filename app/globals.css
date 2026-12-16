@@ -857,3 +857,19 @@ img{max-width:100%}
 .diabetesPosterLines p{font-size:15.5px;line-height:1.65;color:#d7e5f5;margin:0}
 .diabetesPosterFoot{display:block;margin-top:26px;padding-top:20px;border-top:1px solid rgba(245,197,66,.28);font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#f5d67a}
 @media(max-width:900px){.diabetesPosterText{margin-top:30px;padding:32px 22px 26px;border-radius:24px}}
+
+/* Floating Call + Booking buttons (Faraz 17 Dec 2026): navy/glass, above
+   the bottom mobile bar, stable. Call icon vibrates + pulse ring so
+   people notice; Booking has a gentle glow pulse. */
+.floatActions{position:fixed;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:80;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.floatBtn{display:flex;align-items:center;gap:9px;min-height:50px;padding:0 18px 0 8px;border-radius:999px;border:1px solid rgba(147,197,253,.5);font:800 14px Manrope,system-ui,sans-serif;text-decoration:none;color:#fff;cursor:pointer;box-shadow:0 14px 34px rgba(4,16,36,.5);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%)}
+.floatCall{background:rgba(13,31,56,.88)}
+.floatBook{background:linear-gradient(145deg,#3b82d6,#2563b8);animation:floatBookPulse 2.6s ease-in-out infinite}
+.floatIcon{position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:linear-gradient(145deg,#4da9f5,#2563b8);color:#fff}
+.floatBook .floatIcon{background:rgba(255,255,255,.18)}
+.floatCall .floatIcon::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(77,169,245,.75);animation:floatCallRing 1.8s ease-out infinite}
+.floatCall .floatIcon svg{animation:floatCallVibrate 1.8s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes floatCallVibrate{0%,55%,100%{transform:rotate(0)}60%{transform:rotate(-14deg)}65%{transform:rotate(12deg)}70%{transform:rotate(-10deg)}75%{transform:rotate(8deg)}80%{transform:rotate(-5deg)}85%{transform:rotate(0)}}
+@keyframes floatCallRing{0%{transform:scale(1);opacity:.85}70%,100%{transform:scale(1.55);opacity:0}}
+@keyframes floatBookPulse{0%,100%{transform:translateY(0);box-shadow:0 14px 34px rgba(4,16,36,.5),0 0 0 0 rgba(77,169,245,.45)}50%{transform:translateY(-3px);box-shadow:0 18px 38px rgba(4,16,36,.55),0 0 0 9px rgba(77,169,245,0)}}
+@media(prefers-reduced-motion:reduce){.floatBook,.floatCall .floatIcon::after,.floatCall .floatIcon svg{animation:none!important}}

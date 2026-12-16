@@ -131,8 +131,12 @@ function LazyPhotoSlider({ load, interval, label, alt }) {
     </div>
   );
 }
-const loadGallery = () => Promise.all([import("../lib/galleryImages"), import("../lib/meetupsImages"), import("../lib/meetupsImages2")]).then(([g, m, m2]) => [...g.galleryImages, ...m.meetupsImages, ...m2.meetupsImages2]);
-const loadMoments = () => import("../lib/momentsImages").then((m) => m.momentsImages);
+// Faraz 17 Dec 2026: former separate Moments slider merged into Meetups
+// (14 gallery + 43 meetup-zip + 16 moments = 73 images, one slider).
+const loadGallery = () => Promise.all([import("../lib/galleryImages"), import("../lib/meetupsImages"), import("../lib/meetupsImages2"), import("../lib/momentsImages")]).then(([g, m, m2, mo]) => [...g.galleryImages, ...m.meetupsImages, ...m2.meetupsImages2, ...mo.momentsImages]);
+// Faraz 17 Dec 2026: Dr Murtaza Life Moments — his selected edited images
+// from Zip A (31, #24 excluded), Zip B (26), Zip C (27) and Zip D (22) = 106 images.
+const loadLifeMoments = () => Promise.all([import("../lib/lifeMomentsA"), import("../lib/lifeMomentsB"), import("../lib/lifeMomentsC"), import("../lib/lifeMomentsD")]).then(([a, b, c, d]) => [...a.lifeMomentsA, ...b.lifeMomentsB, ...c.lifeMomentsC, ...d.lifeMomentsD]);
 
 export default function Home() {
   const [chatOpen, setChatOpen] = useState(false);
@@ -247,12 +251,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section reveal fromRight" id="moments">
-        <span className="eyebrowNavy">Moments</span>
-        <h2 className="sectionTitle">More <em>moments</em></h2>
-        <p className="sectionLede">More photos from Dr. Murtaza, the clinic and the community. Swipe to see more.</p>
-        <div className="galleryWrap momentsWrap">
-          <LazyPhotoSlider load={loadMoments} interval={3000} label="More clinic moments photos" alt="Dr Murtaza Clinic Canada moments photo" />
+      <section className="section reveal fromRight" id="life-moments">
+        <span className="eyebrowNavy">Memories</span>
+        <h2 className="sectionTitle meetupsTitle">Dr Murtaza <em>Life Moments</em></h2>
+        <p className="sectionLede">Moments from Dr. Murtaza&apos;s life, talks and travels. Swipe to see more.</p>
+        <div className="galleryWrap">
+          <LazyPhotoSlider load={loadLifeMoments} interval={3000} label="Dr Murtaza Life Moments photos" alt="Dr Murtaza life moment photo" />
         </div>
       </section>
 
@@ -355,6 +359,21 @@ export default function Home() {
           <span>{clinic.phone} · chclinic.ca</span>
         </div>
       </footer>
+
+      <div className="floatActions" data-floating-actions="call-and-booking">
+        <a className="floatBtn floatCall" href="tel:+17788855548" aria-label={`Call the clinic ${clinic.phone}`}>
+          <span className="floatIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6.6 10.8a15.9 15.9 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1Z"/></svg>
+          </span>
+          Call {clinic.phone}
+        </a>
+        <button className="floatBtn floatBook" type="button" onClick={() => setChatOpen(true)} aria-label="Book Consultation">
+          <span className="floatIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          </span>
+          Book Consultation
+        </button>
+      </div>
 
       <BottomNav />
       <BookingChat open={chatOpen} onClose={() => setChatOpen(false)} />
