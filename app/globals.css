@@ -536,6 +536,7 @@ img{max-width:100%}
 .ui2Name{font-size:15px;font-weight:800;color:#fff;text-align:center}
 .ui2Name small{display:block;font-size:10px;font-weight:800;letter-spacing:.2em;padding-left:.2em;color:#4da9f5;margin-top:3px}
 .ui2Headline{font-size:33px;font-weight:800;line-height:1.06;letter-spacing:-.035em;color:#fff;margin:16px 0 10px;text-align:center}
+.meetupsTitle{text-align:center;margin-left:auto;margin-right:auto}
 .meetupsTitle em{font-family:var(--font-script),'Great Vibes','Playfair Display',cursive;font-style:normal;font-weight:400;font-size:1.35em;letter-spacing:0;color:#4da9f5}
 .ui2Headline em{font-family:var(--font-script),'Great Vibes','Playfair Display',cursive;font-style:normal;font-weight:400;font-size:1.45em;letter-spacing:0;color:#4da9f5}
 .ui2Lede{font-size:14.5px;line-height:1.62;color:#c3d4e4;margin:0 auto;max-width:520px;text-align:center}
