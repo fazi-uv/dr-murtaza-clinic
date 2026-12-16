@@ -815,3 +815,6 @@ img{max-width:100%}
 .galleryWrap .slideArrow{flex:none;display:grid;place-items:center;align-self:center}
 .galleryWrap .dot{flex:none;align-self:center}
 @media(max-width:900px){.galleryWrap .dots{gap:5px;padding:10px 6px 14px}.galleryWrap .dot{width:6px;height:6px}.galleryWrap .dot.on{width:18px}}
+
+/* Moments slider (34 photos, Faraz 16 Dec 2026): dots wrap centred on mobile */
+.momentsWrap .dots{flex-wrap:wrap;row-gap:8px;max-width:420px;margin:0 auto}
