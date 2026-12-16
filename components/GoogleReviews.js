@@ -52,11 +52,6 @@ export default function GoogleReviews() {
 
   return (
     <div className="gReviews" data-google-reviews="positive-reviews-slider">
-      <div className="gRatingBar">
-        <span className="gStars" aria-label={`${googleRating.average} out of 5 stars`}>★★★★★</span>
-        <b>{googleRating.average}</b>
-        <span>{googleRating.count} {googleRating.sourceLabel}</span>
-      </div>
 
       <div
         className="gSlider"
@@ -130,7 +125,7 @@ export default function GoogleReviews() {
 
       <div className="gReviewsActions">
         <a className="gReadAll" href={googleRating.url} target="_blank" rel="noreferrer">
-          Read all {googleRating.count} reviews on Google →
+          Read reviews on Google →
         </a>
       </div>
       <p className="gReviewsNote">

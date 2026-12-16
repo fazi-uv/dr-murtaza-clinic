@@ -207,7 +207,7 @@ export default function Home() {
       <section className="section reveal fromRight reviewsAfterVideos" id="reviews">
         <span className="eyebrowNavy">Patient reviews</span>
         <h2 className="sectionTitle">What patients <em>say</em></h2>
-        <p className="sectionLede">Rated 4.8 from 878 Google reviews. Here are kind words from our patients — swipe to read more.</p>
+        <p className="sectionLede">Here are kind words from our patients — swipe to read more.</p>
         <GoogleReviews />
       </section>
 
