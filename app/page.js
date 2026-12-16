@@ -142,9 +142,9 @@ export default function Home() {
         <div className="ui2GlassCard">
           <div className="ui2Portrait" aria-hidden="true">
             <svg className="orbitText" viewBox="0 0 200 200">
-              <defs><path id="orbitCircle" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" /></defs>
-              <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(147,197,253,.45)" strokeDasharray="3 6" />
-              <text><textPath href="#orbitCircle" textLength="526" lengthAdjust="spacingAndGlyphs">DR MURTAZA CLINIC CANADA • CARE HEAL INSPIRE •</textPath></text>
+              <defs><path id="orbitCircle" d="M100,100 m-73,0 a73,73 0 1,1 146,0 a73,73 0 1,1 -146,0" /></defs>
+              <circle cx="100" cy="100" r="62" fill="none" stroke="rgba(147,197,253,.45)" strokeDasharray="3 6" />
+              <text><textPath href="#orbitCircle" textLength="458" lengthAdjust="spacingAndGlyphs">DR MURTAZA CLINIC CANADA • CARE HEAL INSPIRE •</textPath></text>
             </svg>
             <img src="/dr-murtaza-portrait.jpg" alt="" />
           </div>
@@ -209,6 +209,20 @@ export default function Home() {
         <h2 className="sectionTitle">What patients <em>say</em></h2>
         <p className="sectionLede">Rated 4.8 from 878 Google reviews. Here are kind words from our patients — swipe to read more.</p>
         <GoogleReviews />
+      </section>
+
+      <section className="section reveal fromLeft" id="gallery">
+        <span className="eyebrowNavy">Gallery</span>
+        <h2 className="sectionTitle">Dr. Murtaza in <em>pictures</em></h2>
+        <p className="sectionLede">Moments from the clinic, talks and community events. Swipe to see more.</p>
+        <div className="galleryWrap">
+          <Slider items={galleryImages} interval={3000} label="Clinic gallery photos"
+            render={(src) => (
+              <figure className="galleryCard">
+                <img src={src} alt="Dr Murtaza Clinic Canada gallery photo" loading="lazy" />
+              </figure>
+            )} />
+        </div>
       </section>
 
       <section className="section reveal fromLeft" id="remedies">
@@ -276,19 +290,6 @@ export default function Home() {
       </section>
 
 
-      <section className="section reveal fromLeft" id="gallery">
-        <span className="eyebrowNavy">Gallery</span>
-        <h2 className="sectionTitle">Dr. Murtaza in <em>pictures</em></h2>
-        <p className="sectionLede">Moments from the clinic, talks and community events. Swipe to see more.</p>
-        <div className="galleryWrap">
-          <Slider items={galleryImages} interval={3000} label="Clinic gallery photos"
-            render={(src) => (
-              <figure className="galleryCard">
-                <img src={src} alt="Dr Murtaza Clinic Canada gallery photo" loading="lazy" />
-              </figure>
-            )} />
-        </div>
-      </section>
 
       <section className="section reveal fromLeft" id="contact">
         <div className="contactGlass">

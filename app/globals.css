@@ -792,11 +792,11 @@ img{max-width:100%}
 .reviewsAfterVideos{padding-top:34px}
 .ui2Portrait{width:148px;height:148px;margin:0 auto 10px;flex:none}
 .ui2Portrait .orbitText{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;transform-origin:50% 50%}
-.ui2Portrait img{left:50%;top:50%;width:88px;height:88px;transform:translate(-50%,-50%);box-sizing:border-box}
+.ui2Portrait img{left:50%;top:50%;width:102px;height:102px;transform:translate(-50%,-50%);box-sizing:border-box}
 @media(max-width:900px){
   .reviewsAfterVideos{padding-top:26px}
   .ui2Portrait{width:140px;height:140px;margin-left:auto;margin-right:auto}
-  .ui2Portrait img{width:84px;height:84px}
+  .ui2Portrait img{width:97px;height:97px}
 }
 
 /* Continuous announcement bar between YouTube slider and reviews
@@ -809,3 +809,9 @@ img{max-width:100%}
 @keyframes announceScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:900px){.announceBar{margin-left:16px;margin-right:16px;border-radius:14px;border:1px solid rgba(147,197,253,.28)}.announceGroup{font-size:12.5px;padding-top:10px;padding-bottom:10px}}
 @media(prefers-reduced-motion:reduce){.announceTrack{animation:none}}
+
+/* Gallery below reviews + dots/arrows aligned (Faraz 16 Dec 2026) */
+.galleryWrap .dots{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:nowrap;padding:12px 10px 16px}
+.galleryWrap .slideArrow{flex:none;display:grid;place-items:center;align-self:center}
+.galleryWrap .dot{flex:none;align-self:center}
+@media(max-width:900px){.galleryWrap .dots{gap:5px;padding:10px 6px 14px}.galleryWrap .dot{width:6px;height:6px}.galleryWrap .dot.on{width:18px}}

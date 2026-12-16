@@ -6,7 +6,7 @@ import { googleRating, googleReviews } from "../lib/reviews";
 // Google review texts ek auto-sliding + swipeable slider mein chalein.
 // Naam/per-review stars accessible nahi hain, is liye invent nahi kiye.
 // Aggregate 4.8 / 878 aur Google profile link waisa hi hai.
-const AUTO_MS = 3500;
+const AUTO_MS = 1000;
 
 export default function GoogleReviews() {
   const trackRef = useRef(null);
