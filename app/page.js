@@ -9,7 +9,6 @@ import Logo from "../components/Logo";
 import { clinic } from "../lib/clinic";
 import { remedyImages } from "../lib/remedyImages";
 import { INTRO_POSTER } from "../lib/introPoster";
-import { posterImages } from "../lib/posterImages";
 
 const FB = "https://www.facebook.com/DrMurtazaIqbal/";
 const YT = "https://www.youtube.com/c/drmurtaza";
@@ -241,7 +240,7 @@ export default function Home() {
 
       <section className="section reveal fromLeft" id="gallery">
         <span className="eyebrowNavy">Gallery</span>
-        <h2 className="sectionTitle">Dr. Murtaza in <em>pictures</em></h2>
+        <h2 className="sectionTitle meetupsTitle">Dr Murtaza <em>Meetups</em></h2>
         <p className="sectionLede">Moments from the clinic, talks and community events. Swipe to see more.</p>
         <div className="galleryWrap">
           <LazyPhotoSlider load={loadGallery} interval={3000} label="Clinic gallery photos" alt="Dr Murtaza Clinic Canada gallery photo" />
@@ -293,13 +292,17 @@ export default function Home() {
             <h2 className="sectionTitle diabetesTitle">Diabetes care,<br />every minute <em>counts.</em></h2>
             <p className="sectionLede diabetesLede">Living with diabetes needs steady, personal support. At Dr Murtaza Clinic Canada we take time to understand your history, your routine and your goals, and build a homeopathic care plan alongside your regular medical care.</p>
           </div>
-          <figure className="diabetesPhoto" data-diabetes-image="client-diabetes-poster">
-            <span className="diabetesImgWrap"><img src={posterImages.diabetes} alt="Golden pocket watch — in diabetes, every minute counts" loading="lazy" /></span>
-            <figcaption>
-              <b>In diabetes, every minute counts.</b>
-              <span>Hoffman tradition · Dr Murtaza Clinic Canada</span>
-            </figcaption>
-          </figure>
+          <div className="diabetesPosterText">
+            <span className="diabetesPosterEyebrow">Specialist Clinic of Diabetes</span>
+            <p className="diabetesPosterBig">In Diabetes…</p>
+            <p className="diabetesPosterScript">every minute counts</p>
+            <div className="diabetesPosterLines">
+              <p>Many people are told: “You are diabetic. You will always remain diabetic.”</p>
+              <p>At our clinic, we take time to understand you — your history, your routine and your goals.</p>
+              <p>With the Hoffman tradition, we take care of even the minutes of our patients.</p>
+            </div>
+            <span className="diabetesPosterFoot">Hoffman tradition · Dr Murtaza Clinic Canada</span>
+          </div>
           <div className="heroBtns diabetesBtns">
             <button className="btnBlue" type="button" onClick={() => setChatOpen(true)}>Book Consultation →</button>
             <a className="btnGhost" href={clinic.phoneHref}>Call {clinic.phone}</a>
