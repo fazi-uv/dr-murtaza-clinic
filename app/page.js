@@ -128,8 +128,39 @@ function LazyPhotoSlider({ load, interval, label, alt }) {
     </div>
   );
 }
+// Nature's everyday helpers slider: 5 remedy cards + 10 photos moved from
+// Meetups slides 63-70, 72, 73 (Faraz 17 Dec 2026), lazy-loaded.
+function NatureHelpersSlider() {
+  const [items, setItems] = useState(remedies);
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current; if (!el) return;
+    let done = false;
+    const go = () => { if (!done) { done = true; import("../lib/natureHelpersPhotos").then((m) => setItems([...remedies, ...m.natureHelpersPhotos.map((photo) => ({ photo }))])).catch(() => {}); } };
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { go(); io.disconnect(); } }, { rootMargin: "700px 0px" });
+    io.observe(el);
+    const idle = window.requestIdleCallback ? window.requestIdleCallback(go, { timeout: 4000 }) : setTimeout(go, 2500);
+    return () => { io.disconnect(); if (window.cancelIdleCallback) window.cancelIdleCallback(idle); else clearTimeout(idle); };
+  }, []);
+  return (
+    <div ref={ref}>
+      <Slider label="Natural remedies benefits" interval={2000} items={items} render={(r) => r.photo ? (
+        <figure className="galleryCard"><img src={r.photo} alt="Dr Murtaza photo" loading="lazy" decoding="async" /></figure>
+      ) : (
+        <article className="remedyCard">
+          <img src={r.img} alt={r.name} loading="lazy" />
+          <div className="remedyCopy">
+            <h3>{r.name}</h3>
+            <ul>{r.benefits.map((b) => <li key={b}>{b}</li>)}</ul>
+          </div>
+        </article>
+      )} />
+    </div>
+  );
+}
 // Faraz 17 Dec 2026: former separate Moments slider merged into Meetups
-// (14 gallery + 43 meetup-zip + 16 moments = 73 images, one slider).
+// (14 gallery + 43 meetup-zip + 6 moments = 63 images, one slider;
+// slides 63-70, 72, 73 moved to Nature's everyday helpers).
 const loadGallery = () => Promise.all([import("../lib/galleryImages"), import("../lib/meetupsImages"), import("../lib/meetupsImages2"), import("../lib/momentsImages")]).then(([g, m, m2, mo]) => [...g.galleryImages, ...m.meetupsImages, ...m2.meetupsImages2, ...mo.momentsImages]);
 // Faraz 17 Dec 2026: Dr Murtaza Life Moments — his selected edited images
 // from Zip A (31, #24 excluded), Zip B (26), Zip C (27) and Zip D (22) = 106 images.
@@ -300,15 +331,7 @@ export default function Home() {
         <span className="eyebrowNavy">Natural remedies</span>
         <h2 className="sectionTitle">Nature&apos;s <em>everyday</em> helpers</h2>
         <p className="sectionLede">Simple kitchen remedies have been valued for generations. Explore their traditional benefits — and always ask the clinic what is right for you.</p>
-        <Slider label="Natural remedies benefits" interval={2000} items={remedies} render={(r) => (
-          <article className="remedyCard">
-            <img src={r.img} alt={r.name} loading="lazy" />
-            <div className="remedyCopy">
-              <h3>{r.name}</h3>
-              <ul>{r.benefits.map((b) => <li key={b}>{b}</li>)}</ul>
-            </div>
-          </article>
-        )} />
+        <NatureHelpersSlider />
       </section>
 
       <section className="section reveal fromRight" id="hoffman">
