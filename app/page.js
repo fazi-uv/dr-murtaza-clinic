@@ -90,7 +90,14 @@ function Slider({ items, interval, render, label }) {
       <div className="dots">
         <button type="button" className="slideArrow" aria-label="Previous slide"
           onClick={() => setI((v) => (v - 1 + items.length) % items.length)}>‹</button>
-        {items.map((_, idx) => (
+        {items.length > 20 ? (
+          <div className="slideCounter" aria-label={`Slide ${i + 1} of ${items.length}`}>
+            <span className="slideCounterNum">{i + 1} / {items.length}</span>
+            <span className="slideProgress" aria-hidden="true">
+              <i style={{ width: `${((i + 1) / items.length) * 100}%` }} />
+            </span>
+          </div>
+        ) : items.map((_, idx) => (
           <button key={idx} type="button" aria-label={`Go to slide ${idx + 1}`}
             className={idx === i ? "dot on" : "dot"} onClick={() => setI(idx)} />
         ))}
@@ -231,7 +238,7 @@ export default function Home() {
         <h2 className="sectionTitle">More <em>moments</em></h2>
         <p className="sectionLede">More photos from Dr. Murtaza, the clinic and the community. Swipe to see more.</p>
         <div className="galleryWrap momentsWrap">
-          <Slider items={momentsImages} interval={3000} label="More clinic moments photos"
+          <Slider items={momentsImages} interval={1000} label="More clinic moments photos"
             render={(src) => (
               <figure className="galleryCard">
                 <img src={src} alt="Dr Murtaza Clinic Canada moments photo" loading="lazy" />

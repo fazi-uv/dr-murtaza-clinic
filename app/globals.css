@@ -816,5 +816,32 @@ img{max-width:100%}
 .galleryWrap .dot{flex:none;align-self:center}
 @media(max-width:900px){.galleryWrap .dots{gap:5px;padding:10px 6px 14px}.galleryWrap .dot{width:6px;height:6px}.galleryWrap .dot.on{width:18px}}
 
-/* Moments slider (34 photos, Faraz 16 Dec 2026): dots wrap centred on mobile */
-.momentsWrap .dots{flex-wrap:wrap;row-gap:8px;max-width:420px;margin:0 auto}
+/* Moments slider (34 photos, Faraz 16 Dec 2026): brackets/arrows ek hi
+   line mein barabar — 34 dots ki jagah counter + progress bar, koi
+   upar-neeche wrap nahi. Baqi sliders ke dots bhi single-line nowrap. */
+.dots{flex-wrap:nowrap;align-items:center}
+.dots .slideArrow{flex:none;display:grid;place-items:center;align-self:center}
+.dots .dot{flex:none;align-self:center}
+.ytSliderWrap .dots{flex-wrap:nowrap}
+.momentsWrap .dots{flex-wrap:nowrap;align-items:center;justify-content:center;gap:14px;max-width:none;margin:0 auto;padding:12px 14px 16px}
+.slideCounter{flex:1 1 auto;min-width:0;max-width:300px;display:flex;align-items:center;gap:12px;align-self:center}
+.slideCounterNum{flex:none;font:800 13px Manrope,system-ui,sans-serif;color:#cfe5fb;letter-spacing:.06em;white-space:nowrap}
+.slideProgress{flex:1 1 auto;min-width:40px;height:5px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden;display:block}
+.slideProgress i{display:block;height:100%;border-radius:999px;background:#4da9f5;transition:width .45s ease}
+@media(max-width:900px){
+  .momentsWrap .dots{gap:10px;padding:10px 10px 14px}
+  .momentsWrap .slideArrow{width:38px;height:38px;flex:0 0 38px}
+  .slideCounter{gap:9px}
+  .slideCounterNum{font-size:12.5px}
+  /* Reviews slider (19 dots): mobile par chhote dots, ek hi line */
+  .gSliderControls{gap:10px;flex-wrap:nowrap}
+  .gSliderArrow{width:38px;height:38px;flex:none}
+  .gSliderDots{gap:4px;flex-wrap:nowrap;align-items:center}
+  .gDot{width:5px;height:5px;flex:none}
+  .gDot.on{width:16px}
+  /* YouTube slider (10 dots): ek hi line */
+  .ytSliderWrap .dots{gap:5px;padding:10px 8px 14px}
+  .ytSliderWrap .dot{width:6px;height:6px}
+  .ytSliderWrap .dot.on{width:18px}
+}
+@media(prefers-reduced-motion:reduce){.slideProgress i{transition:none}}
