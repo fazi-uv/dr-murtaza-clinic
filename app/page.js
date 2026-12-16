@@ -131,7 +131,7 @@ function LazyPhotoSlider({ load, interval, label, alt }) {
     </div>
   );
 }
-const loadGallery = () => import("../lib/galleryImages").then((m) => m.galleryImages);
+const loadGallery = () => Promise.all([import("../lib/galleryImages"), import("../lib/meetupsImages")]).then(([g, m]) => [...g.galleryImages, ...m.meetupsImages]);
 const loadMoments = () => import("../lib/momentsImages").then((m) => m.momentsImages);
 
 export default function Home() {
