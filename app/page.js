@@ -91,9 +91,6 @@ function Slider({ items, interval, render, label }) {
         {items.length > 20 ? (
           <div className="slideCounter" aria-label={`Slide ${i + 1} of ${items.length}`}>
             <span className="slideCounterNum">{i + 1} / {items.length}</span>
-            <span className="slideProgress" aria-hidden="true">
-              <i style={{ width: `${((i + 1) / items.length) * 100}%` }} />
-            </span>
           </div>
         ) : items.map((_, idx) => (
           <button key={idx} type="button" aria-label={`Go to slide ${idx + 1}`}
@@ -260,22 +257,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section reveal fromLeft" id="remedies">
-        <span className="eyebrowNavy">Natural remedies</span>
-        <h2 className="sectionTitle">Nature&apos;s <em>everyday</em> helpers</h2>
-        <p className="sectionLede">Simple kitchen remedies have been valued for generations. Explore their traditional benefits — and always ask the clinic what is right for you.</p>
-        <Slider label="Natural remedies benefits" interval={2000} items={remedies} render={(r) => (
-          <article className="remedyCard">
-            <img src={r.img} alt={r.name} loading="lazy" />
-            <div className="remedyCopy">
-              <h3>{r.name}</h3>
-              <ul>{r.benefits.map((b) => <li key={b}>{b}</li>)}</ul>
-            </div>
-          </article>
-        )} />
-      </section>
-
-
       <section className="section reveal fromLeft" id="diabetes">
         <div className="diabetesGlass" data-diabetes-redesign="premium-glass-v2">
           <div className="diabetesGlow" aria-hidden="true" />
@@ -313,6 +294,21 @@ export default function Home() {
           </div>
           <p className="disclaimer diabetesNote"><span aria-hidden="true">ⓘ</span> Important: no treatment can guarantee reversal or cure of diabetes. Results vary from person to person. Please never stop or change prescribed diabetes medication without your doctor&apos;s advice, and seek urgent medical care for emergencies.</p>
         </div>
+      </section>
+
+      <section className="section reveal fromLeft" id="remedies">
+        <span className="eyebrowNavy">Natural remedies</span>
+        <h2 className="sectionTitle">Nature&apos;s <em>everyday</em> helpers</h2>
+        <p className="sectionLede">Simple kitchen remedies have been valued for generations. Explore their traditional benefits — and always ask the clinic what is right for you.</p>
+        <Slider label="Natural remedies benefits" interval={2000} items={remedies} render={(r) => (
+          <article className="remedyCard">
+            <img src={r.img} alt={r.name} loading="lazy" />
+            <div className="remedyCopy">
+              <h3>{r.name}</h3>
+              <ul>{r.benefits.map((b) => <li key={b}>{b}</li>)}</ul>
+            </div>
+          </article>
+        )} />
       </section>
 
       <section className="section reveal fromRight" id="hoffman">

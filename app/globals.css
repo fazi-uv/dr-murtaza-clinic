@@ -826,10 +826,8 @@ img{max-width:100%}
 .dots .dot{flex:none;align-self:center}
 .ytSliderWrap .dots{flex-wrap:nowrap}
 .momentsWrap .dots{flex-wrap:nowrap;align-items:center;justify-content:center;gap:14px;max-width:none;margin:0 auto;padding:12px 14px 16px}
-.slideCounter{flex:1 1 auto;min-width:0;max-width:300px;display:flex;align-items:center;gap:12px;align-self:center}
+.slideCounter{flex:none;display:flex;align-items:center;justify-content:center;align-self:center}
 .slideCounterNum{flex:none;font:800 13px Manrope,system-ui,sans-serif;color:#cfe5fb;letter-spacing:.06em;white-space:nowrap}
-.slideProgress{flex:1 1 auto;min-width:40px;height:5px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden;display:block}
-.slideProgress i{display:block;height:100%;border-radius:999px;background:#4da9f5;transition:width .45s ease}
 @media(max-width:900px){
   .momentsWrap .dots{gap:10px;padding:10px 10px 14px}
   .momentsWrap .slideArrow{width:38px;height:38px;flex:0 0 38px}
@@ -846,7 +844,6 @@ img{max-width:100%}
   .ytSliderWrap .dot{width:6px;height:6px}
   .ytSliderWrap .dot.on{width:18px}
 }
-@media(prefers-reduced-motion:reduce){.slideProgress i{transition:none}}
 
 /* Diabetes poster content as real text in glass (Faraz 17 Dec 2026): image removed */
 .diabetesPosterText{margin:38px auto 0;max-width:760px;padding:40px 34px 32px;border-radius:30px;text-align:center;background:linear-gradient(160deg,rgba(24,50,86,.72),rgba(10,25,47,.88));border:1px solid rgba(245,197,66,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 28px 60px rgba(0,0,0,.38)}
