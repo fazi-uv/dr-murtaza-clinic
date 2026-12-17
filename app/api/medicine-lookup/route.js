@@ -7,22 +7,63 @@ function clean(text, max) {
   return String(text || "").replace(/\s+/g, " ").trim().slice(0, max);
 }
 
+// Brand / non-US names (incl. common Pakistani brands) -> US label name.
+const ALIASES = {
+  paracetamol: "acetaminophen", panadol: "acetaminophen", calpol: "acetaminophen",
+  disprol: "acetaminophen", tylenol: "acetaminophen", febrol: "acetaminophen",
+  brufen: "ibuprofen", arinac: "ibuprofen", advil: "ibuprofen", motrin: "ibuprofen",
+  disprin: "aspirin", ponstan: "mefenamic acid", cataflam: "diclofenac",
+  voltaren: "diclofenac", dicloran: "diclofenac", naproxen: "naproxen",
+  flagyl: "metronidazole", augmentin: "amoxicillin", amoxil: "amoxicillin",
+  keflex: "cephalexin", zithromax: "azithromycin", azomax: "azithromycin",
+  cipro: "ciprofloxacin", ciprofloxacin: "ciprofloxacin", levofloxacin: "levofloxacin",
+  doxycycline: "doxycycline", clarithromycin: "clarithromycin", cefixime: "cefixime",
+  rigix: "cetirizine", zyrtec: "cetirizine", claritin: "loratadine",
+  telfast: "fexofenadine", benadryl: "diphenhydramine", gravinate: "dimenhydrinate",
+  ventolin: "albuterol", salbutamol: "albuterol", singulair: "montelukast",
+  risek: "omeprazole", nexum: "esomeprazole", pepcid: "famotidine",
+  glucophage: "metformin", norvasc: "amlodipine", concor: "bisoprolol",
+  tenormin: "atenolol", lasix: "furosemide", lipitor: "atorvastatin",
+  crestor: "rosuvastatin", plavix: "clopidogrel", synthroid: "levothyroxine",
+  thyroxine: "levothyroxine", eltrosin: "levothyroxine", thyronorm: "levothyroxine",
+  diflucan: "fluconazole", tamiflu: "oseltamivir", lyrica: "pregabalin",
+  zoloft: "sertraline", lexapro: "escitalopram", prozac: "fluoxetine",
+  deltacortril: "prednisolone", decadron: "dexamethasone",
+  albendazole: "albendazole", mebendazole: "mebendazole", acyclovir: "acyclovir",
+};
+const FORM_WORDS = new Set(["syrup","pediatric","paediatric","suspension","tablet","tablets","capsule","capsules","drops","cream","ointment","gel","injection","solution","forte","extra","plus","ds","sr","er","xr","mg","ml","g","mcg","iu","w/v","oral"]);
+
+function resolveName(raw) {
+  const lower = raw.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  // Alias anywhere in the full name, e.g. "Brufen Pediatric Syrup" -> ibuprofen.
+  for (const [brand, generic] of Object.entries(ALIASES)) {
+    if (new RegExp(`\\b${brand}\\b`).test(lower)) return generic;
+  }
+  // Strip form/dose words: "Ibuprofen 100mg/5ml Syrup" -> "ibuprofen".
+  const words = lower.split(" ").filter((w) => w && !FORM_WORDS.has(w) && !/^\d+$/.test(w));
+  return words.join(" ") || raw;
+}
+
 export async function GET(req) {
   const raw = (new URL(req.url).searchParams.get("name") || "").trim().slice(0, 80);
   if (!raw) return Response.json({ error: "name required" }, { status: 400 });
-  // Common non-US names -> US label name (openFDA is US labels).
-  const aliases = { paracetamol: "acetaminophen", panadol: "acetaminophen", tylenol: "acetaminophen" };
-  const name = aliases[raw.toLowerCase()] || raw;
+  const name = resolveName(raw);
 
-  const q = encodeURIComponent(`openfda.brand_name:"${name}" OR openfda.generic_name:"${name}" OR openfda.substance_name:"${name}"`);
+  const candidates = [...new Set([name, name.split(" ")[0], raw.toLowerCase()])].filter(Boolean);
   try {
-    const res = await fetch(`https://api.fda.gov/drug/label.json?search=${q}&limit=1`, { headers: { Accept: "application/json" } });
-    if (!res.ok) return Response.json({ error: "not found" }, { status: 404 });
-    const data = await res.json();
-    const label = data?.results?.[0];
+    let label = null;
+    for (const cand of candidates) {
+      const q = encodeURIComponent(`openfda.brand_name:"${cand}" OR openfda.generic_name:"${cand}" OR openfda.substance_name:"${cand}"`);
+      const res = await fetch(`https://api.fda.gov/drug/label.json?search=${q}&limit=5`, { headers: { Accept: "application/json" } });
+      if (!res.ok) continue;
+      const data = await res.json();
+      label = (data?.results || []).find((l) => (l.purpose || l.indications_and_usage || [])[0]) || null;
+      if (label) break;
+    }
     if (!label) return Response.json({ error: "not found" }, { status: 404 });
 
-    const brand = clean(label.openfda?.brand_name?.[0] || name, 120);
+    const labelBrand = clean(label.openfda?.brand_name?.[0] || name, 120);
+    const brand = raw.length > labelBrand.length && resolveName(raw) !== raw.toLowerCase() ? clean(raw, 120) : labelBrand;
     const generic = clean(label.openfda?.generic_name?.[0] || label.openfda?.substance_name?.join(", ") || "", 160);
     const benefits = clean((label.purpose || label.indications_and_usage || [])[0] || "", 650);
     if (!benefits) return Response.json({ error: "not found" }, { status: 404 });

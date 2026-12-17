@@ -274,10 +274,47 @@ async function ocrImage(blob) {
   return (data && data.text ? data.text : "").trim();
 }
 
+
+// Known brand + generic names (incl. common Pakistani brands) so OCR text
+// like "BRUFEN Pediatric Syrup 100mg/5ml" resolves to the full product name.
+const KNOWN_MEDICINES = ["brufen","ibuprofen","panadol","calpol","paracetamol","acetaminophen","disprin","aspirin","ponstan","mefenamic","cataflam","voltaren","diclofenac","naproxen","flagyl","metronidazole","augmentin","amoxicillin","cephalexin","azithromycin","ciprofloxacin","levofloxacin","doxycycline","clarithromycin","cefixime","rigix","cetirizine","loratadine","fexofenadine","benadryl","diphenhydramine","gravinate","dimenhydrinate","ventolin","salbutamol","albuterol","montelukast","risek","omeprazole","esomeprazole","famotidine","metformin","amlodipine","bisoprolol","atenolol","furosemide","atorvastatin","rosuvastatin","clopidogrel","levothyroxine","thyroxine","eltrosin","fluconazole","oseltamivir","pregabalin","gabapentin","sertraline","escitalopram","fluoxetine","prednisolone","dexamethasone","albendazole","mebendazole","acyclovir","arinac","febrol","disprol","azomax","dicloran","losartan","valsartan","metoprolol","simvastatin","warfarin","insulin","chlorpheniramine","dextromethorphan","guaifenesin","domperidone","hyoscine","drotaverine","tramadol","codeine"];
+const FORM_WORDS = ["pediatric","paediatric","syrup","suspension","tablet","tablets","capsule","capsules","drops","cream","ointment","gel","injection","solution","forte","extra","plus"];
+function editDistance(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+  for (let j = 0; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function extractMedicineName(text) {
+  const lines = String(text || "").split("\n").map((l) => l.trim()).filter(Boolean);
+  const cleanLine = (l) => l.replace(/[^A-Za-z0-9 .'-]/g, " ").replace(/\s+/g, " ").trim();
+  for (const line of lines) {
+    const words = cleanLine(line).toLowerCase().split(" ").filter(Boolean);
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i].replace(/0/g, "o").replace(/1/g, "l");
+      let hit = KNOWN_MEDICINES.includes(w) ? w : null;
+      if (!hit && w.length >= 5) hit = KNOWN_MEDICINES.find((k) => Math.abs(k.length - w.length) <= 2 && editDistance(w, k) <= (w.length >= 8 ? 2 : 1)) || null;
+      if (hit) {
+        // Full name: brand + following form words, e.g. Brufen Pediatric Syrup.
+        const parts = [hit[0].toUpperCase() + hit.slice(1)];
+        for (let j = i + 1; j < Math.min(words.length, i + 4); j++) {
+          if (FORM_WORDS.includes(words[j])) parts.push(words[j][0].toUpperCase() + words[j].slice(1));
+          else if (parts.length > 1) break;
+        }
+        return parts.join(" ");
+      }
+    }
+  }
+  const first = lines.map(cleanLine).find((l) => /[A-Za-z]{3,}/.test(l)) || "";
+  return first.slice(0, 60);
+}
+
 export default function MedicineScanner() {
   const videoRef = useRef(null);
   const streamRef = useRef(null);
   const fileRef = useRef(null);
+  const captureRef = useRef(null);
   const [cameraOn, setCameraOn] = useState(false);
   const [photo, setPhoto] = useState("");
   const [busy, setBusy] = useState("");
@@ -431,15 +468,53 @@ export default function MedicineScanner() {
   async function startCamera() {
     unlockSpeech();
     setError(""); setResult(null);
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
-      streamRef.current = stream;
-      setCameraOn(true);
-      requestAnimationFrame(() => { if (videoRef.current) { videoRef.current.srcObject = stream; videoRef.current.play(); } });
-    } catch {
-      // Camera permission denied / unavailable: fall back to the phone camera picker.
-      if (fileRef.current) fileRef.current.click();
+    // No live-camera API (insecure context / old browser): phone camera picker.
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      if (captureRef.current) captureRef.current.click();
+      return;
     }
+    const attempts = [
+      { video: { facingMode: { ideal: "environment" } }, audio: false },
+      { video: true, audio: false },
+    ];
+    let lastErr = null;
+    for (const constraints of attempts) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia(constraints);
+        streamRef.current = stream;
+        setCameraOn(true);
+        // Wait for the video element, attach, and confirm frames arrive;
+        // mobile browsers can resolve getUserMedia yet never play.
+        const ok = await new Promise((resolve) => {
+          let tries = 0;
+          const attach = () => {
+            const v = videoRef.current;
+            if (!v) { if (++tries > 40) return resolve(false); return setTimeout(attach, 50); }
+            v.srcObject = stream;
+            v.setAttribute("playsinline", "true");
+            const played = v.play();
+            if (played && played.catch) played.catch(() => {});
+            const check = () => {
+              if (v.videoWidth > 0) return resolve(true);
+              if (++tries > 60) return resolve(false);
+              setTimeout(check, 100);
+            };
+            check();
+          };
+          attach();
+        });
+        if (ok) return;
+        stopCamera();
+        lastErr = new Error("camera did not start");
+        break;
+      } catch (e) { lastErr = e; if (e && (e.name === "NotAllowedError" || e.name === "SecurityError")) break; }
+    }
+    // Permission denied / camera unavailable / never started: fall back to
+    // the phone's own camera (capture input) and explain how to allow it.
+    setError(lastErr && (lastErr.name === "NotAllowedError" || lastErr.name === "SecurityError")
+      ? "Camera permission is off for this website. Opening your phone camera instead — or allow Camera in your browser site settings, then tap Scan Medicine again."
+      : "Live camera could not start on this phone. Opening your phone camera instead.");
+    if (captureRef.current) captureRef.current.click();
   }
 
   async function capture() {
@@ -476,37 +551,47 @@ export default function MedicineScanner() {
         body: JSON.stringify({ imageBase64: dataUrl.split(",")[1], mimeType: "image/jpeg" }),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && data.configured && data.result) {
+      if (res.ok && data.configured && data.result && data.result.name && data.result.name !== "Label not clear") {
         setResult(data.result);
+        setName(data.result.name);
         prepareVoice(data.result);
         return;
       }
-      if (data.configured) throw new Error(data.error || "scan failed");
-      // No Gemini key on the server yet: OCR the label in the browser instead.
-      setBusy("AI photo identification is not connected yet — reading the label text (OCR)…");
+      // No Gemini key yet, or AI could not read it: OCR the label instead.
+      setBusy("Reading the label text (OCR)…");
       const text = await ocrImage(blob);
       setOcrText(text);
-      const firstLine = text.split("\n").map((l) => l.trim()).filter((l) => /[A-Za-z]{3,}/.test(l))[0] || "";
-      setName(firstLine.replace(/[^A-Za-z0-9 .'-]/g, "").slice(0, 60));
-      if (!text) setError("No text could be read from that photo. Take a closer, brighter photo of the label, or type the medicine name below.");
+      const found = extractMedicineName(text);
+      setName(found);
+      if (!text) { setError("No text could be read from that photo. Take a closer, brighter photo of the label, or type the medicine name below."); return; }
+      if (found) {
+        // Recognised (e.g. Brufen Pediatric Syrup): explain it straight away.
+        setBusy("Found " + found + " — looking up general information…");
+        const foundResult = await fetchLookup(found);
+        if (foundResult) { setResult(foundResult); prepareVoice(foundResult); return; }
+        setError("Found \u201c" + found + "\u201d on the label, but no general information was found for it. Check the name below, or ask the clinic or a pharmacist — do not guess.");
+      }
     } catch {
       setError("The label could not be read this time. Please retake a clear, close photo, or type the medicine name below.");
     } finally { setBusy(""); }
+  }
+
+  async function fetchLookup(medicineName) {
+    try {
+      const res = await fetch("/api/medicine-lookup?name=" + encodeURIComponent(medicineName.trim()));
+      const data = await res.json().catch(() => ({}));
+      return res.ok && data.result ? data.result : null;
+    } catch { return null; }
   }
 
   async function lookup() {
     unlockSpeech();
     if (!name.trim()) return;
     setBusy("Looking up general information…"); setError(""); setResult(null);
-    try {
-      const res = await fetch("/api/medicine-lookup?name=" + encodeURIComponent(name.trim()));
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || !data.result) throw new Error("not found");
-      setResult(data.result);
-      prepareVoice(data.result);
-    } catch {
-      setError("No general information was found for that name. Check the spelling on the label, or ask the clinic or a pharmacist — do not guess.");
-    } finally { setBusy(""); }
+    const found = await fetchLookup(name);
+    setBusy("");
+    if (found) { setResult(found); prepareVoice(found); }
+    else setError("No general information was found for that name. Check the spelling on the label, or ask the clinic or a pharmacist — do not guess.");
   }
 
   function clearAll() {
@@ -538,7 +623,8 @@ export default function MedicineScanner() {
         </select>
       </div>
 
-      <input ref={fileRef} type="file" accept="image/*" capture="environment" hidden onChange={onFile} />
+      <input ref={captureRef} type="file" accept="image/*" capture="environment" hidden onChange={onFile} />
+      <input ref={fileRef} type="file" accept="image/*" hidden onChange={onFile} />
       {!cameraOn && <button type="button" style={primary} onClick={startCamera}>📷 Scan Medicine</button>}
       {cameraOn && (
         <div>
@@ -551,9 +637,14 @@ export default function MedicineScanner() {
         </div>
       )}
       {!cameraOn && (
-        <button type="button" style={{ ...secondary, marginTop: 10 }} onClick={() => fileRef.current && fileRef.current.click()}>
-          Upload a Photo Instead
-        </button>
+        <div style={{ display: "grid", gap: 10, marginTop: 10 }}>
+          <button type="button" style={secondary} onClick={() => captureRef.current && captureRef.current.click()}>
+            📸 Use Phone Camera
+          </button>
+          <button type="button" style={secondary} onClick={() => fileRef.current && fileRef.current.click()}>
+            Upload a Photo Instead
+          </button>
+        </div>
       )}
 
       {photo && !cameraOn && (

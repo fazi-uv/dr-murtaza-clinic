@@ -21,7 +21,7 @@ export async function POST(req) {
   const prompt = [
     "You are reading a photo of a medicine label for a clinic website tool.",
     "Reply with ONLY a JSON object, no markdown, with keys:",
-    "name (medicine/brand name exactly as readable, or empty string),",
+    "name (FULL product name exactly as readable including form, e.g. 'Brufen Pediatric Syrup', or empty string),",
     "generic (generic/ingredient name if readable, else empty string),",
     "benefits (simple sentences: benefits/uses generally stated for this medicine on its official label; if not readable/known, say so, do not invent),",
     "howUsed (when/how it is generally used according to the label, e.g. with food or as directed on the package; NEVER give a dose amount, frequency for this person, or prescription instruction),",
