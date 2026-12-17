@@ -123,7 +123,7 @@ async function speak(text, langCode, onStatus) {
   const watchdog = setTimeout(() => { if (!started) onStatus && onStatus(false); }, 2500);
   const resumeTimer = setInterval(() => { try { if (synth.paused) synth.resume(); } catch {} }, 5000);
   const speakChunk = (i) => {
-    if (i >= chunks.length) { clearInterval(resumeTimer); clearTimeout(watchdog); return; }
+    if (i >= chunks.length) { clearInterval(resumeTimer); clearTimeout(watchdog); onStatus && onStatus("ended"); return; }
     const u = new SpeechSynthesisUtterance(chunks[i]);
     u.lang = (voice && voice.lang) || langCode || "en-US";
     if (voice) u.voice = voice;
@@ -310,11 +310,14 @@ export default function MedicineScanner() {
     const play = (text) => {
       // Called synchronously from the Listen tap when cached: audio starts
       // inside the user gesture, which mobile browsers require.
+      setPlaying(true); // button turns solid green the moment Play is tapped
       playTts(text, useLang.short).then((ok) => {
         if (ok) { setVoiceNotice(""); return; }
         // Audio blocked/failed: fall back to speechSynthesis, then prompt tap.
         unlockSpeech();
         speak(text, useLang.code, (sok) => {
+          if (sok === "ended") { setPlaying(false); return; }
+          if (!sok) setPlaying(false);
           setVoiceNotice(sok ? "" : "▶ Tap the green Play button to hear the voice.");
         });
       });
@@ -547,7 +550,7 @@ export default function MedicineScanner() {
               style={{ flexShrink: 0, width: 38, height: 38, borderRadius: "50%", border: "1px solid rgba(255,255,255,.55)", background: "rgba(10,25,47,.72)", color: "#fff", fontSize: 19, fontWeight: 800, lineHeight: 1, cursor: "pointer" }}>✕</button>
           </div>
           <button type="button" aria-label={playing ? "Stop voice" : "Play voice"} onClick={() => { if (playing) stopVoice(); else speakResult(result); }}
-            style={{ display: "inline-flex", alignItems: "center", gap: 8, width: "auto", padding: "10px 24px", fontSize: 16, fontWeight: 800, color: "#fff", borderRadius: 999, border: "1px solid rgba(167,243,208,.7)", background: "linear-gradient(145deg, rgba(22,163,74,.95), rgba(21,128,61,.95))", boxShadow: "inset 0 1px 0 rgba(255,255,255,.3), 0 10px 24px rgba(0,0,0,.4)", cursor: "pointer", margin: "4px 0 12px" }}>
+            style={{ display: "inline-flex", alignItems: "center", gap: 8, width: "auto", padding: "10px 24px", fontSize: 16, fontWeight: 800, borderRadius: 999, cursor: "pointer", margin: "4px 0 12px", transition: "background .2s ease, color .2s ease, box-shadow .2s ease", color: playing ? "#fff" : "#4ade80", border: playing ? "1px solid rgba(167,243,208,.9)" : "1px solid rgba(74,222,128,.65)", background: playing ? "linear-gradient(145deg, rgba(22,197,94,1), rgba(21,128,61,1))" : "linear-gradient(145deg, rgba(22,163,74,.22), rgba(21,128,61,.14))", backdropFilter: "blur(14px) saturate(170%)", WebkitBackdropFilter: "blur(14px) saturate(170%)", boxShadow: playing ? "inset 0 1px 0 rgba(255,255,255,.35), 0 12px 28px rgba(22,163,74,.55)" : "inset 0 1px 0 rgba(255,255,255,.18), 0 10px 24px rgba(0,0,0,.35)" }}>
             {playing ? "⏸ Playing…" : "▶ Play"}
           </button>
           {voiceNotice && <p role="status" style={{ fontWeight: 800, color: "#fde68a", margin: "0 0 10px" }}>{voiceNotice}</p>}
