@@ -1,9 +1,19 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
-const box = { background: "rgba(255,255,255,.92)", borderRadius: 24, padding: 20, margin: "16px auto", maxWidth: 640, boxShadow: "0 18px 50px rgba(15,45,90,.16)", color: "#123" };
-const primary = { background: "#0b63ce", color: "#fff", border: 0, borderRadius: 999, padding: "16px 26px", fontSize: 18, fontWeight: 800, cursor: "pointer", width: "100%" };
-const secondary = { background: "#eaf2ff", color: "#0b4f9e", border: "1px solid #bcd6f7", borderRadius: 999, padding: "13px 20px", fontSize: 16, fontWeight: 700, cursor: "pointer", width: "100%" };
+// Proper glassmorphism matching the site theme (navy glass vars in globals.css).
+const glass = {
+  background: "var(--glass)",
+  border: "1px solid var(--stroke)",
+  backdropFilter: "blur(18px) saturate(170%)",
+  WebkitBackdropFilter: "blur(18px) saturate(170%)",
+  boxShadow: "inset 0 1px 0 rgba(255,255,255,.14), 0 24px 55px rgba(0,0,0,.35)",
+};
+const glassSoft = { ...glass, background: "var(--glass-soft)" };
+const box = { ...glass, borderRadius: 28, padding: 22, margin: "16px auto", maxWidth: 640, color: "var(--ink)" };
+const primary = { background: "linear-gradient(145deg, rgba(47,111,208,.85), rgba(18,58,107,.85))", color: "#fff", border: "1px solid rgba(147,197,253,.45)", backdropFilter: "blur(14px) saturate(170%)", WebkitBackdropFilter: "blur(14px) saturate(170%)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.25), 0 14px 34px rgba(0,0,0,.35)", borderRadius: 999, padding: "16px 26px", fontSize: 18, fontWeight: 800, cursor: "pointer", width: "100%" };
+const secondary = { ...glassSoft, color: "var(--sky)", borderRadius: 999, padding: "13px 20px", fontSize: 16, fontWeight: 700, cursor: "pointer", width: "100%" };
+const input = { ...glassSoft, color: "var(--ink)", width: "100%", boxSizing: "border-box", padding: 13, borderRadius: 16, fontSize: 16, margin: "8px 0", outline: "none" };
 
 function resultVoice(r) {
   if (!r) return "";
@@ -167,7 +177,7 @@ export default function MedicineScanner() {
       {!cameraOn && <button type="button" style={primary} onClick={startCamera}>📷 Scan Medicine</button>}
       {cameraOn && (
         <div>
-          <video ref={videoRef} playsInline muted style={{ width: "100%", borderRadius: 18, background: "#000" }} />
+          <video ref={videoRef} playsInline muted style={{ width: "100%", borderRadius: 20, background: "rgba(0,0,0,.55)", border: "1px solid var(--stroke)", boxShadow: "0 18px 40px rgba(0,0,0,.35)" }} />
           <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
             <button type="button" style={primary} onClick={capture}>Take Photo</button>
             <button type="button" style={secondary} onClick={stopCamera}>Cancel</button>
@@ -180,15 +190,15 @@ export default function MedicineScanner() {
         </button>
       )}
 
-      {photo && !cameraOn && <img src={photo} alt="Your medicine photo" style={{ width: "100%", borderRadius: 18, marginTop: 16 }} />}
+      {photo && !cameraOn && <img src={photo} alt="Your medicine photo" style={{ width: "100%", borderRadius: 20, marginTop: 16, border: "1px solid var(--stroke)", boxShadow: "0 18px 40px rgba(0,0,0,.35)" }} />}
       {busy && <p role="status" style={{ fontWeight: 700 }}>{busy}</p>}
-      {error && <p role="alert" style={{ color: "#a11", fontWeight: 600 }}>{error}</p>}
+      {error && <p role="alert" style={{ color: "#fca5a5", fontWeight: 600 }}>{error}</p>}
 
       {ocrText && (
         <div style={{ marginTop: 14 }}>
           <label htmlFor="med-name" style={{ fontWeight: 800 }}>Name read from the label — check / correct it:</label>
           <input id="med-name" value={name} onChange={(e) => setName(e.target.value)}
-            style={{ width: "100%", boxSizing: "border-box", padding: 13, borderRadius: 12, border: "1px solid #bcd6f7", fontSize: 16, margin: "8px 0" }} />
+            style={input} />
           <button type="button" style={primary} onClick={lookup} disabled={!!busy}>What Is It For? 🔊</button>
           <details style={{ marginTop: 10 }}><summary>Text read from photo (OCR)</summary><pre style={{ whiteSpace: "pre-wrap" }}>{ocrText}</pre></details>
         </div>
@@ -197,13 +207,13 @@ export default function MedicineScanner() {
         <div style={{ marginTop: 14 }}>
           <label htmlFor="med-name2" style={{ fontWeight: 800 }}>Or type the medicine name:</label>
           <input id="med-name2" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. paracetamol"
-            style={{ width: "100%", boxSizing: "border-box", padding: 13, borderRadius: 12, border: "1px solid #bcd6f7", fontSize: 16, margin: "8px 0" }} />
+            style={input} />
           <button type="button" style={secondary} onClick={lookup} disabled={!!busy || !name.trim()}>What Is It For? 🔊</button>
         </div>
       )}
 
       {result && (
-        <article style={{ marginTop: 18, background: "#f2f8ff", borderRadius: 18, padding: 18 }} aria-live="polite">
+        <article style={{ ...glassSoft, marginTop: 18, borderRadius: 22, padding: 18 }} aria-live="polite">
           <h2 style={{ margin: "0 0 6px" }}>{result.name || "Medicine"}</h2>
           {result.generic && <p style={{ margin: "0 0 8px" }}><b>Generic / ingredient:</b> {result.generic}</p>}
           {(result.benefits || result.generalUse) && <p style={{ lineHeight: 1.6 }}><b>Benefits / uses:</b> {result.benefits || result.generalUse}</p>}
@@ -219,7 +229,7 @@ export default function MedicineScanner() {
         </article>
       )}
 
-      <p style={{ marginTop: 18, fontSize: 14, lineHeight: 1.55, background: "#fff7e6", border: "1px solid #f0d48a", borderRadius: 14, padding: 12 }}>
+      <p style={{ marginTop: 18, fontSize: 14, lineHeight: 1.55, background: "linear-gradient(145deg, rgba(245,197,66,.16), rgba(245,197,66,.07))", border: "1px solid rgba(240,212,138,.45)", backdropFilter: "blur(18px) saturate(170%)", WebkitBackdropFilter: "blur(18px) saturate(170%)", borderRadius: 18, padding: 12 }}>
         ⚠️ <b>General information only — not medical advice.</b> This tool can misread a label. It does not diagnose, prescribe, or tell you a dose. Always confirm with Dr. Murtaza, your doctor, or a pharmacist before taking any medicine. In an emergency, call 911.
       </p>
     </section>
