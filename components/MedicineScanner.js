@@ -157,8 +157,7 @@ async function browserTranslate(text, short) {
     else cur += " " + s;
   }
   if (cur.trim()) chunks.push(cur.trim());
-  const out = [];
-  for (const chunk of chunks.slice(0, 6)) {
+  const out = await Promise.all(chunks.slice(0, 6).map(async (chunk) => {
     let translated = "";
     try {
       const res = await fetch(
@@ -179,8 +178,8 @@ async function browserTranslate(text, short) {
       if (!t || /MYMEMORY WARNING|INVALID|QUERY LENGTH/i.test(t)) throw new Error("translate failed");
       translated = t;
     }
-    out.push(translated);
-  }
+    return translated;
+  }));
   return out.join(" ");
 }
 
@@ -203,14 +202,9 @@ async function voiceTextInLanguage(result, lang) {
     return await browserTranslate(english, lang.short);
   } catch { /* fall through to localised template */ }
   const t = TEMPLATES[lang.short] || TEMPLATES.en;
-  return [
-    result.name && t.intro(result.name),
-    (result.benefits || result.generalUse) && `${t.benefits} ${result.benefits || result.generalUse}`,
-    result.howUsed && `${t.how} ${result.howUsed}`,
-    result.sideEffects && `${t.side} ${result.sideEffects}`,
-    result.warnings && `${t.warnings} ${result.warnings}`,
-    t.disclaimer,
-  ].filter(Boolean).join(" ");
+  // Translation unavailable: speak ONLY the chosen language (intro +
+  // disclaimer), never the English body. English stays on screen.
+  return [result.name && t.intro(result.name), t.disclaimer].filter(Boolean).join(" ");
 }
 
 async function fileToResizedBase64(file) {
@@ -292,9 +286,11 @@ export default function MedicineScanner() {
       const playChunk = (i) => {
         if (i >= chunks.length) { setPlaying(false); audioRef.current = null; return; }
         const a = new Audio("/api/medicine-tts?lang=" + encodeURIComponent(short) + "&text=" + encodeURIComponent(chunks[i]));
-        a.playbackRate = 0.92; // soft, slightly slow
+        a.playbackRate = 0.9; // soft, slightly slow
         audioRef.current = a;
-        a.onplaying = () => { setPlaying(true); done(true); };
+        a.onplaying = () => { setPlaying(true); done(true);
+          if (i + 1 < chunks.length) { const n = new Audio("/api/medicine-tts?lang=" + encodeURIComponent(short) + "&text=" + encodeURIComponent(chunks[i + 1])); n.preload = "auto"; n.load(); }
+        };
         a.onended = () => playChunk(i + 1);
         a.onerror = () => { if (i === 0) { setPlaying(false); done(false); } else playChunk(i + 1); };
         const pr = a.play(); // synchronous when called from a tap handler
@@ -309,7 +305,8 @@ export default function MedicineScanner() {
     const useLang = chosenLang || lang;
     const english = resultVoice(r);
     const cacheKey = useLang.code + "|" + (r.name || "") + "|" + english.slice(0, 80);
-    const cached = spokenCache.current.key === cacheKey ? spokenCache.current.text : "";
+    let cached = spokenCache.current.key === cacheKey ? spokenCache.current.text : "";
+    if (!cached) { try { cached = window.localStorage.getItem("med-voice:" + cacheKey) || ""; if (cached) spokenCache.current = { key: cacheKey, text: cached }; } catch {} }
     const play = (text) => {
       // Called synchronously from the Listen tap when cached: audio starts
       // inside the user gesture, which mobile browsers require.
@@ -331,6 +328,7 @@ export default function MedicineScanner() {
       try { text = await voiceTextInLanguage(r, useLang); } catch {}
       setBusy("");
       spokenCache.current = { key: cacheKey, text };
+      try { window.localStorage.setItem("med-voice:" + cacheKey, text); } catch {}
       play(text);
     })();
   }
