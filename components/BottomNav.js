@@ -3,12 +3,12 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
-const tabs = [["/","⌂","Home"],["/product","❦","Product"],["/reviews","☆","Reviews"],["/booking","◷","Booking"]];
+// Products tab replaced by the AI Medicine Scanner (Faraz, 17 Dec 2026).
+// Route stays /product so existing links keep working.
+const tabs = [["/","⌂","Home"],["/product","⚕","Scanner"],["/reviews","☆","Reviews"],["/booking","◷","Booking"]];
 export default function BottomNav() {
   const pathname = usePathname();
   const router = useRouter();
-  // Prefetch every tab in idle time so bottom-menu taps feel instant
-  // (Faraz 16 Dec 2026: menu slow tha).
   useEffect(() => {
     const go = () => tabs.forEach(([href]) => { if (href !== pathname) router.prefetch(href); });
     const idle = window.requestIdleCallback ? window.requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 300);
