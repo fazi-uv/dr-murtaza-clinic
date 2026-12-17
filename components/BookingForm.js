@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import BookingChat from "./BookingChat";
-import { clinic, clinicSlots, onlineSlots, bookingWhatsAppUrl } from "../lib/clinic";
+import { clinic, clinicSlots, onlineSlots, bookingWhatsAppUrl, consultationFee } from "../lib/clinic";
 
 const endTime = (s) => {
   const m = s.match(/(\d+):(\d+) (am|pm)/); let h = +m[1] % 12; if (m[3] === "pm") h += 12;
@@ -37,7 +37,7 @@ export default function BookingForm() {
         <div className="emptyBox glassSoft">
           <div className="emptyIcon">✓</div>
           <h3>Almost done — send on WhatsApp</h3>
-          <p>{details.name} — {details.type === "online" ? "Online" : "In-person"}, {details.date}, {details.slot} to {endTime(details.slot)}.</p>
+          <p>{details.name} — {details.type === "online" ? "Online" : "In-person"}, {details.date}, {details.slot} to {endTime(details.slot)}. Consultation fee: <b>{consultationFee}</b>.</p>
         </div>
         <div className="note glassSoft">We opened WhatsApp for you. Your booking details are already written there. Please press Send in WhatsApp. The clinic will reply and confirm your time. If WhatsApp did not open, tap the green button below.</div>
         <div className="actions">
@@ -55,11 +55,11 @@ export default function BookingForm() {
         <span className="eyebrow glassSoft">Step 2 of 2 · Review</span>
         <h2>Confirm your <span style={{ color: "var(--accent)" }}>booking</span></h2>
         <dl className="detailList">
-          {[["Name",details.name],["Phone",details.phone],["Email",details.email],["Type",details.type === "online" ? "Online" : "In-person — 15388 24 Ave, White Rock"],["Date",details.date],["Time",`${details.slot} to ${endTime(details.slot)} (30 min)`],["Health problem",details.concern || "—"],["Pain where",details.painWhere || "—"],["Since when",details.duration || "—"],["Medicines now",details.medication || "—"]].map(([k,v]) => (
+          {[["Name",details.name],["Phone",details.phone],["Email",details.email],["Type",details.type === "online" ? "Online" : "In-person — 15388 24 Ave, White Rock"],["Date",details.date],["Time",`${details.slot} to ${endTime(details.slot)} (30 min)`],["Health problem",details.concern || "—"],["Pain where",details.painWhere || "—"],["Since when",details.duration || "—"],["Medicines now",details.medication || "—"],["Consultation fee",consultationFee]].map(([k,v]) => (
             <div className="row" key={k}><dt>{k}</dt><dd>{v}</dd></div>
           ))}
         </dl>
-        <div className="note glassSoft">When you confirm, WhatsApp will open with all your details written. Just press Send there. The clinic will reply and confirm your time.</div>
+        <div className="note glassSoft"><b>Consultation fee: {consultationFee}</b> (30-minute consultation). When you confirm, WhatsApp will open with all your booking details written. Just press Send there — your details will reach the clinic, and the clinic will reply and confirm your time.</div>
         <div className="actions">
           <button className="primary" style={{ background: "#25d366" }} type="button" onClick={() => { const url = bookingWhatsAppUrl({ ...details, type: details.type === "online" ? "Online" : "In-person" }); const win = window.open(url, "_blank"); if (!win) window.location.href = url; setStep(3); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Confirm on WhatsApp <span className="arrow">→</span></button>
           <button className="secondary" type="button" onClick={() => setStep(1)}>← Back to details</button>
@@ -73,6 +73,7 @@ export default function BookingForm() {
       <span className="eyebrow glassSoft">Step 1 of 2 · Your details</span>
       <h2 style={{ fontSize: 30 }}>Book a consultation</h2>
       <p className="lede">Each consultation is 30 minutes, with a 15-minute gap after it — so slots start every 45 minutes. Clinic Sun–Thu &amp; Sat, 11am–6pm (Friday closed, last slot 5:00pm), or online 9am–5pm daily (last slot 4:30pm). Prefer guided booking? The chat assistant asks the intake questions one by one, then shows the available slot boxes at the top for you to choose from.</p>
+      <div className="note glassSoft" style={{ fontSize: 18 }}><b>Consultation fee: {consultationFee}</b> · 30-minute consultation</div>
       <div className="chips" style={{ marginBottom: 14 }}>
         <button className="dark" type="button" onClick={() => setChatOpen(true)}>Book with chat assistant</button>
       </div>

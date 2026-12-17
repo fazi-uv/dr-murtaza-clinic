@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { clinic, clinicSlots, onlineSlots, bookingWhatsAppUrl } from "../lib/clinic";
+import { clinic, clinicSlots, onlineSlots, bookingWhatsAppUrl, consultationFee } from "../lib/clinic";
 
 const questions = [
   { key: "name", en: "Name", text: "Hello and welcome to Dr Murtaza Clinic Canada. I will help you book your visit. What is your name?" },
@@ -193,7 +193,8 @@ export default function BookingChat({ open, onClose }) {
             <div className="slotGrid">
               {slots.map((s) => <button key={s} className={`slotBox ${slot === s ? "sel" : ""}`} onClick={() => setSlot(s)}>{s}</button>)}
             </div>
-            <p><small>Each visit is 30 minutes, with a 15-minute break after it. The clinic will confirm your chosen time.</small></p>
+            <p><b>Consultation fee: {consultationFee}</b></p>
+            <p><small>Each visit is 30 minutes, with a 15-minute break after it. When you confirm, WhatsApp will open with all your booking details written — just press Send there. The clinic will confirm your chosen time.</small></p>
             <button className="submitBtn" disabled={!slot || sending} onClick={confirm}>{sending ? "Opening WhatsApp…" : slot ? `Confirm ${slot} on WhatsApp` : "Please choose a time first"}</button>
           </div>
         )}
