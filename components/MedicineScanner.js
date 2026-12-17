@@ -55,8 +55,12 @@ function voicesFor(prefix) {
 function pickVoice(langCode) {
   const prefix = String(langCode || "en-US").split("-")[0].toLowerCase();
   const list = voicesFor(prefix);
-  return list.find((v) => MALE_NAMES.test(v.name) && !FEMALE_NAMES.test(v.name))
-    || list.find((v) => !FEMALE_NAMES.test(v.name)) || list[0] || null;
+  const natural = /(natural|neural|google uk english male|microsoft (guy|christopher|eric|brian|roger|steffan)|daniel|arthur|george)/i;
+  const robotic = /(espeak|festival|robot|compact|eloquence)/i;
+  return list.find((v) => natural.test(v.name) && !FEMALE_NAMES.test(v.name) && !robotic.test(v.name))
+    || list.find((v) => MALE_NAMES.test(v.name) && !FEMALE_NAMES.test(v.name) && !robotic.test(v.name))
+    || list.find((v) => !FEMALE_NAMES.test(v.name) && !robotic.test(v.name))
+    || list[0] || null;
 }
 function hasVoiceFor(langCode) {
   return voicesFor(String(langCode || "en").split("-")[0].toLowerCase()).length > 0;
@@ -123,7 +127,7 @@ async function speak(text, langCode, onStatus) {
     const u = new SpeechSynthesisUtterance(chunks[i]);
     u.lang = (voice && voice.lang) || langCode || "en-US";
     if (voice) u.voice = voice;
-    u.rate = 0.85; u.pitch = 0.85; u.volume = 0.95;
+    u.rate = 0.82; u.pitch = 0.9; u.volume = 0.95;
     u.onstart = () => { started = true; clearTimeout(watchdog); onStatus && onStatus(true); };
     u.onend = () => speakChunk(i + 1);
     u.onerror = (e) => {
@@ -389,6 +393,12 @@ export default function MedicineScanner() {
     } finally { setBusy(""); }
   }
 
+  function clearAll() {
+    setPhoto(""); setResult(null); setOcrText(""); setName(""); setError(""); setBusy(""); setVoiceNotice("");
+    spokenCache.current = { key: "", text: "" };
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  }
+
   return (
     <section style={box} aria-label="AI Medicine Scanner">
       <p style={{ marginTop: 0, fontSize: 17, lineHeight: 1.55 }}>
@@ -437,10 +447,7 @@ export default function MedicineScanner() {
             type="button"
             aria-label="Remove photo and upload another image"
             title="Remove photo"
-            onClick={() => {
-              setPhoto(""); setResult(null); setOcrText(""); setName(""); setError(""); setVoiceNotice(""); spokenCache.current = { key: "", text: "" };
-              if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-            }}
+            onClick={clearAll}
             style={{ position: "absolute", top: 10, right: 10, width: 40, height: 40, borderRadius: "50%", border: "1px solid rgba(255,255,255,.55)", background: "rgba(10,25,47,.72)", backdropFilter: "blur(14px) saturate(170%)", WebkitBackdropFilter: "blur(14px) saturate(170%)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.25), 0 10px 24px rgba(0,0,0,.4)", color: "#fff", fontSize: 20, fontWeight: 800, lineHeight: 1, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
           >
             ✕
@@ -459,18 +466,22 @@ export default function MedicineScanner() {
           <details style={{ marginTop: 10 }}><summary>Text read from photo (OCR)</summary><pre style={{ whiteSpace: "pre-wrap" }}>{ocrText}</pre></details>
         </div>
       )}
-      {!ocrText && !result && !busy && (
+      {!ocrText && (
         <div style={{ marginTop: 14 }}>
           <label htmlFor="med-name2" style={{ fontWeight: 800 }}>Or type the medicine name:</label>
-          <input id="med-name2" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. paracetamol"
-            style={input} />
+          <input id="med-name2" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. paracetamol — type a new medicine to search again"
+            style={input} onKeyDown={(e) => { if (e.key === "Enter") lookup(); }} />
           <button type="button" style={secondary} onClick={lookup} disabled={!!busy || !name.trim()}>What Is It For? 🔊</button>
         </div>
       )}
 
       {result && (
         <article style={{ ...glassSoft, marginTop: 18, borderRadius: 22, padding: 18 }} aria-live="polite">
-          <h2 style={{ margin: "0 0 6px" }}>{result.name || "Medicine"}</h2>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
+            <h2 style={{ margin: "0 0 6px" }}>{result.name || "Medicine"}</h2>
+            <button type="button" aria-label="Clear result and search another medicine" title="Clear / search again" onClick={clearAll}
+              style={{ flexShrink: 0, width: 38, height: 38, borderRadius: "50%", border: "1px solid rgba(255,255,255,.55)", background: "rgba(10,25,47,.72)", color: "#fff", fontSize: 19, fontWeight: 800, lineHeight: 1, cursor: "pointer" }}>✕</button>
+          </div>
           {result.generic && <p style={{ margin: "0 0 8px" }}><b>Generic / ingredient:</b> {result.generic}</p>}
           {(result.benefits || result.generalUse) && <p style={{ lineHeight: 1.6 }}><b>Benefits / uses:</b> {result.benefits || result.generalUse}</p>}
           {result.howUsed && <p style={{ lineHeight: 1.6 }}><b>When / how generally used:</b> {result.howUsed}</p>}
@@ -481,6 +492,7 @@ export default function MedicineScanner() {
           <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
             <button type="button" style={primary} onClick={() => { unlockSpeech(); speakResult(result); }}>🔊 Listen Again</button>
             <button type="button" style={secondary} onClick={() => "speechSynthesis" in window && window.speechSynthesis.cancel()}>Stop Voice</button>
+            <button type="button" style={secondary} onClick={clearAll}>✕ Clear — Search Another Medicine</button>
           </div>
         </article>
       )}
