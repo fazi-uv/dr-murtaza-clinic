@@ -315,7 +315,7 @@ export default function MedicineScanner() {
         // Audio blocked/failed: fall back to speechSynthesis, then prompt tap.
         unlockSpeech();
         speak(text, useLang.code, (sok) => {
-          setVoiceNotice(sok ? "" : "🔊 Tap the big LISTEN button above to hear the voice.");
+          setVoiceNotice(sok ? "" : "▶ Tap the green Play button to hear the voice.");
         });
       });
     };
@@ -333,12 +333,40 @@ export default function MedicineScanner() {
     })();
   }
 
+  // Translate + cache the spoken text in the background as soon as a result
+  // arrives (or the language changes), and preload the first audio chunk, so
+  // tapping the small green Play button starts the voice immediately.
+  function prepareVoice(r, chosenLang) {
+    const useLang = chosenLang || lang;
+    const english = resultVoice(r);
+    const cacheKey = useLang.code + "|" + (r.name || "") + "|" + english.slice(0, 80);
+    const preload = (text) => {
+      const first = chunkText(text)[0];
+      if (!first) return;
+      try {
+        const a = new Audio("/api/medicine-tts?lang=" + encodeURIComponent(useLang.short) + "&text=" + encodeURIComponent(first.slice(0, 190)));
+        a.preload = "auto"; a.load();
+      } catch { /* ignore */ }
+    };
+    let cached = spokenCache.current.key === cacheKey ? spokenCache.current.text : "";
+    if (!cached) { try { cached = window.localStorage.getItem("med-voice:" + cacheKey) || ""; } catch {} }
+    if (cached) { spokenCache.current = { key: cacheKey, text: cached }; preload(cached); return; }
+    (async () => {
+      let text = english;
+      try { text = await voiceTextInLanguage(r, useLang); } catch {}
+      spokenCache.current = { key: cacheKey, text };
+      try { window.localStorage.setItem("med-voice:" + cacheKey, text); } catch {}
+      preload(text);
+    })();
+  }
+
   function changeLanguage(code) {
     unlockSpeech();
+    stopVoice();
     setLangCode(code);
     try { window.localStorage.setItem("medicine-scanner-lang", code); } catch { /* ignore */ }
     const chosen = LANGUAGES.find((l) => l.code === code) || LANGUAGES[0];
-    if (result) speakResult(result, chosen);
+    if (result) prepareVoice(result, chosen);
   }
 
   function stopCamera() {
@@ -398,7 +426,7 @@ export default function MedicineScanner() {
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.configured && data.result) {
         setResult(data.result);
-        await speakResult(data.result);
+        prepareVoice(data.result);
         return;
       }
       if (data.configured) throw new Error(data.error || "scan failed");
@@ -423,7 +451,7 @@ export default function MedicineScanner() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.result) throw new Error("not found");
       setResult(data.result);
-      await speakResult(data.result);
+      prepareVoice(data.result);
     } catch {
       setError("No general information was found for that name. Check the spelling on the label, or ask the clinic or a pharmacist — do not guess.");
     } finally { setBusy(""); }
@@ -456,10 +484,6 @@ export default function MedicineScanner() {
             <option key={l.code} value={l.code} style={{ color: "#0b1f3a" }}>{l.label}</option>
           ))}
         </select>
-        <button type="button" style={{ ...secondary, marginTop: 10 }}
-          onClick={() => playTts((TEMPLATES[lang.short] || TEMPLATES.en).intro("Paracetamol") + " " + (TEMPLATES[lang.short] || TEMPLATES.en).disclaimer, lang.short)}>
-          🔊 Test Voice
-        </button>
       </div>
 
       <input ref={fileRef} type="file" accept="image/*" capture="environment" hidden onChange={onFile} />
@@ -522,9 +546,9 @@ export default function MedicineScanner() {
             <button type="button" aria-label="Clear result and search another medicine" title="Clear / search again" onClick={clearAll}
               style={{ flexShrink: 0, width: 38, height: 38, borderRadius: "50%", border: "1px solid rgba(255,255,255,.55)", background: "rgba(10,25,47,.72)", color: "#fff", fontSize: 19, fontWeight: 800, lineHeight: 1, cursor: "pointer" }}>✕</button>
           </div>
-          <button type="button" onClick={() => speakResult(result)}
-            style={{ width: "100%", padding: "20px 26px", fontSize: 22, fontWeight: 900, color: "#fff", borderRadius: 999, border: "2px solid rgba(167,243,208,.7)", background: "linear-gradient(145deg, rgba(16,150,90,.95), rgba(8,90,55,.95))", boxShadow: "0 16px 38px rgba(0,0,0,.45)", cursor: "pointer", margin: "4px 0 12px" }}>
-            {playing ? "🔊 Playing… tap to restart" : "🔊 LISTEN — Tap to Hear"}
+          <button type="button" aria-label={playing ? "Stop voice" : "Play voice"} onClick={() => { if (playing) stopVoice(); else speakResult(result); }}
+            style={{ display: "inline-flex", alignItems: "center", gap: 8, width: "auto", padding: "10px 24px", fontSize: 16, fontWeight: 800, color: "#fff", borderRadius: 999, border: "1px solid rgba(167,243,208,.7)", background: "linear-gradient(145deg, rgba(22,163,74,.95), rgba(21,128,61,.95))", boxShadow: "inset 0 1px 0 rgba(255,255,255,.3), 0 10px 24px rgba(0,0,0,.4)", cursor: "pointer", margin: "4px 0 12px" }}>
+            {playing ? "⏸ Playing…" : "▶ Play"}
           </button>
           {voiceNotice && <p role="status" style={{ fontWeight: 800, color: "#fde68a", margin: "0 0 10px" }}>{voiceNotice}</p>}
           {result.generic && <p style={{ margin: "0 0 8px" }}><b>Generic / ingredient:</b> {result.generic}</p>}
@@ -535,8 +559,6 @@ export default function MedicineScanner() {
           {result.disclaimer && <p style={{ lineHeight: 1.6, fontSize: 14 }}><b>Disclaimer:</b> {result.disclaimer}</p>}
           {result.source && <p style={{ fontSize: 13, opacity: 0.75 }}>Source: {result.source}</p>}
           <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
-            <button type="button" style={primary} onClick={() => speakResult(result)}>🔊 Listen Again</button>
-            <button type="button" style={secondary} onClick={stopVoice}>Stop Voice</button>
             <button type="button" style={secondary} onClick={clearAll}>✕ Clear — Search Another Medicine</button>
           </div>
         </article>
