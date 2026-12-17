@@ -26,13 +26,40 @@ function resultVoice(r) {
     r.disclaimer].filter(Boolean).join(" ");
 }
 
+function pickMaleVoice() {
+  const voices = window.speechSynthesis.getVoices() || [];
+  const en = voices.filter((v) => /^en([-_]|$)/i.test(v.lang || ""));
+  const maleNames = /(male|david|daniel|george|james|ryan|christopher|eric|guy|alex|fred|thomas|arthur|brian|matthew|justin|joey|kevin|aaron|nathan|oliver|liam|noah|william|henry|charles|michael|john|paul|mark|steven|andrew|joshua|adam|sam|ben|tom|jack|harry|leo|oscar|alfie|charlie)/i;
+  const femaleNames = /(female|zira|samantha|karen|moira|fiona|veena|serena|allison|ava|susan|catherine|joanna|salli|kendra|kimberly|amy|emma|aria|jenny|michelle|ana|zira|hazel|heather|lucy|kate|emily|olivia|sophie|isabella|mia|evelyn|abigail|ella|grace|chloe|victoria|riley|aria|lily|aubrey|zoey|penelope|hannah|nora|camila)/i;
+  return (
+    en.find((v) => maleNames.test(v.name) && !femaleNames.test(v.name)) ||
+    en.find((v) => /google uk english male/i.test(v.name)) ||
+    en.find((v) => !femaleNames.test(v.name)) ||
+    en[0] ||
+    voices[0] ||
+    null
+  );
+}
+
 function speak(text) {
   if (!text || typeof window === "undefined" || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-US";
-  u.rate = 0.95;
-  window.speechSynthesis.speak(u);
+  // Chunk into sentences so long results are spoken calmly, not rushed.
+  const chunks = String(text)
+    .replace(/\s+/g, " ")
+    .match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g)
+    ?.map((s) => s.trim())
+    .filter(Boolean) || [String(text)];
+  const voice = pickMaleVoice();
+  chunks.forEach((chunk) => {
+    const u = new SpeechSynthesisUtterance(chunk);
+    u.lang = (voice && voice.lang) || "en-US";
+    if (voice) u.voice = voice;
+    u.rate = 0.85; // slower, soft delivery
+    u.pitch = 0.85; // lower, male-leaning pitch
+    u.volume = 0.95;
+    window.speechSynthesis.speak(u);
+  });
 }
 
 async function fileToResizedBase64(file) {
