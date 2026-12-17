@@ -44,41 +44,101 @@ function resultVoice(r) {
     r.disclaimer].filter(Boolean).join(" ");
 }
 
-function pickMaleVoice(langCode) {
-  const voices = window.speechSynthesis.getVoices() || [];
-  const prefix = String(langCode || "en-US").split("-")[0].toLowerCase();
-  const en = voices.filter((v) => new RegExp(`^${prefix}([-_]|$)`, "i").test(v.lang || ""));
-  const maleNames = /(male|david|daniel|george|james|ryan|christopher|eric|guy|alex|fred|thomas|arthur|brian|matthew|justin|joey|kevin|aaron|nathan|oliver|liam|noah|william|henry|charles|michael|john|paul|mark|steven|andrew|joshua|adam|sam|ben|tom|jack|harry|leo|oscar|alfie|charlie)/i;
-  const femaleNames = /(female|zira|samantha|karen|moira|fiona|veena|serena|allison|ava|susan|catherine|joanna|salli|kendra|kimberly|amy|emma|aria|jenny|michelle|ana|zira|hazel|heather|lucy|kate|emily|olivia|sophie|isabella|mia|evelyn|abigail|ella|grace|chloe|victoria|riley|aria|lily|aubrey|zoey|penelope|hannah|nora|camila)/i;
-  return (
-    en.find((v) => maleNames.test(v.name) && !femaleNames.test(v.name)) ||
-    en.find((v) => /google uk english male/i.test(v.name)) ||
-    en.find((v) => !femaleNames.test(v.name)) ||
-    en[0] ||
-    null // no voice for this language on the device: let the browser choose by u.lang
-  );
-}
 
-function speak(text, langCode) {
-  if (!text || typeof window === "undefined" || !("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  // Chunk into sentences so long results are spoken calmly, not rushed.
-  // Includes Urdu/Hindi/Punjabi/Chinese sentence enders.
-  const chunks = String(text)
-    .replace(/\s+/g, " ")
-    .match(/[^.!?۔।॥。！？]+[.!?۔।॥。！？]+["']?|[^.!?۔।॥。！？]+$/g)
-    ?.map((s) => s.trim())
-    .filter(Boolean) || [String(text)];
-  const voice = pickMaleVoice(langCode);
-  chunks.forEach((chunk) => {
-    const u = new SpeechSynthesisUtterance(chunk);
-    u.lang = langCode || (voice && voice.lang) || "en-US";
-    if (voice) u.voice = voice;
-    u.rate = 0.85; // slower, soft delivery
-    u.pitch = 0.85; // lower, male-leaning pitch
-    u.volume = 0.95;
-    window.speechSynthesis.speak(u);
+const MALE_NAMES = /(male|david|daniel|george|james|ryan|christopher|eric|guy|alex|fred|thomas|arthur|brian|matthew|justin|joey|kevin|aaron|nathan|oliver|liam|noah|william|henry|charles|michael|john|paul|mark|steven|andrew|joshua|adam|sam|ben|tom|jack|harry|leo|oscar|alfie|charlie)/i;
+const FEMALE_NAMES = /(female|zira|samantha|karen|moira|fiona|veena|serena|allison|ava|susan|catherine|joanna|salli|kendra|kimberly|amy|emma|aria|jenny|michelle|ana|hazel|heather|lucy|kate|emily|olivia|sophie|isabella|mia|evelyn|abigail|ella|grace|chloe|victoria|riley|lily|aubrey|zoey|penelope|hannah|nora|camila)/i;
+
+function voicesFor(prefix) {
+  const voices = window.speechSynthesis.getVoices() || [];
+  return voices.filter((v) => new RegExp(`^${prefix}([-_]|$)`, "i").test(v.lang || ""));
+}
+function pickVoice(langCode) {
+  const prefix = String(langCode || "en-US").split("-")[0].toLowerCase();
+  const list = voicesFor(prefix);
+  return list.find((v) => MALE_NAMES.test(v.name) && !FEMALE_NAMES.test(v.name))
+    || list.find((v) => !FEMALE_NAMES.test(v.name)) || list[0] || null;
+}
+function hasVoiceFor(langCode) {
+  return voicesFor(String(langCode || "en").split("-")[0].toLowerCase()).length > 0;
+}
+// Mobile browsers only allow speech that starts from a user tap. Call this
+// synchronously inside every tap handler (Scan / lookup / language change /
+// Listen) so the later async result can still speak.
+let speechUnlocked = false;
+function unlockSpeech() {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+  try {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.resume();
+    if (!speechUnlocked) {
+      const u = new SpeechSynthesisUtterance(" ");
+      u.volume = 0; u.rate = 1;
+      window.speechSynthesis.speak(u);
+      speechUnlocked = true;
+    }
+  } catch { /* ignore */ }
+}
+function loadVoices(timeoutMs = 700) {
+  return new Promise((resolve) => {
+    if (!("speechSynthesis" in window)) return resolve();
+    if ((window.speechSynthesis.getVoices() || []).length) return resolve();
+    let done = false;
+    const finish = () => { if (!done) { done = true; resolve(); } };
+    window.speechSynthesis.onvoiceschanged = finish;
+    setTimeout(finish, timeoutMs);
   });
+}
+function chunkText(text) {
+  const sentences = String(text).replace(/\s+/g, " ")
+    .match(/[^.!?۔।॥。！？]+[.!?۔।॥。！？]+["']?|[^.!?۔।॥。！？]+$/g) || [String(text)];
+  const chunks = [];
+  for (const raw of sentences) {
+    let rest = raw.trim();
+    while (rest.length > 180) {
+      let cut = rest.lastIndexOf(" ", 180);
+      if (cut < 60) cut = 180;
+      chunks.push(rest.slice(0, cut).trim());
+      rest = rest.slice(cut).trim();
+    }
+    if (rest) chunks.push(rest);
+  }
+  return chunks.filter(Boolean);
+}
+// Speak sequentially (one utterance at a time via onend) — queuing many
+// utterances at once is silently dropped by some Android/Chrome builds, and
+// cancel()+speak() in the same tick is a known Chrome bug, hence the delay
+// and resume(). onStatus(true/false) reports whether speech actually started.
+async function speak(text, langCode, onStatus) {
+  if (!text || typeof window === "undefined" || !("speechSynthesis" in window)) { onStatus && onStatus(false); return; }
+  await loadVoices();
+  const synth = window.speechSynthesis;
+  synth.cancel();
+  const chunks = chunkText(text);
+  const voice = pickVoice(langCode);
+  let started = false;
+  const watchdog = setTimeout(() => { if (!started) onStatus && onStatus(false); }, 2500);
+  const resumeTimer = setInterval(() => { try { if (synth.paused) synth.resume(); } catch {} }, 5000);
+  const speakChunk = (i) => {
+    if (i >= chunks.length) { clearInterval(resumeTimer); clearTimeout(watchdog); return; }
+    const u = new SpeechSynthesisUtterance(chunks[i]);
+    u.lang = (voice && voice.lang) || langCode || "en-US";
+    if (voice) u.voice = voice;
+    u.rate = 0.85; u.pitch = 0.85; u.volume = 0.95;
+    u.onstart = () => { started = true; clearTimeout(watchdog); onStatus && onStatus(true); };
+    u.onend = () => speakChunk(i + 1);
+    u.onerror = (e) => {
+      if (e && (e.error === "interrupted" || e.error === "canceled")) { clearInterval(resumeTimer); return; }
+      // Retry this chunk once with the default English voice, then move on.
+      if (!u.__retried) {
+        u.__retried = true;
+        const en = pickVoice("en-US");
+        if (en) { u.voice = en; u.lang = en.lang; }
+        setTimeout(() => { try { synth.resume(); synth.speak(u); } catch { speakChunk(i + 1); } }, 120);
+      } else speakChunk(i + 1);
+    };
+    try { synth.resume(); synth.speak(u); } catch { speakChunk(i + 1); }
+  };
+  setTimeout(() => speakChunk(0), 80);
 }
 
 // Free browser-side translation fallback (no key): Google Translate web
@@ -195,7 +255,8 @@ export default function MedicineScanner() {
   const [name, setName] = useState("");
   const [error, setError] = useState("");
   const [langCode, setLangCode] = useState("en-US");
-  const [spokenText, setSpokenText] = useState("");
+  const [voiceNotice, setVoiceNotice] = useState("");
+  const spokenCache = useRef({ key: "", text: "" });
   const lang = LANGUAGES.find((l) => l.code === langCode) || LANGUAGES[0];
 
   useEffect(() => {
@@ -204,20 +265,36 @@ export default function MedicineScanner() {
       if (saved && LANGUAGES.some((l) => l.code === saved)) setLangCode(saved);
     } catch { /* ignore */ }
     // Warm up the voice list so a male voice for the language can be picked.
-    if ("speechSynthesis" in window) window.speechSynthesis.getVoices();
+    if ("speechSynthesis" in window) { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices(); }
   }, []);
 
   async function speakResult(r, chosenLang) {
     const useLang = chosenLang || lang;
-    if (useLang.short !== "en") setBusy("Translating into " + useLang.label + "…");
-    try {
-      const text = await voiceTextInLanguage(r, useLang);
-      setSpokenText(text);
-      speak(text, useLang.code);
-    } finally { setBusy(""); }
+    unlockSpeech();
+    const english = resultVoice(r);
+    const cacheKey = useLang.code + "|" + (r.name || "") + "|" + english.slice(0, 80);
+    let text = spokenCache.current.key === cacheKey ? spokenCache.current.text : "";
+    if (!text) {
+      if (useLang.short !== "en") setBusy("Preparing voice in " + useLang.label + "…");
+      try { text = await voiceTextInLanguage(r, useLang); }
+      finally { setBusy(""); }
+      spokenCache.current = { key: cacheKey, text };
+    }
+    await loadVoices();
+    // No voice for the chosen language on this device: speak the English
+    // text with an English voice instead of staying silent. On-screen
+    // result always stays in English; only the voice uses the language.
+    if (useLang.short !== "en" && !hasVoiceFor(useLang.code)) {
+      setVoiceNotice("No " + useLang.label + " voice on this device — speaking in English. Tap 🔊 Listen Again if you hear nothing.");
+      speak(english, "en-US", (ok) => { if (!ok) setVoiceNotice("Voice was blocked by the browser — tap 🔊 Listen Again to hear it."); });
+      return;
+    }
+    setVoiceNotice("");
+    speak(text, useLang.code, (ok) => { if (!ok) setVoiceNotice("Voice was blocked by the browser — tap 🔊 Listen Again to hear it."); });
   }
 
   function changeLanguage(code) {
+    unlockSpeech();
     setLangCode(code);
     try { window.localStorage.setItem("medicine-scanner-lang", code); } catch { /* ignore */ }
     const chosen = LANGUAGES.find((l) => l.code === code) || LANGUAGES[0];
@@ -232,6 +309,7 @@ export default function MedicineScanner() {
   useEffect(() => () => { stopCamera(); if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }, []);
 
   async function startCamera() {
+    unlockSpeech();
     setError(""); setResult(null);
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
@@ -297,6 +375,7 @@ export default function MedicineScanner() {
   }
 
   async function lookup() {
+    unlockSpeech();
     if (!name.trim()) return;
     setBusy("Looking up general information…"); setError(""); setResult(null);
     try {
@@ -338,6 +417,7 @@ export default function MedicineScanner() {
       {cameraOn && (
         <div>
           <video ref={videoRef} playsInline muted style={{ width: "100%", borderRadius: 20, background: "rgba(0,0,0,.55)", border: "1px solid var(--stroke)", boxShadow: "0 18px 40px rgba(0,0,0,.35)" }} />
+          {voiceNotice && <p role="status" style={{ fontWeight: 700, color: "#fde68a" }}>{voiceNotice}</p>}
           <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
             <button type="button" style={primary} onClick={capture}>Take Photo</button>
             <button type="button" style={secondary} onClick={stopCamera}>Cancel</button>
@@ -358,7 +438,7 @@ export default function MedicineScanner() {
             aria-label="Remove photo and upload another image"
             title="Remove photo"
             onClick={() => {
-              setPhoto(""); setResult(null); setOcrText(""); setName(""); setError(""); setSpokenText("");
+              setPhoto(""); setResult(null); setOcrText(""); setName(""); setError(""); setVoiceNotice(""); spokenCache.current = { key: "", text: "" };
               if ("speechSynthesis" in window) window.speechSynthesis.cancel();
             }}
             style={{ position: "absolute", top: 10, right: 10, width: 40, height: 40, borderRadius: "50%", border: "1px solid rgba(255,255,255,.55)", background: "rgba(10,25,47,.72)", backdropFilter: "blur(14px) saturate(170%)", WebkitBackdropFilter: "blur(14px) saturate(170%)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.25), 0 10px 24px rgba(0,0,0,.4)", color: "#fff", fontSize: 20, fontWeight: 800, lineHeight: 1, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
@@ -398,13 +478,8 @@ export default function MedicineScanner() {
           {result.warnings && <p style={{ lineHeight: 1.6 }}><b>Warnings:</b> {result.warnings}</p>}
           {result.disclaimer && <p style={{ lineHeight: 1.6, fontSize: 14 }}><b>Disclaimer:</b> {result.disclaimer}</p>}
           {result.source && <p style={{ fontSize: 13, opacity: 0.75 }}>Source: {result.source}</p>}
-          {spokenText && lang.short !== "en" && (
-            <p dir={lang.short === "ur" ? "rtl" : "ltr"} style={{ lineHeight: 1.7, fontSize: 15, ...glassSoft, borderRadius: 16, padding: 12 }}>
-              <b>🔊 {lang.label}:</b> {spokenText}
-            </p>
-          )}
           <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
-            <button type="button" style={primary} onClick={() => speakResult(result)}>🔊 Listen Again</button>
+            <button type="button" style={primary} onClick={() => { unlockSpeech(); speakResult(result); }}>🔊 Listen Again</button>
             <button type="button" style={secondary} onClick={() => "speechSynthesis" in window && window.speechSynthesis.cancel()}>Stop Voice</button>
           </div>
         </article>
