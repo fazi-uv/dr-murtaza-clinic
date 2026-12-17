@@ -350,7 +350,23 @@ export default function MedicineScanner() {
         </button>
       )}
 
-      {photo && !cameraOn && <img src={photo} alt="Your medicine photo" style={{ width: "100%", borderRadius: 20, marginTop: 16, border: "1px solid var(--stroke)", boxShadow: "0 18px 40px rgba(0,0,0,.35)" }} />}
+      {photo && !cameraOn && (
+        <div style={{ position: "relative", marginTop: 16 }}>
+          <img src={photo} alt="Your medicine photo" style={{ width: "100%", display: "block", borderRadius: 20, border: "1px solid var(--stroke)", boxShadow: "0 18px 40px rgba(0,0,0,.35)" }} />
+          <button
+            type="button"
+            aria-label="Remove photo and upload another image"
+            title="Remove photo"
+            onClick={() => {
+              setPhoto(""); setResult(null); setOcrText(""); setName(""); setError(""); setSpokenText("");
+              if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+            }}
+            style={{ position: "absolute", top: 10, right: 10, width: 40, height: 40, borderRadius: "50%", border: "1px solid rgba(255,255,255,.55)", background: "rgba(10,25,47,.72)", backdropFilter: "blur(14px) saturate(170%)", WebkitBackdropFilter: "blur(14px) saturate(170%)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.25), 0 10px 24px rgba(0,0,0,.4)", color: "#fff", fontSize: 20, fontWeight: 800, lineHeight: 1, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}
+          >
+            ✕
+          </button>
+        </div>
+      )}
       {busy && <p role="status" style={{ fontWeight: 700 }}>{busy}</p>}
       {error && <p role="alert" style={{ color: "#fca5a5", fontWeight: 600 }}>{error}</p>}
 
