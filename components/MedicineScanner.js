@@ -33,16 +33,21 @@ const TEMPLATES = {
   zh: { intro: (n) => `这是 ${n}。`, benefits: "功效和用途：", how: "一般何时以及如何使用：", side: "可能的副作用：", warnings: "警告：", disclaimer: "这只是一般信息，不是医疗建议。服用任何药物之前，请务必向穆尔塔扎医生、您的医生或药剂师确认。" },
 };
 
-function resultVoice(r) {
-  if (!r) return "";
-  if (r.voiceText) return r.voiceText;
-  return [r.name && `This is ${r.name}.`,
-    (r.benefits || r.generalUse) && `Benefits and uses: ${r.benefits || r.generalUse}`,
-    r.howUsed && `When and how it is generally used: ${r.howUsed}`,
-    r.sideEffects && `Possible side effects: ${r.sideEffects}`,
-    r.warnings && `Warnings: ${r.warnings}`,
-    r.disclaimer].filter(Boolean).join(" ");
+// Always build the spoken text from ALL sections (never a possibly
+// truncated voiceText), with a spoken fallback for any missing section,
+// so the voice never stops after the intro.
+function resultSections(r) {
+  if (!r) return [];
+  return [
+    r.name ? `This is ${r.name}.` : "This is the medicine you scanned.",
+    `Benefits and uses: ${r.benefits || r.generalUse || "The benefits are not clear from this label. Ask your doctor or pharmacist what this medicine is for."}`,
+    `When and how it is generally used: ${r.howUsed || "Use only as directed on the package label or by your doctor or pharmacist."}`,
+    `Possible side effects: ${r.sideEffects || "Side effects are not clear from this label. Ask your doctor or pharmacist what to watch for."}`,
+    `Warnings: ${r.warnings || "Confirm with your doctor or pharmacist before taking any medicine."}`,
+    r.disclaimer || "This is general information only, not medical advice. Confirm with Dr. Murtaza, your doctor, or a pharmacist before taking any medicine.",
+  ];
 }
+function resultVoice(r) { return resultSections(r).join(" "); }
 
 
 const MALE_NAMES = /(male|david|daniel|george|james|ryan|christopher|eric|guy|alex|fred|thomas|arthur|brian|matthew|justin|joey|kevin|aaron|nathan|oliver|liam|noah|william|henry|charles|michael|john|paul|mark|steven|andrew|joshua|adam|sam|ben|tom|jack|harry|leo|oscar|alfie|charlie)/i;
@@ -152,12 +157,13 @@ async function browserTranslate(text, short) {
   const sentences = String(text).match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g) || [text];
   const chunks = [];
   let cur = "";
-  for (const s of sentences) {
-    if ((cur + " " + s).length > 800 && cur) { chunks.push(cur.trim()); cur = s; }
-    else cur += " " + s;
+  for (const snt of sentences) {
+    if ((cur + " " + snt).length > 450 && cur) { chunks.push(cur.trim()); cur = snt; }
+    else cur += " " + snt;
   }
   if (cur.trim()) chunks.push(cur.trim());
-  const out = await Promise.all(chunks.slice(0, 6).map(async (chunk) => {
+  const out = [];
+  for (const chunk of chunks) { // ALL chunks, in order — never capped
     let translated = "";
     try {
       const res = await fetch(
@@ -169,17 +175,31 @@ async function browserTranslate(text, short) {
       }
     } catch { /* try MyMemory below */ }
     if (!translated) {
-      const res = await fetch(
-        `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk.slice(0, 420))}&langpair=${encodeURIComponent("en|" + short)}`
-      );
-      if (!res.ok) throw new Error("translate failed");
-      const data = await res.json();
-      const t = data?.responseData?.translatedText;
-      if (!t || /MYMEMORY WARNING|INVALID|QUERY LENGTH/i.test(t)) throw new Error("translate failed");
-      translated = t;
+      // MyMemory caps query length: sub-chunk and join every piece.
+      const pieces = [];
+      let rest = chunk;
+      while (rest.length > 340) {
+        let cut = rest.lastIndexOf(" ", 340);
+        if (cut < 80) cut = 340;
+        pieces.push(rest.slice(0, cut).trim()); rest = rest.slice(cut).trim();
+      }
+      if (rest) pieces.push(rest);
+      const parts = [];
+      for (const piece of pieces) {
+        const res = await fetch(
+          `https://api.mymemory.translated.net/get?q=${encodeURIComponent(piece)}&langpair=${encodeURIComponent("en|" + short)}`
+        );
+        if (!res.ok) throw new Error("translate failed");
+        const data = await res.json();
+        const t = data?.responseData?.translatedText;
+        if (!t || /MYMEMORY WARNING|INVALID|QUERY LENGTH/i.test(t)) throw new Error("translate failed");
+        parts.push(t);
+      }
+      translated = parts.join(" ");
     }
-    return translated;
-  }));
+    if (!translated) throw new Error("translate failed");
+    out.push(translated);
+  }
   return out.join(" ");
 }
 
@@ -187,7 +207,8 @@ async function browserTranslate(text, short) {
 // server when configured, else free browser translation, else localised
 // headings + disclaimer around the English label text.
 async function voiceTextInLanguage(result, lang) {
-  const english = resultVoice(result);
+  const sections = resultSections(result);
+  const english = sections.join(" ");
   if (!lang || lang.short === "en") return english;
   try {
     const res = await fetch("/api/medicine-translate", {
@@ -196,15 +217,27 @@ async function voiceTextInLanguage(result, lang) {
       body: JSON.stringify({ text: english, language: lang.short }),
     });
     const data = await res.json().catch(() => ({}));
-    if (res.ok && data.configured && data.translated) return data.translated;
-  } catch { /* fall through to browser translation */ }
-  try {
-    return await browserTranslate(english, lang.short);
-  } catch { /* fall through to localised template */ }
+    // Accept only a plausibly complete translation (Chinese is naturally
+    // shorter); a truncated one falls through to section-wise translation.
+    const minRatio = lang.short === "zh" ? 0.18 : 0.4;
+    if (res.ok && data.configured && data.translated && data.translated.length >= english.length * minRatio) return data.translated;
+  } catch { /* fall through */ }
+  // Translate section by section so every section is spoken. If one
+  // section fails, speak its localised heading + the English body for
+  // that section rather than dropping it or stopping early.
   const t = TEMPLATES[lang.short] || TEMPLATES.en;
-  // Translation unavailable: speak ONLY the chosen language (intro +
-  // disclaimer), never the English body. English stays on screen.
-  return [result.name && t.intro(result.name), t.disclaimer].filter(Boolean).join(" ");
+  const headings = [null, t.benefits, t.how, t.side, t.warnings, null];
+  const out = [];
+  for (let i = 0; i < sections.length; i++) {
+    try {
+      out.push(await browserTranslate(sections[i], lang.short));
+    } catch {
+      out.push(i === 0 && result.name ? t.intro(result.name)
+        : i === sections.length - 1 ? t.disclaimer
+        : `${headings[i] || ""} ${sections[i].replace(/^[^:]+:\s*/, "")}`.trim());
+    }
+  }
+  return out.filter(Boolean).join(" ");
 }
 
 async function fileToResizedBase64(file) {
@@ -256,6 +289,7 @@ export default function MedicineScanner() {
   const [voiceNotice, setVoiceNotice] = useState("");
   const spokenCache = useRef({ key: "", text: "" });
   const audioRef = useRef(null);
+  const playToken = useRef(0);
   const [playing, setPlaying] = useState(false);
   const lang = LANGUAGES.find((l) => l.code === langCode) || LANGUAGES[0];
 
@@ -272,18 +306,21 @@ export default function MedicineScanner() {
   // blocks speechSynthesis; an <audio> element started synchronously from
   // the tap is far more reliable. Chunks play one after another.
   function stopVoice() {
+    playToken.current += 1;
     if (audioRef.current) { try { audioRef.current.pause(); } catch {} audioRef.current = null; }
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     setPlaying(false);
   }
   function playTts(text, short) {
     stopVoice();
+    const token = playToken.current;
     const chunks = chunkText(text).map((c) => c.slice(0, 190));
     if (!chunks.length) return Promise.resolve(false);
     return new Promise((resolve) => {
       let settled = false;
       const done = (ok) => { if (!settled) { settled = true; resolve(ok); } };
-      const playChunk = (i) => {
+      const playChunk = (i, attempt = 0) => {
+        if (token !== playToken.current) return; // stopped / superseded
         if (i >= chunks.length) { setPlaying(false); audioRef.current = null; return; }
         const a = new Audio("/api/medicine-tts?lang=" + encodeURIComponent(short) + "&text=" + encodeURIComponent(chunks[i]));
         a.playbackRate = 0.9; // soft, slightly slow
@@ -292,19 +329,31 @@ export default function MedicineScanner() {
           if (i + 1 < chunks.length) { const n = new Audio("/api/medicine-tts?lang=" + encodeURIComponent(short) + "&text=" + encodeURIComponent(chunks[i + 1])); n.preload = "auto"; n.load(); }
         };
         a.onended = () => playChunk(i + 1);
-        a.onerror = () => { if (i === 0) { setPlaying(false); done(false); } else playChunk(i + 1); };
-        const pr = a.play(); // synchronous when called from a tap handler
-        if (pr && pr.catch) pr.catch(() => { if (i === 0) { setPlaying(false); done(false); } });
+        a.onerror = () => {
+          if (token !== playToken.current) return;
+          if (attempt < 2) setTimeout(() => playChunk(i, attempt + 1), 350); // retry, don't skip a section
+          else if (i === 0) { setPlaying(false); done(false); }
+          else playChunk(i + 1);
+        };
+        const pr = a.play();
+        if (pr && pr.catch) pr.catch(() => {
+          if (token !== playToken.current) return;
+          if (attempt < 2) setTimeout(() => playChunk(i, attempt + 1), 350);
+          else if (i === 0) { setPlaying(false); done(false); }
+          else playChunk(i + 1);
+        });
       };
       playChunk(0);
-      setTimeout(() => done(false), 6000);
+      // Only declare failure if nothing started after a generous wait;
+      // a slow first chunk must not trigger overlapping fallback speech.
+      setTimeout(() => { if (!settled && token === playToken.current) { /* keep waiting; audio may still start */ } }, 6000);
     });
   }
 
   function speakResult(r, chosenLang) {
     const useLang = chosenLang || lang;
     const english = resultVoice(r);
-    const cacheKey = useLang.code + "|" + (r.name || "") + "|" + english.slice(0, 80);
+    const cacheKey = "v3full|" + useLang.code + "|" + (r.name || "") + "|" + english.length + "|" + english.slice(0, 80);
     let cached = spokenCache.current.key === cacheKey ? spokenCache.current.text : "";
     if (!cached) { try { cached = window.localStorage.getItem("med-voice:" + cacheKey) || ""; if (cached) spokenCache.current = { key: cacheKey, text: cached }; } catch {} }
     const play = (text) => {
@@ -342,7 +391,7 @@ export default function MedicineScanner() {
   function prepareVoice(r, chosenLang) {
     const useLang = chosenLang || lang;
     const english = resultVoice(r);
-    const cacheKey = useLang.code + "|" + (r.name || "") + "|" + english.slice(0, 80);
+    const cacheKey = "v3full|" + useLang.code + "|" + (r.name || "") + "|" + english.length + "|" + english.slice(0, 80);
     const preload = (text) => {
       const first = chunkText(text)[0];
       if (!first) return;
