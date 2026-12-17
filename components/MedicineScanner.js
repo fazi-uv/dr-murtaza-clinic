@@ -261,6 +261,8 @@ export default function MedicineScanner() {
   const [langCode, setLangCode] = useState("en-US");
   const [voiceNotice, setVoiceNotice] = useState("");
   const spokenCache = useRef({ key: "", text: "" });
+  const audioRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
   const lang = LANGUAGES.find((l) => l.code === langCode) || LANGUAGES[0];
 
   useEffect(() => {
@@ -272,29 +274,65 @@ export default function MedicineScanner() {
     if ("speechSynthesis" in window) { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices(); }
   }, []);
 
-  async function speakResult(r, chosenLang) {
+  // Real-audio TTS (server proxy). Mobile Chrome/Android often silently
+  // blocks speechSynthesis; an <audio> element started synchronously from
+  // the tap is far more reliable. Chunks play one after another.
+  function stopVoice() {
+    if (audioRef.current) { try { audioRef.current.pause(); } catch {} audioRef.current = null; }
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    setPlaying(false);
+  }
+  function playTts(text, short) {
+    stopVoice();
+    const chunks = chunkText(text).map((c) => c.slice(0, 190));
+    if (!chunks.length) return Promise.resolve(false);
+    return new Promise((resolve) => {
+      let settled = false;
+      const done = (ok) => { if (!settled) { settled = true; resolve(ok); } };
+      const playChunk = (i) => {
+        if (i >= chunks.length) { setPlaying(false); audioRef.current = null; return; }
+        const a = new Audio("/api/medicine-tts?lang=" + encodeURIComponent(short) + "&text=" + encodeURIComponent(chunks[i]));
+        a.playbackRate = 0.92; // soft, slightly slow
+        audioRef.current = a;
+        a.onplaying = () => { setPlaying(true); done(true); };
+        a.onended = () => playChunk(i + 1);
+        a.onerror = () => { if (i === 0) { setPlaying(false); done(false); } else playChunk(i + 1); };
+        const pr = a.play(); // synchronous when called from a tap handler
+        if (pr && pr.catch) pr.catch(() => { if (i === 0) { setPlaying(false); done(false); } });
+      };
+      playChunk(0);
+      setTimeout(() => done(false), 6000);
+    });
+  }
+
+  function speakResult(r, chosenLang) {
     const useLang = chosenLang || lang;
-    unlockSpeech();
     const english = resultVoice(r);
     const cacheKey = useLang.code + "|" + (r.name || "") + "|" + english.slice(0, 80);
-    let text = spokenCache.current.key === cacheKey ? spokenCache.current.text : "";
-    if (!text) {
+    const cached = spokenCache.current.key === cacheKey ? spokenCache.current.text : "";
+    const play = (text) => {
+      // Called synchronously from the Listen tap when cached: audio starts
+      // inside the user gesture, which mobile browsers require.
+      playTts(text, useLang.short).then((ok) => {
+        if (ok) { setVoiceNotice(""); return; }
+        // Audio blocked/failed: fall back to speechSynthesis, then prompt tap.
+        unlockSpeech();
+        speak(text, useLang.code, (sok) => {
+          setVoiceNotice(sok ? "" : "🔊 Tap the big LISTEN button above to hear the voice.");
+        });
+      });
+    };
+    if (cached) { play(cached); return; }
+    // Not cached yet (auto-speak right after a result): translate first,
+    // cache it so the LISTEN tap plays instantly, then try to play.
+    (async () => {
       if (useLang.short !== "en") setBusy("Preparing voice in " + useLang.label + "…");
-      try { text = await voiceTextInLanguage(r, useLang); }
-      finally { setBusy(""); }
+      let text = english;
+      try { text = await voiceTextInLanguage(r, useLang); } catch {}
+      setBusy("");
       spokenCache.current = { key: cacheKey, text };
-    }
-    await loadVoices();
-    // No voice for the chosen language on this device: speak the English
-    // text with an English voice instead of staying silent. On-screen
-    // result always stays in English; only the voice uses the language.
-    if (useLang.short !== "en" && !hasVoiceFor(useLang.code)) {
-      setVoiceNotice("No " + useLang.label + " voice on this device — speaking in English. Tap 🔊 Listen Again if you hear nothing.");
-      speak(english, "en-US", (ok) => { if (!ok) setVoiceNotice("Voice was blocked by the browser — tap 🔊 Listen Again to hear it."); });
-      return;
-    }
-    setVoiceNotice("");
-    speak(text, useLang.code, (ok) => { if (!ok) setVoiceNotice("Voice was blocked by the browser — tap 🔊 Listen Again to hear it."); });
+      play(text);
+    })();
   }
 
   function changeLanguage(code) {
@@ -310,7 +348,7 @@ export default function MedicineScanner() {
     streamRef.current = null;
     setCameraOn(false);
   }
-  useEffect(() => () => { stopCamera(); if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }, []);
+  useEffect(() => () => { stopCamera(); if (audioRef.current) { try { audioRef.current.pause(); } catch {} } if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }, []);
 
   async function startCamera() {
     unlockSpeech();
@@ -396,7 +434,7 @@ export default function MedicineScanner() {
   function clearAll() {
     setPhoto(""); setResult(null); setOcrText(""); setName(""); setError(""); setBusy(""); setVoiceNotice("");
     spokenCache.current = { key: "", text: "" };
-    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    stopVoice();
   }
 
   return (
@@ -420,6 +458,10 @@ export default function MedicineScanner() {
             <option key={l.code} value={l.code} style={{ color: "#0b1f3a" }}>{l.label}</option>
           ))}
         </select>
+        <button type="button" style={{ ...secondary, marginTop: 10 }}
+          onClick={() => playTts((TEMPLATES[lang.short] || TEMPLATES.en).intro("Paracetamol") + " " + (TEMPLATES[lang.short] || TEMPLATES.en).disclaimer, lang.short)}>
+          🔊 Test Voice
+        </button>
       </div>
 
       <input ref={fileRef} type="file" accept="image/*" capture="environment" hidden onChange={onFile} />
@@ -482,6 +524,11 @@ export default function MedicineScanner() {
             <button type="button" aria-label="Clear result and search another medicine" title="Clear / search again" onClick={clearAll}
               style={{ flexShrink: 0, width: 38, height: 38, borderRadius: "50%", border: "1px solid rgba(255,255,255,.55)", background: "rgba(10,25,47,.72)", color: "#fff", fontSize: 19, fontWeight: 800, lineHeight: 1, cursor: "pointer" }}>✕</button>
           </div>
+          <button type="button" onClick={() => speakResult(result)}
+            style={{ width: "100%", padding: "20px 26px", fontSize: 22, fontWeight: 900, color: "#fff", borderRadius: 999, border: "2px solid rgba(167,243,208,.7)", background: "linear-gradient(145deg, rgba(16,150,90,.95), rgba(8,90,55,.95))", boxShadow: "0 16px 38px rgba(0,0,0,.45)", cursor: "pointer", margin: "4px 0 12px" }}>
+            {playing ? "🔊 Playing… tap to restart" : "🔊 LISTEN — Tap to Hear"}
+          </button>
+          {voiceNotice && <p role="status" style={{ fontWeight: 800, color: "#fde68a", margin: "0 0 10px" }}>{voiceNotice}</p>}
           {result.generic && <p style={{ margin: "0 0 8px" }}><b>Generic / ingredient:</b> {result.generic}</p>}
           {(result.benefits || result.generalUse) && <p style={{ lineHeight: 1.6 }}><b>Benefits / uses:</b> {result.benefits || result.generalUse}</p>}
           {result.howUsed && <p style={{ lineHeight: 1.6 }}><b>When / how generally used:</b> {result.howUsed}</p>}
@@ -490,8 +537,8 @@ export default function MedicineScanner() {
           {result.disclaimer && <p style={{ lineHeight: 1.6, fontSize: 14 }}><b>Disclaimer:</b> {result.disclaimer}</p>}
           {result.source && <p style={{ fontSize: 13, opacity: 0.75 }}>Source: {result.source}</p>}
           <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
-            <button type="button" style={primary} onClick={() => { unlockSpeech(); speakResult(result); }}>🔊 Listen Again</button>
-            <button type="button" style={secondary} onClick={() => "speechSynthesis" in window && window.speechSynthesis.cancel()}>Stop Voice</button>
+            <button type="button" style={primary} onClick={() => speakResult(result)}>🔊 Listen Again</button>
+            <button type="button" style={secondary} onClick={stopVoice}>Stop Voice</button>
             <button type="button" style={secondary} onClick={clearAll}>✕ Clear — Search Another Medicine</button>
           </div>
         </article>
