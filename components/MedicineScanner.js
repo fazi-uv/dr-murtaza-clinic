@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { suggestMedicines } from "../lib/medicineSuggestions";
 
 // Proper glassmorphism matching the site theme (navy glass vars in globals.css).
 const glass = {
@@ -343,6 +344,8 @@ export default function MedicineScanner() {
   const [ocrText, setOcrText] = useState("");
   const [name, setName] = useState("");
   const [error, setError] = useState("");
+  const [didYouMean, setDidYouMean] = useState([]);
+  const [showSuggest, setShowSuggest] = useState(false);
   const [langCode, setLangCode] = useState("en-US");
   const [voiceNotice, setVoiceNotice] = useState("");
   const spokenCache = useRef({ key: "", text: "" });
@@ -714,7 +717,8 @@ export default function MedicineScanner() {
         // Recognised (e.g. Brufen Pediatric Syrup): explain it straight away.
         setBusy("Found " + found + " — looking up general information…");
         const foundResult = await fetchLookup(found);
-        if (foundResult) { setResult(foundResult); prepareVoice(foundResult); return; }
+        if (foundResult && !foundResult.notFound) { setResult(foundResult); prepareVoice(foundResult); return; }
+        if (foundResult?.suggestions?.length) setDidYouMean(foundResult.suggestions);
         setError("Found \u201c" + found + "\u201d on the label, but no general information was found for it. Check the name below, or ask the clinic or a pharmacist — do not guess.");
       }
     } catch {
@@ -727,25 +731,51 @@ export default function MedicineScanner() {
     try {
       const res = await fetch("/api/medicine-lookup?name=" + encodeURIComponent(medicineName.trim()));
       const data = await res.json().catch(() => ({}));
-      return res.ok && data.result ? data.result : null;
+      if (res.ok && data.result) return data.result;
+      return { notFound: true, suggestions: data.suggestions || [] };
     } catch { return null; }
   }
 
-  async function lookup() {
+  async function lookup(picked) {
     unlockSpeech();
-    if (!name.trim()) return;
-    setBusy("Looking up general information…"); setError(""); setResult(null);
-    const found = await fetchLookup(name);
+    const query = (typeof picked === "string" ? picked : name).trim();
+    if (!query) return;
+    setName(query); setShowSuggest(false);
+    setBusy("Looking up general information…"); setError(""); setResult(null); setDidYouMean([]);
+    const found = await fetchLookup(query);
     setBusy("");
-    if (found) { setResult(found); prepareVoice(found); }
-    else setError("No general information was found for that name. Check the spelling on the label, or ask the clinic or a pharmacist — do not guess.");
+    if (found && !found.notFound) {
+      setResult(found); prepareVoice(found);
+      if (found.suggestions?.length) setDidYouMean(found.suggestions);
+    } else {
+      const sugg = (found?.suggestions?.length ? found.suggestions : suggestMedicines(query));
+      setDidYouMean(sugg);
+      setError(sugg.length
+        ? "No exact information was found for that name. Kya aap in mein se koi medicine search karna chah rahe hain? Tap the correct name:"
+        : "No general information was found for that name. Check the spelling on the label, or ask the clinic or a pharmacist — do not guess.");
+    }
   }
 
   function clearAll() {
-    setPhoto(""); setResult(null); setOcrText(""); setName(""); setError(""); setBusy(""); setVoiceNotice("");
+    setPhoto(""); setResult(null); setOcrText(""); setName(""); setError(""); setDidYouMean([]); setShowSuggest(false); setBusy(""); setVoiceNotice("");
     spokenCache.current = { key: "", text: "" };
     stopVoice();
   }
+
+  const autoSuggestions = showSuggest ? suggestMedicines(name) : [];
+  const suggestionList = (items, heading) => items.length > 0 && (
+    <div style={{ margin: "4px 0 10px" }}>
+      <p style={{ margin: "0 0 8px", fontWeight: 800, fontSize: 16 }}>{heading}</p>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+        {items.map((s) => (
+          <button key={s} type="button" onClick={() => lookup(s)}
+            style={{ ...glassSoft, color: "var(--sky)", borderRadius: 999, padding: "10px 16px", minHeight: 44, fontSize: 16, fontWeight: 800, cursor: "pointer" }}>
+            {s}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 
   return (
     <section ref={sectionRef} style={box} aria-label="AI Medicine Scanner">
@@ -825,12 +855,14 @@ export default function MedicineScanner() {
       )}
       {busy && <p role="status" style={{ fontWeight: 700 }}>{busy}</p>}
       {error && <p role="alert" style={{ color: "#fca5a5", fontWeight: 600 }}>{error}</p>}
+      {!result && suggestionList(didYouMean, "Did you mean — yeh medicine search karna chah rahe hain?")}
 
       {ocrText && (
         <div style={{ marginTop: 14 }}>
           <label htmlFor="med-name" style={{ fontWeight: 800 }}>Name read from the label — check / correct it:</label>
-          <input id="med-name" value={name} onChange={(e) => setName(e.target.value)}
+          <input id="med-name" value={name} autoComplete="off" onChange={(e) => { setName(e.target.value); setShowSuggest(true); }} onFocus={() => setShowSuggest(true)}
             style={input} />
+          {suggestionList(autoSuggestions, "Kya aap yeh medicine search karna chah rahe hain?")}
           <button type="button" style={primary} onClick={lookup} disabled={!!busy}>{ui.whatFor}</button>
           <details style={{ marginTop: 10 }}><summary>Text read from photo (OCR)</summary><pre style={{ whiteSpace: "pre-wrap" }}>{ocrText}</pre></details>
         </div>
@@ -838,8 +870,9 @@ export default function MedicineScanner() {
       {!ocrText && (
         <div style={{ marginTop: 14 }}>
           <label htmlFor="med-name2" style={{ fontWeight: 800 }}>{ui.typeName}</label>
-          <input id="med-name2" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. paracetamol — type a new medicine to search again"
+          <input id="med-name2" value={name} autoComplete="off" onChange={(e) => { setName(e.target.value); setShowSuggest(true); }} onFocus={() => setShowSuggest(true)} placeholder="e.g. paracetamol — type a new medicine to search again"
             style={input} onKeyDown={(e) => { if (e.key === "Enter") lookup(); }} />
+          {suggestionList(autoSuggestions, "Kya aap yeh medicine search karna chah rahe hain?")}
           <button type="button" style={secondary} onClick={lookup} disabled={!!busy || !name.trim()}>{ui.whatFor}</button>
         </div>
       )}
@@ -870,6 +903,7 @@ export default function MedicineScanner() {
           {result.warnings && <p style={{ lineHeight: 1.6 }}><b>{ui.warnings}</b> {result.warnings}</p>}
           {result.disclaimer && <p style={{ lineHeight: 1.6, fontSize: 14 }}><b>{ui.disclaimer}</b> {result.disclaimer}</p>}
           {result.source && <p style={{ fontSize: 13, opacity: 0.75 }}>Source: {result.source}</p>}
+          {suggestionList(didYouMean, "Did you mean — yeh medicine search karna chah rahe hain?")}
           <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
             <button type="button" style={secondary} onClick={clearAll}>{ui.clear}</button>
           </div>

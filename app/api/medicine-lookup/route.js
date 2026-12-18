@@ -59,6 +59,7 @@ const HOMEOPATHIC = {
   "calendula": "Traditionally used in homeopathy for minor cuts, wounds and skin healing support.",
   "gelsemium": "Traditionally used in homeopathy for flu-like weakness, drowsiness and anticipatory anxiety.",
   "ignatia": "Traditionally used in homeopathy for grief, emotional upset and sighing.",
+  "ignatia amara": "Traditionally used in homeopathy for grief, emotional upset and sighing.",
   "lycopodium": "Traditionally used in homeopathy for bloating and digestive weakness.",
   "sulphur": "Traditionally used in homeopathy for itchy skin conditions and burning sensations.",
   "silicea": "Traditionally used in homeopathy for slow-healing skin, brittle nails and splinters.",
@@ -137,11 +138,31 @@ const HOMEOPATHIC = {
 };
 const HOMEOPATHIC_HINTS = ["homeopathic","homoeopathic","mother tincture","mother tinctures","biochemic","schuessler","tissue salt","dilution","globules","pellets"];
 // Single words that are ambiguous between systems — never guess from these.
-const AMBIGUOUS = new Set(["magnesia","calcarea","natrum","kali","ferrum","sulphur","phosphorus","china","apis","arnica","belladonna","aconite","opium","iodum","borax","silicea","graphites","sepia","lachesis","ignatia","gelsemium","bryonia","pulsatilla","chamomilla","calendula","hypericum","ledum","cantharis","drosera","spongia","dulcamara","petroleum","hamamelis","millefolium","baptisia","coffea","passiflora","valeriana","chelidonium","sarsaparilla","verbascum","spigelia"]);
+const AMBIGUOUS = new Set(["magnesia","calcarea","natrum","kali","ferrum","sulphur","phosphorus","china","apis","arnica","belladonna","aconite","opium","iodum","borax","silicea","graphites","sepia","lachesis","gelsemium","bryonia","pulsatilla","chamomilla","calendula","hypericum","ledum","cantharis","drosera","spongia","dulcamara","petroleum","hamamelis","millefolium","baptisia","coffea","passiflora","valeriana","chelidonium","sarsaparilla","verbascum","spigelia"]);
 function normName(raw) {
   return raw.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim()
     .replace(/\b(\d+)\s*(c|x|ch|lm|q)\b/g, "").replace(/\b(mother tincture|homeopathic|homoeopathic|tablets?|globules|pellets|drops?)\b/g, "")
     .replace(/\s+/g, " ").trim();
+}
+
+// Did-you-mean choices (user confirms by tapping; never auto-searched).
+function didYouMean(raw) {
+  const q = normName(raw);
+  if (q.length < 2) return [];
+  const title = (s) => s.replace(/\b\w/g, (c) => c.toUpperCase());
+  const pool = [...new Set([...Object.keys(HOMEOPATHIC), ...Object.keys(ALIASES)])];
+  const dist = (a, b) => {
+    const dp = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]);
+    for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+    for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+      dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return dp[a.length][b.length];
+  };
+  return pool
+    .filter((n) => n !== q && (n.startsWith(q) || n.split(" ").some((w) => w.startsWith(q)) || n.includes(q) || (q.length >= 4 && dist(q, n) <= 2)))
+    .sort((a, b) => a.length - b.length)
+    .slice(0, 6)
+    .map(title);
 }
 
 const FORM_WORDS = new Set(["syrup","pediatric","paediatric","suspension","tablet","tablets","capsule","capsules","drops","cream","ointment","gel","injection","solution","forte","extra","plus","ds","sr","er","xr","mg","ml","g","mcg","iu","w/v","oral"]);
@@ -188,6 +209,7 @@ export async function GET(req) {
       name: raw.slice(0, 120), generic: "", medicineType: "unknown", readable: false,
       benefits: msg, generalUse: msg, howUsed: "", sideEffects: "", warnings: "",
       disclaimer: disclaimer0, message: msg, voiceText: msg,
+      suggestions: didYouMean(raw),
       source: "Uncertain name — no guess made",
     }});
   }
@@ -209,13 +231,13 @@ export async function GET(req) {
       }) || null;
       if (label) break;
     }
-    if (!label) return Response.json({ error: "not found" }, { status: 404 });
+    if (!label) return Response.json({ error: "not found", suggestions: didYouMean(raw) }, { status: 404 });
 
     const labelBrand = clean(label.openfda?.brand_name?.[0] || name, 120);
     const brand = raw.length > labelBrand.length && resolveName(raw) !== raw.toLowerCase() ? clean(raw, 120) : labelBrand;
     const generic = clean(label.openfda?.generic_name?.[0] || label.openfda?.substance_name?.join(", ") || "", 160);
     const benefits = clean((label.purpose || label.indications_and_usage || [])[0] || "", 650);
-    if (!benefits) return Response.json({ error: "not found" }, { status: 404 });
+    if (!benefits) return Response.json({ error: "not found", suggestions: didYouMean(raw) }, { status: 404 });
     // When/how generally used: label directions/instructions, with specific
     // dose amounts stripped so this never becomes a personal dose instruction.
     const stripDoses = (t) => t
