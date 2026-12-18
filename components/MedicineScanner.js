@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 // Proper glassmorphism matching the site theme (navy glass vars in globals.css).
 const glass = {
@@ -59,11 +60,11 @@ function resultVoice(r) { return resultSections(r).join(" "); }
 // UI text in the five listening languages, so choosing a language
 // actually switches the scanner screen, not only the voice.
 const UI = {
-  en: { intro: "Tap Scan Medicine, take a clear photo of the medicine label, and hear its benefits and uses, when and how it is generally used, possible side effects, and warnings.", listen: "🔊 Listen in which language?", scan: "📷 Scan Medicine", phoneCam: "📸 Use Phone Camera", upload: "Upload Photo", takePhoto: "Take Photo", cancel: "Cancel", typeName: "Or type the medicine name:", whatFor: "What is it for? 🔊", reading: "Reading the medicine label…", notMedicine: "This is not a medicine. This is a random image. Please use a medicine image.", unclear: "The image is not clear enough to read. Please take a closer, brighter photo of the medicine label.", generic: "Generic / ingredient:", about: "About this image:", labelText: "Text read from the image:", benefits: "Benefits / uses:", how: "When / how generally used:", side: "Possible side effects:", warnings: "Warnings:", disclaimer: "Disclaimer:", clear: "✕ Clear — search another medicine" },
-  ur: { intro: "Scan Medicine دبائیں، دوا کے لیبل کی واضح تصویر لیں، اور اس کے فوائد، استعمال، ممکنہ مضر اثرات اور احتیاط سنیں۔", listen: "🔊 کس زبان میں سنیں؟", scan: "📷 دوا اسکین کریں", phoneCam: "📸 فون کیمرہ استعمال کریں", upload: "تصویر اپ لوڈ کریں", takePhoto: "تصویر لیں", cancel: "منسوخ کریں", typeName: "یا دوا کا نام لکھیں:", whatFor: "یہ کس کام آتی ہے؟ 🔊", reading: "دوا کا لیبل پڑھا جا رہا ہے…", notMedicine: "یہ دوا نہیں ہے۔ یہ ایک عام تصویر ہے۔ براہ کرم دوا کی تصویر استعمال کریں۔", unclear: "تصویر اتنی واضح نہیں ہے کہ پڑھی جا سکے۔ براہ کرم دوا کے لیبل کی قریب سے روشن تصویر لیں۔", generic: "اجزاء:", about: "اس تصویر کے بارے میں:", labelText: "تصویر سے پڑھا گیا متن:", benefits: "فوائد اور استعمال:", how: "عام طور پر کب اور کیسے استعمال ہوتی ہے:", side: "ممکنہ مضر اثرات:", warnings: "احتیاط:", disclaimer: "نوٹ:", clear: "✕ صاف کریں — دوسری دوا تلاش کریں" },
-  hi: { intro: "Scan Medicine दबाएं, दवा के लेबल की साफ़ तस्वीर लें, और उसके फायदे, उपयोग, संभव दुष्प्रभाव और चेतावनी सुनें।", listen: "🔊 किस भाषा में सुनें?", scan: "📷 दवा स्कैन करें", phoneCam: "📸 फ़ोन कैमरा इस्तेमाल करें", upload: "तस्वीर अपलोड करें", takePhoto: "तस्वीर लें", cancel: "रद्द करें", typeName: "या दवा का नाम लिखें:", whatFor: "यह किस काम आती है? 🔊", reading: "दवा का लेबल पढ़ा जा रहा है…", notMedicine: "यह दवा नहीं है। यह एक सामान्य तस्वीर है। कृपया दवा की तस्वीर इस्तेमाल करें।", unclear: "तस्वीर इतनी साफ़ नहीं है कि पढ़ी जा सके। कृपया दवा के लेबल की पास से साफ़ तस्वीर लें।", generic: "घटक:", about: "इस तस्वीर के बारे में:", labelText: "तस्वीर से पढ़ा गया पाठ:", benefits: "फायदे और उपयोग:", how: "आम तौर पर कब और कैसे इस्तेमाल होती है:", side: "संभव दुष्प्रभाव:", warnings: "चेतावनी:", disclaimer: "नोट:", clear: "✕ साफ़ करें — दूसरी दवा खोजें" },
-  pa: { intro: "Scan Medicine ਦਬਾਓ, ਦਵਾਈ ਦੇ ਲੇਬਲ ਦੀ ਸਾਫ਼ ਤਸਵੀਰ ਲਓ, ਅਤੇ ਇਸ ਦੇ ਫਾਇਦੇ, ਵਰਤੋਂ, ਸੰਭਾਵੀ ਮਾੜੇ ਪ੍ਰਭਾਵ ਅਤੇ ਚੇਤਾਵਨੀ ਸੁਣੋ।", listen: "🔊 ਕਿਸ ਭਾਸ਼ਾ ਵਿੱਚ ਸੁਣੋ?", scan: "📷 ਦਵਾਈ ਸਕੈਨ ਕਰੋ", phoneCam: "📸 ਫ਼ੋਨ ਕੈਮਰਾ ਵਰਤੋ", upload: "ਤਸਵੀਰ ਅਪਲੋਡ ਕਰੋ", takePhoto: "ਤਸਵੀਰ ਲਓ", cancel: "ਰੱਦ ਕਰੋ", typeName: "ਜਾਂ ਦਵਾਈ ਦਾ ਨਾਮ ਲਿਖੋ:", whatFor: "ਇਹ ਕਿਸ ਕੰਮ ਆਉਂਦੀ ਹੈ? 🔊", reading: "ਦਵਾਈ ਦਾ ਲੇਬਲ ਪੜ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ…", notMedicine: "ਇਹ ਦਵਾਈ ਨਹੀਂ ਹੈ। ਇਹ ਇੱਕ ਆਮ ਤਸਵੀਰ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਦਵਾਈ ਦੀ ਤਸਵੀਰ ਵਰਤੋ।", unclear: "ਤਸਵੀਰ ਇੰਨੀ ਸਾਫ਼ ਨਹੀਂ ਹੈ ਕਿ ਪੜ੍ਹੀ ਜਾ ਸਕੇ। ਕਿਰਪਾ ਕਰਕੇ ਦਵਾਈ ਦੇ ਲੇਬਲ ਦੀ ਨੇੜੇ ਤੋਂ ਸਾਫ਼ ਤਸਵੀਰ ਲਓ।", generic: "ਘਟਕ:", about: "ਇਸ ਤਸਵੀਰ ਬਾਰੇ:", labelText: "ਤਸਵੀਰ ਤੋਂ ਪੜ੍ਹਿਆ ਪਾਠ:", benefits: "ਫਾਇਦੇ ਅਤੇ ਵਰਤੋਂ:", how: "ਆਮ ਤੌਰ 'ਤੇ ਕਦੋਂ ਅਤੇ ਕਿਵੇਂ ਵਰਤੀ ਜਾਂਦੀ ਹੈ:", side: "ਸੰਭਾਵੀ ਮਾੜੇ ਪ੍ਰਭਾਵ:", warnings: "ਚੇਤਾਵਨੀ:", disclaimer: "ਨੋਟ:", clear: "✕ ਸਾਫ਼ ਕਰੋ — ਹੋਰ ਦਵਾਈ ਖੋਜੋ" },
-  zh: { intro: "点按“扫描药品”，拍一张清晰的药品标签照片，即可听到它的功效、用途、可能的副作用和警告。", listen: "🔊 用哪种语言收听？", scan: "📷 扫描药品", phoneCam: "📸 使用手机相机", upload: "上传照片", takePhoto: "拍照", cancel: "取消", typeName: "或输入药品名称：", whatFor: "它有什么用途？ 🔊", reading: "正在读取药品标签…", notMedicine: "这不是药品。这是一张普通图片。请使用药品图片。", unclear: "图片不够清晰，无法辨认。请近距离拍一张更明亮的药品标签照片。", generic: "成分：", about: "关于这张图片：", labelText: "从图片中读到的文字：", benefits: "功效和用途：", how: "一般何时以及如何使用：", side: "可能的副作用：", warnings: "警告：", disclaimer: "声明：", clear: "✕ 清除 — 搜索其他药品" },
+  en: { intro: "Tap Scan Medicine, take a clear photo of the medicine label, and hear its benefits and uses, when and how it is generally used, possible side effects, and warnings.", listen: "🔊 Listen in which language?", scan: "📷 Scan Medicine", phoneCam: "📸 Use Phone Camera", upload: "Upload Photo", takePhoto: "Take Photo", cancel: "Cancel", typeName: "Or type the medicine name:", whatFor: "What is it for? 🔊", reading: "Reading the medicine label…", notMedicine: "This is not a medicine. This is a random image. Please use a medicine image.", unclear: "Please give us a clear picture of the medicine. The image is not clear enough to read. Please take a closer, brighter photo with the medicine label clearly visible.", generic: "Generic / ingredient:", about: "About this image:", labelText: "Text read from the image:", benefits: "Benefits / uses:", how: "When / how generally used:", side: "Possible side effects:", warnings: "Warnings:", disclaimer: "Disclaimer:", clear: "✕ Clear — search another medicine" },
+  ur: { intro: "Scan Medicine دبائیں، دوا کے لیبل کی واضح تصویر لیں، اور اس کے فوائد، استعمال، ممکنہ مضر اثرات اور احتیاط سنیں۔", listen: "🔊 کس زبان میں سنیں؟", scan: "📷 دوا اسکین کریں", phoneCam: "📸 فون کیمرہ استعمال کریں", upload: "تصویر اپ لوڈ کریں", takePhoto: "تصویر لیں", cancel: "منسوخ کریں", typeName: "یا دوا کا نام لکھیں:", whatFor: "یہ کس کام آتی ہے؟ 🔊", reading: "دوا کا لیبل پڑھا جا رہا ہے…", notMedicine: "یہ دوا نہیں ہے۔ یہ ایک عام تصویر ہے۔ براہ کرم دوا کی تصویر استعمال کریں۔", unclear: "براہ کرم ہمیں دوا کی واضح تصویر دیں۔ تصویر اتنی واضح نہیں ہے کہ پڑھی جا سکے۔ براہ کرم قریب سے روشن تصویر لیں جس میں دوا کا لیبل صاف نظر آئے۔", generic: "اجزاء:", about: "اس تصویر کے بارے میں:", labelText: "تصویر سے پڑھا گیا متن:", benefits: "فوائد اور استعمال:", how: "عام طور پر کب اور کیسے استعمال ہوتی ہے:", side: "ممکنہ مضر اثرات:", warnings: "احتیاط:", disclaimer: "نوٹ:", clear: "✕ صاف کریں — دوسری دوا تلاش کریں" },
+  hi: { intro: "Scan Medicine दबाएं, दवा के लेबल की साफ़ तस्वीर लें, और उसके फायदे, उपयोग, संभव दुष्प्रभाव और चेतावनी सुनें।", listen: "🔊 किस भाषा में सुनें?", scan: "📷 दवा स्कैन करें", phoneCam: "📸 फ़ोन कैमरा इस्तेमाल करें", upload: "तस्वीर अपलोड करें", takePhoto: "तस्वीर लें", cancel: "रद्द करें", typeName: "या दवा का नाम लिखें:", whatFor: "यह किस काम आती है? 🔊", reading: "दवा का लेबल पढ़ा जा रहा है…", notMedicine: "यह दवा नहीं है। यह एक सामान्य तस्वीर है। कृपया दवा की तस्वीर इस्तेमाल करें।", unclear: "कृपया हमें दवा की साफ़ तस्वीर दें। तस्वीर इतनी साफ़ नहीं है कि पढ़ी जा सके। कृपया पास से रोशनी में तस्वीर लें जिसमें दवा का लेबल साफ़ दिखे।", generic: "घटक:", about: "इस तस्वीर के बारे में:", labelText: "तस्वीर से पढ़ा गया पाठ:", benefits: "फायदे और उपयोग:", how: "आम तौर पर कब और कैसे इस्तेमाल होती है:", side: "संभव दुष्प्रभाव:", warnings: "चेतावनी:", disclaimer: "नोट:", clear: "✕ साफ़ करें — दूसरी दवा खोजें" },
+  pa: { intro: "Scan Medicine ਦਬਾਓ, ਦਵਾਈ ਦੇ ਲੇਬਲ ਦੀ ਸਾਫ਼ ਤਸਵੀਰ ਲਓ, ਅਤੇ ਇਸ ਦੇ ਫਾਇਦੇ, ਵਰਤੋਂ, ਸੰਭਾਵੀ ਮਾੜੇ ਪ੍ਰਭਾਵ ਅਤੇ ਚੇਤਾਵਨੀ ਸੁਣੋ।", listen: "🔊 ਕਿਸ ਭਾਸ਼ਾ ਵਿੱਚ ਸੁਣੋ?", scan: "📷 ਦਵਾਈ ਸਕੈਨ ਕਰੋ", phoneCam: "📸 ਫ਼ੋਨ ਕੈਮਰਾ ਵਰਤੋ", upload: "ਤਸਵੀਰ ਅਪਲੋਡ ਕਰੋ", takePhoto: "ਤਸਵੀਰ ਲਓ", cancel: "ਰੱਦ ਕਰੋ", typeName: "ਜਾਂ ਦਵਾਈ ਦਾ ਨਾਮ ਲਿਖੋ:", whatFor: "ਇਹ ਕਿਸ ਕੰਮ ਆਉਂਦੀ ਹੈ? 🔊", reading: "ਦਵਾਈ ਦਾ ਲੇਬਲ ਪੜ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ…", notMedicine: "ਇਹ ਦਵਾਈ ਨਹੀਂ ਹੈ। ਇਹ ਇੱਕ ਆਮ ਤਸਵੀਰ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਦਵਾਈ ਦੀ ਤਸਵੀਰ ਵਰਤੋ।", unclear: "ਕਿਰਪਾ ਕਰਕੇ ਸਾਨੂੰ ਦਵਾਈ ਦੀ ਸਾਫ਼ ਤਸਵੀਰ ਦਿਓ। ਤਸਵੀਰ ਇੰਨੀ ਸਾਫ਼ ਨਹੀਂ ਹੈ ਕਿ ਪੜ੍ਹੀ ਜਾ ਸਕੇ। ਕਿਰਪਾ ਕਰਕੇ ਨੇੜੇ ਤੋਂ ਰੋਸ਼ਨੀ ਵਿੱਚ ਤਸਵੀਰ ਲਓ ਜਿਸ ਵਿੱਚ ਦਵਾਈ ਦਾ ਲੇਬਲ ਸਾਫ਼ ਦਿਖੇ।", generic: "ਘਟਕ:", about: "ਇਸ ਤਸਵੀਰ ਬਾਰੇ:", labelText: "ਤਸਵੀਰ ਤੋਂ ਪੜ੍ਹਿਆ ਪਾਠ:", benefits: "ਫਾਇਦੇ ਅਤੇ ਵਰਤੋਂ:", how: "ਆਮ ਤੌਰ 'ਤੇ ਕਦੋਂ ਅਤੇ ਕਿਵੇਂ ਵਰਤੀ ਜਾਂਦੀ ਹੈ:", side: "ਸੰਭਾਵੀ ਮਾੜੇ ਪ੍ਰਭਾਵ:", warnings: "ਚੇਤਾਵਨੀ:", disclaimer: "ਨੋਟ:", clear: "✕ ਸਾਫ਼ ਕਰੋ — ਹੋਰ ਦਵਾਈ ਖੋਜੋ" },
+  zh: { intro: "点按“扫描药品”，拍一张清晰的药品标签照片，即可听到它的功效、用途、可能的副作用和警告。", listen: "🔊 用哪种语言收听？", scan: "📷 扫描药品", phoneCam: "📸 使用手机相机", upload: "上传照片", takePhoto: "拍照", cancel: "取消", typeName: "或输入药品名称：", whatFor: "它有什么用途？ 🔊", reading: "正在读取药品标签…", notMedicine: "这不是药品。这是一张普通图片。请使用药品图片。", unclear: "请给我们一张清晰的药品照片。图片不够清晰，无法辨认。请近距离在明亮处拍摄，确保药品标签清晰可见。", generic: "成分：", about: "关于这张图片：", labelText: "从图片中读到的文字：", benefits: "功效和用途：", how: "一般何时以及如何使用：", side: "可能的副作用：", warnings: "警告：", disclaimer: "声明：", clear: "✕ 清除 — 搜索其他药品" },
 };
 
 const MALE_NAMES = /(male|david|daniel|george|james|ryan|christopher|eric|guy|alex|fred|thomas|arthur|brian|matthew|justin|joey|kevin|aaron|nathan|oliver|liam|noah|william|henry|charles|michael|john|paul|mark|steven|andrew|joshua|adam|sam|ben|tom|jack|harry|leo|oscar|alfie|charlie)/i;
@@ -409,7 +410,7 @@ export default function MedicineScanner() {
     if (cached) return chunkText(cached)[0] || cached.slice(0, 120);
     if (r.message && !r.name) {
       const u = UI[useLang.short] || UI.en;
-      return /not a medicine/i.test(r.message) ? u.notMedicine : u.unclear;
+      return (r.isMedicine === false || /not a medicine/i.test(r.message)) ? u.notMedicine : u.unclear;
     }
     if (useLang.short === "en") return resultSections(r)[0];
     const t = TEMPLATES[useLang.short] || TEMPLATES.en;
@@ -585,6 +586,14 @@ export default function MedicineScanner() {
     streamRef.current = null;
     setCameraOn(false);
   }
+  useEffect(() => {
+    if (!cameraOn) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e) => { if (e.key === "Escape") stopCamera(); };
+    window.addEventListener("keydown", onKey);
+    return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); };
+  }, [cameraOn]);
   useEffect(() => () => { stopCamera(); if (audioRef.current) { try { audioRef.current.pause(); } catch {} } if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }, []);
 
   async function startCamera() {
@@ -680,6 +689,11 @@ export default function MedicineScanner() {
         setResult(data.result);
         if (data.result.name) setName(data.result.name);
         prepareVoice(data.result);
+        // Faraz 18 Dec: if the picture is unclear/unreadable (or not a
+        // medicine), say so straight away in the chosen voice language —
+        // e.g. "Please give us a clear picture of the medicine…" — soft
+        // and immediate, same as the result voice. Play can repeat it.
+        if (data.result.message && !data.result.name) speakResult(data.result);
         return;
       }
       // No Gemini key yet, or AI could not read it: OCR the label instead.
@@ -691,9 +705,9 @@ export default function MedicineScanner() {
       if (!found) {
         // OCR found no known medicine name: this is not a readable
         // medicine image — say so immediately, in the chosen language.
-        const msg = text ? ui.notMedicine : ui.unclear;
-        const r = { isMedicine: false, name: "", message: msg, voiceText: msg, disclaimer: TEMPLATES.en.disclaimer };
-        setResult(r); prepareVoice(r);
+        const msg = ui.unclear;
+        const r = { isMedicine: true, readable: false, name: "", message: msg, voiceText: msg, disclaimer: TEMPLATES.en.disclaimer };
+        setResult(r); prepareVoice(r); speakResult(r);
         return;
       }
       if (found) {
@@ -704,7 +718,8 @@ export default function MedicineScanner() {
         setError("Found \u201c" + found + "\u201d on the label, but no general information was found for it. Check the name below, or ask the clinic or a pharmacist — do not guess.");
       }
     } catch {
-      setError("The label could not be read this time. Please retake a clear, close photo, or type the medicine name below.");
+      const r = { isMedicine: true, readable: false, name: "", message: ui.unclear, voiceText: ui.unclear, disclaimer: TEMPLATES.en.disclaimer };
+      setResult(r); prepareVoice(r); speakResult(r);
     } finally { setBusy(""); }
   }
 
@@ -758,19 +773,37 @@ export default function MedicineScanner() {
       <input ref={captureRef} type="file" accept="image/*" capture="environment" hidden onChange={onFile} />
       <input ref={fileRef} type="file" accept="image/*" hidden onChange={onFile} />
       {!cameraOn && <button type="button" style={primary} onClick={startCamera}>{ui.scan}</button>}
-      {cameraOn && (
-        <div>
-          <video ref={videoRef} playsInline muted style={{ width: "100%", borderRadius: 20, background: "rgba(0,0,0,.55)", border: "1px solid var(--stroke)", boxShadow: "0 18px 40px rgba(0,0,0,.35)" }} />
-          {voiceNotice && <p role="status" style={{ fontWeight: 700, color: "#fde68a" }}>{voiceNotice}</p>}
-          <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
-            <button type="button" style={primary} onClick={capture}>{ui.takePhoto}</button>
-            <button type="button" style={secondary} onClick={stopCamera}>{ui.cancel}</button>
+      {cameraOn && typeof document !== "undefined" && createPortal((
+        <div role="dialog" aria-modal="true" aria-label="Medicine camera" style={{ position: "fixed", inset: 0, zIndex: 9999, background: "#000", overflow: "hidden" }}>
+          <video ref={videoRef} playsInline muted autoPlay style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", background: "#000" }} />
+          {/* Top bar: close/back + title */}
+          <div style={{ position: "absolute", top: 0, left: 0, right: 0, display: "flex", alignItems: "center", gap: 12, padding: "calc(14px + env(safe-area-inset-top)) 16px 14px", background: "linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,0))" }}>
+            <button type="button" aria-label="Close camera" title="Close camera" onClick={stopCamera}
+              style={{ flexShrink: 0, width: 46, height: 46, borderRadius: "50%", border: "1px solid rgba(255,255,255,.6)", background: "rgba(10,25,47,.65)", color: "#fff", fontSize: 22, fontWeight: 800, lineHeight: 1, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+            <p style={{ margin: 0, color: "#fff", fontWeight: 800, fontSize: 17, textShadow: "0 2px 10px rgba(0,0,0,.7)" }}>Scan Medicine</p>
+          </div>
+          {/* Centre guide */}
+          <div aria-hidden="true" style={{ position: "absolute", left: "50%", top: "46%", transform: "translate(-50%,-50%)", width: "min(78vw, 340px)", aspectRatio: "4 / 3", border: "2px solid rgba(255,255,255,.75)", borderRadius: 22, boxShadow: "0 0 0 9999px rgba(0,0,0,.18)", pointerEvents: "none" }} />
+          <p style={{ position: "absolute", left: 16, right: 16, bottom: "calc(132px + env(safe-area-inset-bottom))", margin: 0, textAlign: "center", color: "#fff", fontWeight: 700, fontSize: 15, textShadow: "0 2px 10px rgba(0,0,0,.8)" }}>
+            Keep the medicine label inside the frame, clear and bright
+          </p>
+          {voiceNotice && <p role="status" style={{ position: "absolute", left: 16, right: 16, bottom: "calc(162px + env(safe-area-inset-bottom))", margin: 0, textAlign: "center", fontWeight: 700, color: "#fde68a" }}>{voiceNotice}</p>}
+          {/* Bottom bar: gallery | big round capture (exact centre) | cancel */}
+          <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, display: "grid", gridTemplateColumns: "1fr auto 1fr", alignItems: "center", padding: "16px 20px calc(20px + env(safe-area-inset-bottom))", background: "linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.65))" }}>
+            <button type="button" aria-label="Upload photo from gallery" onClick={() => { stopCamera(); if (fileRef.current) fileRef.current.click(); }}
+              style={{ justifySelf: "start", width: 54, height: 54, borderRadius: 16, border: "1px solid rgba(255,255,255,.6)", background: "rgba(10,25,47,.65)", color: "#fff", fontSize: 24, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>🖼️</button>
+            <button type="button" aria-label="Take photo" title="Take photo" onClick={capture}
+              style={{ justifySelf: "center", width: 78, height: 78, borderRadius: "50%", border: "5px solid #fff", background: "rgba(255,255,255,.25)", boxShadow: "0 10px 30px rgba(0,0,0,.5)", cursor: "pointer", padding: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <span aria-hidden="true" style={{ width: 58, height: 58, borderRadius: "50%", background: "#fff", display: "block" }} />
+            </button>
+            <button type="button" onClick={stopCamera}
+              style={{ justifySelf: "end", minHeight: 46, padding: "10px 16px", borderRadius: 999, border: "1px solid rgba(255,255,255,.6)", background: "rgba(10,25,47,.65)", color: "#fff", fontSize: 15, fontWeight: 800, cursor: "pointer" }}>{ui.cancel}</button>
           </div>
         </div>
-      )}
+      ), document.body)}
       {!cameraOn && (
         <div style={{ display: "grid", gap: 10, marginTop: 10 }}>
-          <button type="button" style={secondary} onClick={() => captureRef.current && captureRef.current.click()}>
+          <button type="button" style={secondary} onClick={startCamera}>
             {ui.phoneCam}
           </button>
           <button type="button" style={secondary} onClick={() => fileRef.current && fileRef.current.click()}>
@@ -826,6 +859,11 @@ export default function MedicineScanner() {
             {playing ? "⏸ Playing…" : "▶ Play"}
           </button>
           {voiceNotice && <p role="status" style={{ fontWeight: 800, color: "#fde68a", margin: "0 0 10px" }}>{voiceNotice}</p>}
+          {result.message && !result.name && result.isMedicine !== false && (
+            <p role="alert" style={{ fontWeight: 800, fontSize: 17, lineHeight: 1.55, margin: "0 0 12px", padding: "12px 14px", borderRadius: 16, background: "linear-gradient(145deg, rgba(245,197,66,.20), rgba(245,197,66,.08))", border: "1px solid rgba(240,212,138,.55)" }}>
+              📷 Please give us a clear picture of the medicine — closer, brighter, with the label clearly visible.
+            </p>
+          )}
           {result.generic && <p style={{ margin: "0 0 8px" }}><b>{ui.generic}</b> {result.generic}</p>}
           {result.description && <p style={{ lineHeight: 1.6 }}><b>{ui.about}</b> {result.description}</p>}
           {result.labelText && <p style={{ lineHeight: 1.6 }}><b>{ui.labelText}</b> {result.labelText}</p>}
