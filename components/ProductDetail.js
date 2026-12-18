@@ -12,8 +12,8 @@ export default function ProductDetail() {
     <>
       <section className="card glass">
         <div className="productHero glassSoft">
-          <img className="productHeroBg" src="/bottles.jpg" alt="" aria-hidden="true" />
-          <img className="productHeroBottle" src="/bottle.png" alt="Homeopathic Drops bottle" />
+          <img className="productHeroBg" src="/_next/image?url=%2Fbottles.jpg&w=828&q=72" alt="" aria-hidden="true" loading="eager" decoding="async" />
+          <img className="productHeroBottle" src="/_next/image?url=%2Fbottle.png&w=640&q=80" alt="Homeopathic Drops bottle" loading="eager" fetchPriority="high" decoding="async" />
         </div>
         <h2>Homeopathic Drops</h2>
         <p className="priceLineBig">Price to be confirmed</p>

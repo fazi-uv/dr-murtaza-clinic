@@ -83,7 +83,7 @@ function Slider({ items, interval, render, label }) {
         else if (dx >= 40) setI((v) => (v - 1 + items.length) % items.length);
       }}>
       <div className="sliderTrack" style={{ transform: `translateX(-${i * 100}%)` }}>
-        {items.map((item, idx) => { const dist = Math.min(Math.abs(idx - i), items.length - Math.abs(idx - i)); return <div className="slide" key={idx}>{render(item, idx, dist <= 1)}</div>; })}
+        {items.map((item, idx) => { const dist = Math.min(Math.abs(idx - i), items.length - Math.abs(idx - i)); return <div className="slide" key={idx}>{render(item, idx, dist <= 2, dist)}</div>; })}
       </div>
       <div className="dots">
         <button type="button" className="slideArrow" aria-label="Previous slide"
@@ -127,8 +127,18 @@ function LazyPhotoSlider({ load, interval, label, alt }) {
   useEffect(() => {
     const el = ref.current; if (!el) return;
     let done = false;
-    const go = () => { if (!done) { done = true; load().then(setItems).catch(() => {}); } };
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { go(); io.disconnect(); } }, { rootMargin: "500px 0px" });
+    // Progressive (Faraz 18 Dec 2026, phone images not loading): show the
+    // first chunk of photos as soon as it arrives instead of waiting for
+    // every megabyte of base64 chunks, then append the rest in order.
+    // Same selected images, same final count (Meetups 63 / Life 106).
+    const go = async () => {
+      if (done) return; done = true;
+      const parts = Array.isArray(load) ? load : [load];
+      for (const part of parts) {
+        try { const arr = await part(); setItems((prev) => [...prev, ...arr]); } catch {}
+      }
+    };
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { go(); io.disconnect(); } }, { rootMargin: "1400px 0px" });
     io.observe(el);
     return () => io.disconnect();
   }, [load]);
@@ -136,9 +146,9 @@ function LazyPhotoSlider({ load, interval, label, alt }) {
     <div ref={ref}>
       {items.length ? (
         <Slider items={items} interval={interval} label={label}
-          render={(src, idx, near) => (<figure className="galleryCard">{near ? <img src={src} alt={alt} loading="lazy" decoding="async" /> : null}</figure>)} />
+          render={(src, idx, near, dist) => (<figure className="galleryCard">{near ? <img src={src} alt={alt} loading={dist <= 1 ? "eager" : "lazy"} decoding="async" /> : null}</figure>)} />
       ) : (
-        <div className="slider" aria-label={label}><figure className="galleryCard" aria-hidden="true" /></div>
+        <div className="slider" aria-label={label}><figure className="galleryCard galleryLoading" aria-hidden="true">Loading photos…</figure></div>
       )}
     </div>
   );
@@ -158,8 +168,8 @@ function NatureHelpersSlider() {
   }, []);
   return (
     <div ref={ref}>
-      <Slider label="Natural remedies benefits" interval={2000} items={items} render={(r, idx, near) => r.photo ? (
-        <figure className="galleryCard">{near ? <img src={r.photo} alt="Dr Murtaza photo" loading="lazy" decoding="async" /> : null}</figure>
+      <Slider label="Natural remedies benefits" interval={2000} items={items} render={(r, idx, near, dist) => r.photo ? (
+        <figure className="galleryCard">{near ? <img src={r.photo} alt="Dr Murtaza photo" loading={dist <= 1 ? "eager" : "lazy"} decoding="async" /> : null}</figure>
       ) : (
         <article className="remedyCard">
           <img src={r.img} alt={r.name} loading="lazy" />
@@ -175,10 +185,20 @@ function NatureHelpersSlider() {
 // Faraz 17 Dec 2026: former separate Moments slider merged into Meetups
 // (14 gallery + 43 meetup-zip + 6 moments = 63 images, one slider;
 // slides 63-70, 72, 73 moved to Nature's everyday helpers).
-const loadGallery = () => Promise.all([import("../lib/galleryImages"), import("../lib/meetupsImages"), import("../lib/meetupsImages2"), import("../lib/momentsImages")]).then(([g, m, m2, mo]) => [...g.galleryImages, ...m.meetupsImages, ...m2.meetupsImages2, ...mo.momentsImages]);
+const loadGallery = [
+  () => import("../lib/galleryImages").then((m) => m.galleryImages),
+  () => import("../lib/meetupsImages").then((m) => m.meetupsImages),
+  () => import("../lib/meetupsImages2").then((m) => m.meetupsImages2),
+  () => import("../lib/momentsImages").then((m) => m.momentsImages),
+];
 // Faraz 17 Dec 2026: Dr Murtaza Life Moments — his selected edited images
 // from Zip A (31, #24 excluded), Zip B (26), Zip C (27) and Zip D (22) = 106 images.
-const loadLifeMoments = () => Promise.all([import("../lib/lifeMomentsA"), import("../lib/lifeMomentsB"), import("../lib/lifeMomentsC"), import("../lib/lifeMomentsD")]).then(([a, b, c, d]) => [...a.lifeMomentsA, ...b.lifeMomentsB, ...c.lifeMomentsC, ...d.lifeMomentsD]);
+const loadLifeMoments = [
+  () => import("../lib/lifeMomentsA").then((m) => m.lifeMomentsA),
+  () => import("../lib/lifeMomentsB").then((m) => m.lifeMomentsB),
+  () => import("../lib/lifeMomentsC").then((m) => m.lifeMomentsC),
+  () => import("../lib/lifeMomentsD").then((m) => m.lifeMomentsD),
+];
 
 export default function Home() {
   const [formOpen, setFormOpen] = useState(false);
@@ -219,7 +239,7 @@ export default function Home() {
               <circle cx="100" cy="100" r="62" fill="none" stroke="rgba(147,197,253,.45)" strokeDasharray="3 6" />
               <text><textPath href="#orbitCircle" textLength="458" lengthAdjust="spacingAndGlyphs">DR MURTAZA CLINIC CANADA • CARE HEAL INSPIRE •</textPath></text>
             </svg>
-            <img src="/_next/image?url=%2Fdr-murtaza-portrait.jpg&w=256&q=70" alt="" width="256" height="256" />
+            <img src="/_next/image?url=%2Fdr-murtaza-portrait.jpg&w=256&q=70" alt="" width="256" height="256" loading="eager" fetchPriority="high" decoding="async" />
           </div>
           <div className="ui2Name"><strong>Dr Murtaza</strong><small>CLINIC · CANADA</small></div>
           <h1 className="ui2Headline">Care that starts<br />with <em>Love.</em></h1>

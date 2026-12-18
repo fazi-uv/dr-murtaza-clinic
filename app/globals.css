@@ -920,3 +920,4 @@ img{max-width:100%}
   .gSliderDots .gDot::after{width:5px;height:5px}
   .gSliderDots .gDot.on::after{width:16px}
 }
+.galleryLoading{color:var(--muted);font-weight:700;font-size:15px}
