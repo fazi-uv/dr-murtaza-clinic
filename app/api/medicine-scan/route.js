@@ -69,18 +69,21 @@ export async function POST(req) {
     "benefits (simple sentences: benefits/uses generally stated for this medicine; if not readable/known, say so, do not invent),",
     "howUsed (when/how it is generally used according to the label; NEVER give a dose amount, frequency for this person, or prescription instruction),",
     "sideEffects (possible side effects generally listed for this medicine; if not known, say to ask a pharmacist; do not invent),",
-    "warnings (general label warnings/cautions; no specific dosage instructions).",
-    "Rules: never diagnose, never prescribe, never give a personal dose. If it is not a medicine, set isMedicine=false, readable=false, name empty, and still describe what the image actually shows in description. If it looks like a medicine but the label is blurry/unreadable, set isMedicine=true, readable=false, name empty. Do not invent a name or facts you cannot see.",
+    "warnings (general label warnings/cautions; no specific dosage instructions),",
+    "medicineType ('homeopathic', 'allopathic', 'herbal', 'other', or 'unknown' — decide from the label: potency like 30C/200C/6X, mother tincture, or words homeopathic/homoeopathic mean homeopathic),",
+    "potency (homeopathic potency exactly as printed e.g. '30C', else empty string),",
+    "confidence ('high', 'medium', or 'low': high only if the full exact name is clearly readable AND you are certain of its generally stated uses).",
+    "ACCURACY RULES, equally strict for homeopathic, allopathic, herbal and every medicine type: (1) Read the EXACT full name and potency printed on the label first, letter by letter; never complete a partial name from memory. (2) Never guess uses from a similar-sounding or partial name — similar names can be completely different medicines (for example a homeopathic remedy name must never be treated as a similarly named allopathic drug, or the reverse). (3) If any part of the name is unclear, cut off, or ambiguous, set readable=false, name empty, confidence='low' — asking for a clear picture is correct, guessing is wrong. (4) For homeopathic remedies, state uses ONLY cautiously as 'Traditionally used in homeopathy for ...' and only when certain of that exact remedy; never claim proven cure/effect. If not certain, benefits must say the use is not certain from this photo and to consult Dr. Murtaza. (5) For allopathic medicines, give only generally stated label uses for that exact product/ingredient. (6) Never diagnose, prescribe, give a personal dose, or claim cure. If it is not a medicine, set isMedicine=false, readable=false, name empty, and still describe what the image actually shows in description. If it looks like a medicine but the label is blurry/unreadable, set isMedicine=true, readable=false, name empty. Do not invent a name or facts you cannot see.",
   ].join(" ");
 
-  const recognise = async () => {
+  const recognise = async (promptText = prompt) => {
     const res = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": key },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mimeType, data: imageBase64 } }] }],
+          contents: [{ parts: [{ text: promptText }, { inline_data: { mime_type: mimeType, data: imageBase64 } }] }],
           generationConfig: { temperature: 0.1, responseMimeType: "application/json" },
         }),
       }
@@ -104,6 +107,35 @@ export async function POST(req) {
         if (again.isMedicine !== false && again.readable && again.name) parsed = again;
         else if (parsed.isMedicine === false && again.isMedicine !== false) parsed = again;
       } catch { /* keep first result */ }
+    }
+    // Two-pass verification (Faraz 19 Dec 2026): a homeopathic remedy or
+    // anything less than high confidence gets a second independent look
+    // that must confirm the EXACT label name and that the stated uses
+    // belong to that exact medicine. Disagreement -> clear-picture /
+    // uncertain answer instead of a possibly wrong use.
+    if (parsed.isMedicine !== false && parsed.readable && parsed.name &&
+        (parsed.medicineType === "homeopathic" || parsed.confidence !== "high")) {
+      try {
+        const verifyPrompt = [
+          "You are verifying a medicine identification for a clinic scanner. Look at the image again independently.",
+          `A first reading claimed: name='${parsed.name}', type='${parsed.medicineType || "unknown"}', potency='${parsed.potency || ""}', uses='${String(parsed.benefits || "").slice(0, 300)}'.`,
+          "Reply ONLY JSON with keys: exactName (full name exactly as printed on the label, or empty if not clearly readable), medicineType ('homeopathic','allopathic','herbal','other','unknown'), nameMatches (true only if the claimed name is exactly the printed name), usesCorrect (true only if the claimed uses are certainly the generally/traditionally stated uses of that exact medicine; false if uncertain, guessed from a similar name, or wrong), correctedBenefits (if usesCorrect is false but you are certain of the correct cautious wording, give it — homeopathic wording must start 'Traditionally used in homeopathy for'; else empty string).",
+          "Be strict: partial, similar-sounding, or ambiguous names do NOT match. Never guess. No dose, diagnosis, prescription, or cure claim.",
+        ].join(" ");
+        const v = await recognise(verifyPrompt);
+        const norm = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+        if (!v.exactName || v.nameMatches !== true || norm(v.exactName) !== norm(parsed.name)) {
+          parsed = { ...parsed, readable: false, name: "" };
+        } else if (v.usesCorrect !== true) {
+          if (v.correctedBenefits) parsed.benefits = v.correctedBenefits;
+          else parsed.benefits = "The exact use of this medicine is not certain from this photo, so we will not guess. Please consult Dr. Murtaza about this medicine.";
+        }
+        if (v.medicineType) parsed.medicineType = v.medicineType;
+      } catch { /* verification unavailable: keep first result but soften */
+        if (parsed.medicineType === "homeopathic") {
+          parsed.benefits = "The exact use of this homeopathic medicine is not certain from this photo, so we will not guess. Please consult Dr. Murtaza about this medicine.";
+        }
+      }
     }
     const disclaimer = "This is general information only, not medical advice and not a prescription or personal dose. Confirm with Dr. Murtaza, your doctor, or a pharmacist before taking any medicine.";
 
@@ -144,6 +176,8 @@ export async function POST(req) {
       readable: true,
       name: String(parsed.name || "").slice(0, 120),
       generic: String(parsed.generic || "").slice(0, 160),
+      medicineType: String(parsed.medicineType || "unknown").slice(0, 30),
+      potency: String(parsed.potency || "").slice(0, 30),
       description: String(parsed.description || "").slice(0, 500),
       labelText: String(parsed.labelText || "").slice(0, 700),
       benefits: String(parsed.benefits || parsed.generalUse || "").slice(0, 700),
