@@ -55,7 +55,7 @@ function resultVoice(r) { return resultSections(r).join(" "); }
 // UI text in the five listening languages, so choosing a language
 // actually switches the scanner screen, not only the voice.
 const UI = {
-  en: { intro: "Tap Scan Medicine, take a clear photo of the medicine label, and hear its benefits and uses, when and how it is generally used, possible side effects, and warnings.", listen: "🔊 Listen in which language?", scan: "📷 Scan Medicine", phoneCam: "{ui.phoneCam}", upload: "{ui.upload}", takePhoto: "Take Photo", cancel: "Cancel", typeName: "{ui.typeName}", whatFor: "{ui.whatFor}", reading: "Reading the medicine label…", notMedicine: "This is not a medicine. This is a random image. Please use a medicine image.", unclear: "The image is not clear enough to read. Please take a closer, brighter photo of the medicine label.", generic: "Generic / ingredient:", about: "About this image:", labelText: "Text read from the image:", benefits: "Benefits / uses:", how: "When / how generally used:", side: "Possible side effects:", warnings: "Warnings:", disclaimer: "Disclaimer:", clear: "{ui.clear}" },
+  en: { intro: "Tap Scan Medicine, take a clear photo of the medicine label, and hear its benefits and uses, when and how it is generally used, possible side effects, and warnings.", listen: "🔊 Listen in which language?", scan: "📷 Scan Medicine", phoneCam: "📸 Use Phone Camera", upload: "Upload Photo", takePhoto: "Take Photo", cancel: "Cancel", typeName: "Or type the medicine name:", whatFor: "What is it for? 🔊", reading: "Reading the medicine label…", notMedicine: "This is not a medicine. This is a random image. Please use a medicine image.", unclear: "The image is not clear enough to read. Please take a closer, brighter photo of the medicine label.", generic: "Generic / ingredient:", about: "About this image:", labelText: "Text read from the image:", benefits: "Benefits / uses:", how: "When / how generally used:", side: "Possible side effects:", warnings: "Warnings:", disclaimer: "Disclaimer:", clear: "✕ Clear — search another medicine" },
   ur: { intro: "Scan Medicine دبائیں، دوا کے لیبل کی واضح تصویر لیں، اور اس کے فوائد، استعمال، ممکنہ مضر اثرات اور احتیاط سنیں۔", listen: "🔊 کس زبان میں سنیں؟", scan: "📷 دوا اسکین کریں", phoneCam: "📸 فون کیمرہ استعمال کریں", upload: "تصویر اپ لوڈ کریں", takePhoto: "تصویر لیں", cancel: "منسوخ کریں", typeName: "یا دوا کا نام لکھیں:", whatFor: "یہ کس کام آتی ہے؟ 🔊", reading: "دوا کا لیبل پڑھا جا رہا ہے…", notMedicine: "یہ دوا نہیں ہے۔ یہ ایک عام تصویر ہے۔ براہ کرم دوا کی تصویر استعمال کریں۔", unclear: "تصویر اتنی واضح نہیں ہے کہ پڑھی جا سکے۔ براہ کرم دوا کے لیبل کی قریب سے روشن تصویر لیں۔", generic: "اجزاء:", about: "اس تصویر کے بارے میں:", labelText: "تصویر سے پڑھا گیا متن:", benefits: "فوائد اور استعمال:", how: "عام طور پر کب اور کیسے استعمال ہوتی ہے:", side: "ممکنہ مضر اثرات:", warnings: "احتیاط:", disclaimer: "نوٹ:", clear: "✕ صاف کریں — دوسری دوا تلاش کریں" },
   hi: { intro: "Scan Medicine दबाएं, दवा के लेबल की साफ़ तस्वीर लें, और उसके फायदे, उपयोग, संभव दुष्प्रभाव और चेतावनी सुनें।", listen: "🔊 किस भाषा में सुनें?", scan: "📷 दवा स्कैन करें", phoneCam: "📸 फ़ोन कैमरा इस्तेमाल करें", upload: "तस्वीर अपलोड करें", takePhoto: "तस्वीर लें", cancel: "रद्द करें", typeName: "या दवा का नाम लिखें:", whatFor: "यह किस काम आती है? 🔊", reading: "दवा का लेबल पढ़ा जा रहा है…", notMedicine: "यह दवा नहीं है। यह एक सामान्य तस्वीर है। कृपया दवा की तस्वीर इस्तेमाल करें।", unclear: "तस्वीर इतनी साफ़ नहीं है कि पढ़ी जा सके। कृपया दवा के लेबल की पास से साफ़ तस्वीर लें।", generic: "घटक:", about: "इस तस्वीर के बारे में:", labelText: "तस्वीर से पढ़ा गया पाठ:", benefits: "फायदे और उपयोग:", how: "आम तौर पर कब और कैसे इस्तेमाल होती है:", side: "संभव दुष्प्रभाव:", warnings: "चेतावनी:", disclaimer: "नोट:", clear: "✕ साफ़ करें — दूसरी दवा खोजें" },
   pa: { intro: "Scan Medicine ਦਬਾਓ, ਦਵਾਈ ਦੇ ਲੇਬਲ ਦੀ ਸਾਫ਼ ਤਸਵੀਰ ਲਓ, ਅਤੇ ਇਸ ਦੇ ਫਾਇਦੇ, ਵਰਤੋਂ, ਸੰਭਾਵੀ ਮਾੜੇ ਪ੍ਰਭਾਵ ਅਤੇ ਚੇਤਾਵਨੀ ਸੁਣੋ।", listen: "🔊 ਕਿਸ ਭਾਸ਼ਾ ਵਿੱਚ ਸੁਣੋ?", scan: "📷 ਦਵਾਈ ਸਕੈਨ ਕਰੋ", phoneCam: "📸 ਫ਼ੋਨ ਕੈਮਰਾ ਵਰਤੋ", upload: "ਤਸਵੀਰ ਅਪਲੋਡ ਕਰੋ", takePhoto: "ਤਸਵੀਰ ਲਓ", cancel: "ਰੱਦ ਕਰੋ", typeName: "ਜਾਂ ਦਵਾਈ ਦਾ ਨਾਮ ਲਿਖੋ:", whatFor: "ਇਹ ਕਿਸ ਕੰਮ ਆਉਂਦੀ ਹੈ? 🔊", reading: "ਦਵਾਈ ਦਾ ਲੇਬਲ ਪੜ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ…", notMedicine: "ਇਹ ਦਵਾਈ ਨਹੀਂ ਹੈ। ਇਹ ਇੱਕ ਆਮ ਤਸਵੀਰ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਦਵਾਈ ਦੀ ਤਸਵੀਰ ਵਰਤੋ।", unclear: "ਤਸਵੀਰ ਇੰਨੀ ਸਾਫ਼ ਨਹੀਂ ਹੈ ਕਿ ਪੜ੍ਹੀ ਜਾ ਸਕੇ। ਕਿਰਪਾ ਕਰਕੇ ਦਵਾਈ ਦੇ ਲੇਬਲ ਦੀ ਨੇੜੇ ਤੋਂ ਸਾਫ਼ ਤਸਵੀਰ ਲਓ।", generic: "ਘਟਕ:", about: "ਇਸ ਤਸਵੀਰ ਬਾਰੇ:", labelText: "ਤਸਵੀਰ ਤੋਂ ਪੜ੍ਹਿਆ ਪਾਠ:", benefits: "ਫਾਇਦੇ ਅਤੇ ਵਰਤੋਂ:", how: "ਆਮ ਤੌਰ 'ਤੇ ਕਦੋਂ ਅਤੇ ਕਿਵੇਂ ਵਰਤੀ ਜਾਂਦੀ ਹੈ:", side: "ਸੰਭਾਵੀ ਮਾੜੇ ਪ੍ਰਭਾਵ:", warnings: "ਚੇਤਾਵਨੀ:", disclaimer: "ਨੋਟ:", clear: "✕ ਸਾਫ਼ ਕਰੋ — ਹੋਰ ਦਵਾਈ ਖੋਜੋ" },
@@ -70,13 +70,15 @@ function voicesFor(prefix) {
   return voices.filter((v) => new RegExp(`^${prefix}([-_]|$)`, "i").test(v.lang || ""));
 }
 function pickVoice(langCode) {
+  // Soft, gentle voice (Faraz 18 Dec 2026): prefer a soft female voice.
   const prefix = String(langCode || "en-US").split("-")[0].toLowerCase();
   const list = voicesFor(prefix);
-  const natural = /(natural|neural|google uk english male|microsoft (guy|christopher|eric|brian|roger|steffan)|daniel|arthur|george)/i;
+  const soft = /(natural|neural|google|microsoft (aria|jenny|ana|michelle|zira)|samantha|karen|moira|fiona|veena|serena|allison|ava)/i;
   const robotic = /(espeak|festival|robot|compact|eloquence)/i;
-  return list.find((v) => natural.test(v.name) && !FEMALE_NAMES.test(v.name) && !robotic.test(v.name))
-    || list.find((v) => MALE_NAMES.test(v.name) && !FEMALE_NAMES.test(v.name) && !robotic.test(v.name))
-    || list.find((v) => !FEMALE_NAMES.test(v.name) && !robotic.test(v.name))
+  return list.find((v) => FEMALE_NAMES.test(v.name) && soft.test(v.name) && !robotic.test(v.name))
+    || list.find((v) => FEMALE_NAMES.test(v.name) && !robotic.test(v.name))
+    || list.find((v) => soft.test(v.name) && !robotic.test(v.name))
+    || list.find((v) => !robotic.test(v.name))
     || list[0] || null;
 }
 function hasVoiceFor(langCode) {
@@ -144,7 +146,7 @@ async function speak(text, langCode, onStatus) {
     const u = new SpeechSynthesisUtterance(chunks[i]);
     u.lang = (voice && voice.lang) || langCode || "en-US";
     if (voice) u.voice = voice;
-    u.rate = 0.95; u.pitch = 1; u.volume = 0.95;
+    u.rate = 0.92; u.pitch = 1.05; u.volume = 0.85;
     u.onstart = () => { started = true; clearTimeout(watchdog); onStatus && onStatus(true); };
     u.onend = () => speakChunk(i + 1);
     u.onerror = (e) => {
@@ -218,8 +220,8 @@ async function browserTranslate(text, short) {
 // Build the spoken text in the chosen language: Gemini translation on the
 // server when configured, else free browser translation, else localised
 // headings + disclaimer around the English label text.
-async function voiceTextInLanguage(result, lang) {
-  const sections = resultSections(result);
+async function voiceTextInLanguage(result, lang, sectionsOverride) {
+  const sections = sectionsOverride || resultSections(result);
   const english = sections.join(" ");
   if (!lang || lang.short === "en") return english;
   try {
@@ -238,12 +240,12 @@ async function voiceTextInLanguage(result, lang) {
   // section fails, speak its localised heading + the English body for
   // that section rather than dropping it or stopping early.
   const t = TEMPLATES[lang.short] || TEMPLATES.en;
-  const headings = [null, t.benefits, t.how, t.side, t.warnings, null];
+  const headings = sectionsOverride ? [t.benefits, t.how, t.side, t.warnings, null] : [null, t.benefits, t.how, t.side, t.warnings, null];
   const out = await Promise.all(sections.map(async (section, i) => {
     try {
       return await browserTranslate(section, lang.short);
     } catch {
-      return i === 0 && result.name ? t.intro(result.name)
+      return !sectionsOverride && i === 0 && result.name ? t.intro(result.name)
         : i === sections.length - 1 ? t.disclaimer
         : `${headings[i] || ""} ${section.replace(/^[^:]+:\s*/, "")}`.trim();
     }
@@ -340,7 +342,7 @@ export default function MedicineScanner() {
   const playToken = useRef(0);
   const [playing, setPlaying] = useState(false);
   const lang = LANGUAGES.find((l) => l.code === langCode) || LANGUAGES[0];
-  const ui = UI[lang.short] || UI.en;
+  const ui = UI.en; // Faraz 18 Dec: selector changes ONLY voice language; page UI stays English
 
   useEffect(() => {
     try {
@@ -351,113 +353,156 @@ export default function MedicineScanner() {
     if ("speechSynthesis" in window) { window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices(); }
   }, []);
 
-  // Real-audio TTS (server proxy). Mobile Chrome/Android often silently
-  // blocks speechSynthesis; an <audio> element started synchronously from
-  // the tap is far more reliable. Chunks play one after another.
+  // Real-audio TTS (server proxy), soft & gentle (Faraz 18 Dec 2026):
+  // ONE persistent <audio> element, preloaded with the short first chunk
+  // as soon as a result arrives, so tapping Play starts sound immediately
+  // inside the tap gesture — no translate wait, no new element per chunk
+  // (mobile Chrome blocks play() on fresh elements outside a gesture).
+  const queueRef = useRef({ token: 0, chunks: [], idx: 0, short: "en", pending: false, waiting: false, started: false, fullText: "", langCode: "en-US" });
+  const preloadedUrlRef = useRef("");
+  const ttsUrl = (short, text) => "/api/medicine-tts?lang=" + encodeURIComponent(short) + "&text=" + encodeURIComponent(text.slice(0, 190));
+  function getAudio() {
+    if (!audioRef.current) audioRef.current = new Audio();
+    const a = audioRef.current;
+    a.preload = "auto";
+    a.playbackRate = 0.92; // soft, gentle, slightly slower
+    a.volume = 0.85;
+    try { a.preservesPitch = true; } catch {}
+    return a;
+  }
   function stopVoice() {
     playToken.current += 1;
-    if (audioRef.current) { try { audioRef.current.pause(); } catch {} audioRef.current = null; }
+    queueRef.current.token = playToken.current;
+    queueRef.current.pending = false; queueRef.current.waiting = false;
+    if (audioRef.current) { try { audioRef.current.pause(); } catch {} }
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     setPlaying(false);
   }
-  function playTts(text, short) {
-    stopVoice();
-    const token = playToken.current;
-    const chunks = chunkText(text).map((c) => c.slice(0, 190));
-    if (!chunks.length) return Promise.resolve(false);
-    return new Promise((resolve) => {
-      let settled = false;
-      const done = (ok) => { if (!settled) { settled = true; resolve(ok); } };
-      const playChunk = (i, attempt = 0) => {
-        if (token !== playToken.current) return; // stopped / superseded
-        if (i >= chunks.length) { setPlaying(false); audioRef.current = null; return; }
-        const a = new Audio("/api/medicine-tts?lang=" + encodeURIComponent(short) + "&text=" + encodeURIComponent(chunks[i]));
-        a.playbackRate = 1;
-        audioRef.current = a;
-        a.onplaying = () => { setPlaying(true); done(true);
-          if (i + 1 < chunks.length) { const n = new Audio("/api/medicine-tts?lang=" + encodeURIComponent(short) + "&text=" + encodeURIComponent(chunks[i + 1])); n.preload = "auto"; n.load(); }
-        };
-        a.onended = () => playChunk(i + 1);
-        a.onerror = () => {
-          if (token !== playToken.current) return;
-          if (attempt < 2) setTimeout(() => playChunk(i, attempt + 1), 350); // retry, don't skip a section
-          else if (i === 0) { setPlaying(false); done(false); }
-          else playChunk(i + 1);
-        };
-        const pr = a.play();
-        if (pr && pr.catch) pr.catch(() => {
-          if (token !== playToken.current) return;
-          if (attempt < 2) setTimeout(() => playChunk(i, attempt + 1), 350);
-          else if (i === 0) { setPlaying(false); done(false); }
-          else playChunk(i + 1);
-        });
-      };
-      playChunk(0);
-      // Only declare failure if nothing started after a generous wait;
-      // a slow first chunk must not trigger overlapping fallback speech.
-      setTimeout(() => { if (!settled && token === playToken.current) { /* keep waiting; audio may still start */ } }, 6000);
-    });
+  function cacheKeyFor(r, useLang, english) {
+    return "v4soft|" + useLang.code + "|" + (r.name || "") + "|" + english.length + "|" + english.slice(0, 80);
   }
-
+  function cachedText(r, useLang, english) {
+    const key = cacheKeyFor(r, useLang, english);
+    if (spokenCache.current.key === key && spokenCache.current.text) return spokenCache.current.text;
+    try {
+      const c = window.localStorage.getItem("med-voice:" + key) || "";
+      if (c) { spokenCache.current = { key, text: c }; return c; }
+    } catch {}
+    return "";
+  }
+  function storeCache(r, useLang, english, text) {
+    const key = cacheKeyFor(r, useLang, english);
+    spokenCache.current = { key, text };
+    try { window.localStorage.setItem("med-voice:" + key, text); } catch {}
+  }
+  // Short first chunk in the VOICE language, available instantly (no wait).
+  function firstChunk(r, useLang, cached) {
+    if (cached) return chunkText(cached)[0] || cached.slice(0, 120);
+    if (r.message && !r.name) {
+      const u = UI[useLang.short] || UI.en;
+      return /not a medicine/i.test(r.message) ? u.notMedicine : u.unclear;
+    }
+    if (useLang.short === "en") return resultSections(r)[0];
+    const t = TEMPLATES[useLang.short] || TEMPLATES.en;
+    return r.name ? t.intro(r.name) : t.intro("medicine");
+  }
+  function preloadFirst(r, useLang) {
+    if (playing) return;
+    const english = resultVoice(r);
+    const cached = useLang.short === "en" ? english : cachedText(r, useLang, english);
+    const url = ttsUrl(useLang.short, firstChunk(r, useLang, cached));
+    try {
+      const a = getAudio();
+      if (preloadedUrlRef.current !== url) { a.src = url; preloadedUrlRef.current = url; a.load(); }
+    } catch {}
+  }
+  function playNext(token, attempt = 0) {
+    const q = queueRef.current;
+    if (token !== playToken.current) return;
+    if (q.idx >= q.chunks.length) {
+      if (q.pending) { q.waiting = true; setVoiceNotice("Preparing voice…"); return; }
+      setPlaying(false); setVoiceNotice(""); return;
+    }
+    q.waiting = false;
+    const a = getAudio();
+    const url = ttsUrl(q.short, q.chunks[q.idx]);
+    if (preloadedUrlRef.current !== url || !a.src) { a.src = url; preloadedUrlRef.current = url; }
+    a.onplaying = () => {
+      if (token !== playToken.current) return;
+      q.started = true; setPlaying(true); setVoiceNotice("");
+      // Warm the next chunk while this one plays — no gap between sections.
+      const next = q.chunks[q.idx + 1];
+      if (next) { try { fetch(ttsUrl(q.short, next)).catch(() => {}); } catch {} }
+    };
+    a.onended = () => { if (token === playToken.current) { q.idx += 1; playNext(token); } };
+    const fail = () => {
+      if (token !== playToken.current) return;
+      if (attempt < 1) { preloadedUrlRef.current = ""; setTimeout(() => playNext(token, attempt + 1), 250); return; }
+      if (!q.started && q.idx === 0) {
+        // Audio blocked/failed: soft speechSynthesis fallback, same tap.
+        unlockSpeech();
+        speak(q.fullText || q.chunks.join(" "), q.langCode, (sok) => {
+          if (sok === "ended") { setPlaying(false); return; }
+          if (!sok) { setPlaying(false); setVoiceNotice("▶ Tap Play again to hear the voice."); }
+          else setVoiceNotice("");
+        });
+        return;
+      }
+      q.idx += 1; playNext(token);
+    };
+    a.onerror = fail;
+    try {
+      const pr = a.play(); // synchronous from tap for the first chunk
+      if (pr && pr.catch) pr.catch(fail);
+    } catch { fail(); }
+  }
   function speakResult(r, chosenLang) {
     const useLang = chosenLang || lang;
     const english = resultVoice(r);
-    const cacheKey = "v3full|" + useLang.code + "|" + (r.name || "") + "|" + english.length + "|" + english.slice(0, 80);
-    let cached = spokenCache.current.key === cacheKey ? spokenCache.current.text : "";
-    if (!cached) { try { cached = window.localStorage.getItem("med-voice:" + cacheKey) || ""; if (cached) spokenCache.current = { key: cacheKey, text: cached }; } catch {} }
-    const play = (text) => {
-      // Called synchronously from the Listen tap when cached: audio starts
-      // inside the user gesture, which mobile browsers require.
-      setPlaying(true); // button turns solid green the moment Play is tapped
-      playTts(text, useLang.short).then((ok) => {
-        if (ok) { setVoiceNotice(""); return; }
-        // Audio blocked/failed: fall back to speechSynthesis, then prompt tap.
-        unlockSpeech();
-        speak(text, useLang.code, (sok) => {
-          if (sok === "ended") { setPlaying(false); return; }
-          if (!sok) setPlaying(false);
-          setVoiceNotice(sok ? "" : "▶ Tap the green Play button to hear the voice.");
-        });
-      });
-    };
-    if (cached) { play(cached); return; }
-    // Not cached yet (auto-speak right after a result): translate first,
-    // cache it so the LISTEN tap plays instantly, then try to play.
-    (async () => {
-      if (useLang.short !== "en") setBusy("Preparing voice in " + useLang.label + "…");
-      let text = english;
-      try { text = await voiceTextInLanguage(r, useLang); } catch {}
-      setBusy("");
-      spokenCache.current = { key: cacheKey, text };
-      try { window.localStorage.setItem("med-voice:" + cacheKey, text); } catch {}
-      play(text);
-    })();
+    const cached = useLang.short === "en" ? english : cachedText(r, useLang, english);
+    const messageOnly = !!(r.message && !r.name);
+    playToken.current += 1;
+    const token = playToken.current;
+    const q = queueRef.current;
+    q.token = token; q.idx = 0; q.short = useLang.short; q.langCode = useLang.code;
+    q.started = false; q.waiting = false;
+    q.fullText = cached || english;
+    if (messageOnly) {
+      q.chunks = [firstChunk(r, useLang, "")]; q.pending = false;
+    } else if (cached) {
+      q.chunks = chunkText(cached); q.pending = false;
+    } else {
+      // Immediate soft intro in the voice language; the rest translates
+      // in the background while the intro is already speaking.
+      q.chunks = [firstChunk(r, useLang, "")]; q.pending = true;
+      (async () => {
+        let rest = "";
+        try { rest = await voiceTextInLanguage(r, useLang, resultSections(r).slice(1)); } catch {}
+        if (token !== playToken.current) return;
+        if (!rest) rest = resultSections(r).slice(1).join(" ");
+        storeCache(r, useLang, english, q.chunks[0] + " " + rest);
+        q.chunks = q.chunks.concat(chunkText(rest));
+        q.pending = false;
+        if (q.waiting) playNext(token);
+      })();
+    }
+    setPlaying(true); setVoiceNotice("");
+    playNext(token); // first sound starts now, inside the tap
   }
-
-  // Translate + cache the spoken text in the background as soon as a result
-  // arrives (or the language changes), and preload the first audio chunk, so
-  // tapping the small green Play button starts the voice immediately.
+  // Translate + cache + preload in the background as soon as a result
+  // arrives (or voice language changes), so Play is instant.
   function prepareVoice(r, chosenLang) {
     const useLang = chosenLang || lang;
+    preloadFirst(r, useLang);
+    if (useLang.short === "en" || (r.message && !r.name)) return;
     const english = resultVoice(r);
-    const cacheKey = "v3full|" + useLang.code + "|" + (r.name || "") + "|" + english.length + "|" + english.slice(0, 80);
-    const preload = (text) => {
-      const first = chunkText(text)[0];
-      if (!first) return;
-      try {
-        const a = new Audio("/api/medicine-tts?lang=" + encodeURIComponent(useLang.short) + "&text=" + encodeURIComponent(first.slice(0, 190)));
-        a.preload = "auto"; a.load();
-      } catch { /* ignore */ }
-    };
-    let cached = spokenCache.current.key === cacheKey ? spokenCache.current.text : "";
-    if (!cached) { try { cached = window.localStorage.getItem("med-voice:" + cacheKey) || ""; } catch {} }
-    if (cached) { spokenCache.current = { key: cacheKey, text: cached }; preload(cached); return; }
+    if (cachedText(r, useLang, english)) { preloadFirst(r, useLang); return; }
     (async () => {
-      let text = english;
+      let text = "";
       try { text = await voiceTextInLanguage(r, useLang); } catch {}
-      spokenCache.current = { key: cacheKey, text };
-      try { window.localStorage.setItem("med-voice:" + cacheKey, text); } catch {}
-      preload(text);
+      if (!text) return;
+      storeCache(r, useLang, english, text);
+      preloadFirst(r, useLang);
     })();
   }
 
@@ -560,7 +605,7 @@ export default function MedicineScanner() {
       const res = await fetch("/api/medicine-scan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ imageBase64: dataUrl.split(",")[1], mimeType: "image/jpeg", language: lang.short }),
+        body: JSON.stringify({ imageBase64: dataUrl.split(",")[1], mimeType: "image/jpeg", language: "en" }), // display English; voice translates
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.configured && data.result) {
@@ -582,7 +627,7 @@ export default function MedicineScanner() {
         // OCR found no known medicine name: this is not a readable
         // medicine image — say so immediately, in the chosen language.
         const msg = text ? ui.notMedicine : ui.unclear;
-        const r = { isMedicine: false, name: "", message: msg, voiceText: msg, disclaimer: TEMPLATES[lang.short].disclaimer };
+        const r = { isMedicine: false, name: "", message: msg, voiceText: msg, disclaimer: TEMPLATES.en.disclaimer };
         setResult(r); prepareVoice(r);
         return;
       }

@@ -97,7 +97,7 @@ export default function GoogleReviews() {
             aria-label="Previous review"
             onClick={() => { pauseBriefly(); goTo(index - 1); }}
           >
-            ‹
+            <span aria-hidden="true">‹</span>
           </button>
           <div className="gSliderDots">
             {googleReviews.map((_, i) => (
@@ -117,7 +117,7 @@ export default function GoogleReviews() {
             aria-label="Next review"
             onClick={() => { pauseBriefly(); goTo(index + 1); }}
           >
-            ›
+            <span aria-hidden="true">›</span>
           </button>
         </div>
         <p className="gSliderHint">Swipe to read more reviews</p>

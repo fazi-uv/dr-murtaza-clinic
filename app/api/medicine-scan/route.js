@@ -42,15 +42,19 @@ export async function POST(req) {
   const imageBase64 = String(body.imageBase64 || "").replace(/^data:[^,]+,/, "");
   const mimeType = ["image/jpeg", "image/png", "image/webp"].includes(body.mimeType) ? body.mimeType : "image/jpeg";
   const langShort = LANGUAGES[String(body.language || "").slice(0, 2)] ? String(body.language).slice(0, 2) : "en";
-  const language = LANGUAGES[langShort];
+  // Recognition is ALWAYS in English (Faraz 18 Dec 2026): the same image
+  // recognised in English said "not a medicine" when Punjabi was selected.
+  // The selected language only localises the spoken message; the client
+  // translates the voice. Recognition must never depend on voice language.
+  const language = "English";
   if (!imageBase64 || imageBase64.length > 8000000) {
     return Response.json({ configured: true, error: "photo too large or missing" }, { status: 400 });
   }
 
-  // gemini-2.5-flash is the current stable vision model. (The previous
+  // gemini-3.5-flash-lite is the current stable vision model. (The previous
   // default "gemini-3.5-flash-lite" is not a valid model name, so every
   // scan would have failed and silently fallen back to OCR.)
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
   const prompt = [
     "You are the image recognition system for a clinic website Medicine Scanner.",
     "First recognise the COMPLETE image: what thing is in the image and what it is about.",
@@ -69,7 +73,7 @@ export async function POST(req) {
     "Rules: never diagnose, never prescribe, never give a personal dose. If it is not a medicine, set isMedicine=false, readable=false, name empty, and still describe what the image actually shows in description. If it looks like a medicine but the label is blurry/unreadable, set isMedicine=true, readable=false, name empty. Do not invent a name or facts you cannot see.",
   ].join(" ");
 
-  try {
+  const recognise = async () => {
     const res = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
       {
@@ -84,11 +88,23 @@ export async function POST(req) {
     if (!res.ok) {
       const detail = await res.text().catch(() => "");
       console.error("medicine-scan Gemini error", res.status, detail.slice(0, 300));
-      return Response.json({ configured: true, error: "identification service unavailable", status: res.status }, { status: 502 });
+      const err = new Error("identification service unavailable"); err.status = res.status; throw err;
     }
     const data = await res.json();
     const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
-    const parsed = JSON.parse(text.replace(/^```json\s*|\s*```$/g, ""));
+    return JSON.parse(text.replace(/^```json\s*|\s*```$/g, ""));
+  };
+  try {
+    let parsed = await recognise();
+    // Borderline photo: one confirmation look before saying "not a
+    // medicine" / unreadable, so the same image gives the same answer.
+    if (parsed.isMedicine === false || !parsed.readable || !parsed.name) {
+      try {
+        const again = await recognise();
+        if (again.isMedicine !== false && again.readable && again.name) parsed = again;
+        else if (parsed.isMedicine === false && again.isMedicine !== false) parsed = again;
+      } catch { /* keep first result */ }
+    }
     const disclaimer = "This is general information only, not medical advice and not a prescription or personal dose. Confirm with Dr. Murtaza, your doctor, or a pharmacist before taking any medicine.";
 
     if (parsed.isMedicine === false) {
@@ -143,6 +159,7 @@ export async function POST(req) {
     return Response.json({ configured: true, result });
   } catch (e) {
     console.error("medicine-scan failed", e && e.message);
+    if (e && e.status) return Response.json({ configured: true, error: "identification service unavailable", status: e.status }, { status: 502 });
     return Response.json({ configured: true, error: "identification failed" }, { status: 502 });
   }
 }
