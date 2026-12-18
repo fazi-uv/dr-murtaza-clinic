@@ -38,6 +38,7 @@ const TEMPLATES = {
 // so the voice never stops after the intro.
 function resultSections(r) {
   if (!r) return [];
+  if (r.message && !r.name) return [r.message];
   return [
     r.name ? `This is ${r.name}.` : "This is the medicine you scanned.",
     `Benefits and uses: ${r.benefits || r.generalUse || "The benefits are not clear from this label. Ask your doctor or pharmacist what this medicine is for."}`,
@@ -49,6 +50,17 @@ function resultSections(r) {
 }
 function resultVoice(r) { return resultSections(r).join(" "); }
 
+
+
+// UI text in the five listening languages, so choosing a language
+// actually switches the scanner screen, not only the voice.
+const UI = {
+  en: { intro: "Tap Scan Medicine, take a clear photo of the medicine label, and hear its benefits and uses, when and how it is generally used, possible side effects, and warnings.", listen: "🔊 Listen in which language?", scan: "📷 Scan Medicine", phoneCam: "{ui.phoneCam}", upload: "{ui.upload}", takePhoto: "Take Photo", cancel: "Cancel", typeName: "{ui.typeName}", whatFor: "{ui.whatFor}", reading: "Reading the medicine label…", notMedicine: "This is not a medicine. This is a random image. Please use a medicine image.", unclear: "The image is not clear enough to read. Please take a closer, brighter photo of the medicine label.", generic: "Generic / ingredient:", about: "About this image:", labelText: "Text read from the image:", benefits: "Benefits / uses:", how: "When / how generally used:", side: "Possible side effects:", warnings: "Warnings:", disclaimer: "Disclaimer:", clear: "{ui.clear}" },
+  ur: { intro: "Scan Medicine دبائیں، دوا کے لیبل کی واضح تصویر لیں، اور اس کے فوائد، استعمال، ممکنہ مضر اثرات اور احتیاط سنیں۔", listen: "🔊 کس زبان میں سنیں؟", scan: "📷 دوا اسکین کریں", phoneCam: "📸 فون کیمرہ استعمال کریں", upload: "تصویر اپ لوڈ کریں", takePhoto: "تصویر لیں", cancel: "منسوخ کریں", typeName: "یا دوا کا نام لکھیں:", whatFor: "یہ کس کام آتی ہے؟ 🔊", reading: "دوا کا لیبل پڑھا جا رہا ہے…", notMedicine: "یہ دوا نہیں ہے۔ یہ ایک عام تصویر ہے۔ براہ کرم دوا کی تصویر استعمال کریں۔", unclear: "تصویر اتنی واضح نہیں ہے کہ پڑھی جا سکے۔ براہ کرم دوا کے لیبل کی قریب سے روشن تصویر لیں۔", generic: "اجزاء:", about: "اس تصویر کے بارے میں:", labelText: "تصویر سے پڑھا گیا متن:", benefits: "فوائد اور استعمال:", how: "عام طور پر کب اور کیسے استعمال ہوتی ہے:", side: "ممکنہ مضر اثرات:", warnings: "احتیاط:", disclaimer: "نوٹ:", clear: "✕ صاف کریں — دوسری دوا تلاش کریں" },
+  hi: { intro: "Scan Medicine दबाएं, दवा के लेबल की साफ़ तस्वीर लें, और उसके फायदे, उपयोग, संभव दुष्प्रभाव और चेतावनी सुनें।", listen: "🔊 किस भाषा में सुनें?", scan: "📷 दवा स्कैन करें", phoneCam: "📸 फ़ोन कैमरा इस्तेमाल करें", upload: "तस्वीर अपलोड करें", takePhoto: "तस्वीर लें", cancel: "रद्द करें", typeName: "या दवा का नाम लिखें:", whatFor: "यह किस काम आती है? 🔊", reading: "दवा का लेबल पढ़ा जा रहा है…", notMedicine: "यह दवा नहीं है। यह एक सामान्य तस्वीर है। कृपया दवा की तस्वीर इस्तेमाल करें।", unclear: "तस्वीर इतनी साफ़ नहीं है कि पढ़ी जा सके। कृपया दवा के लेबल की पास से साफ़ तस्वीर लें।", generic: "घटक:", about: "इस तस्वीर के बारे में:", labelText: "तस्वीर से पढ़ा गया पाठ:", benefits: "फायदे और उपयोग:", how: "आम तौर पर कब और कैसे इस्तेमाल होती है:", side: "संभव दुष्प्रभाव:", warnings: "चेतावनी:", disclaimer: "नोट:", clear: "✕ साफ़ करें — दूसरी दवा खोजें" },
+  pa: { intro: "Scan Medicine ਦਬਾਓ, ਦਵਾਈ ਦੇ ਲੇਬਲ ਦੀ ਸਾਫ਼ ਤਸਵੀਰ ਲਓ, ਅਤੇ ਇਸ ਦੇ ਫਾਇਦੇ, ਵਰਤੋਂ, ਸੰਭਾਵੀ ਮਾੜੇ ਪ੍ਰਭਾਵ ਅਤੇ ਚੇਤਾਵਨੀ ਸੁਣੋ।", listen: "🔊 ਕਿਸ ਭਾਸ਼ਾ ਵਿੱਚ ਸੁਣੋ?", scan: "📷 ਦਵਾਈ ਸਕੈਨ ਕਰੋ", phoneCam: "📸 ਫ਼ੋਨ ਕੈਮਰਾ ਵਰਤੋ", upload: "ਤਸਵੀਰ ਅਪਲੋਡ ਕਰੋ", takePhoto: "ਤਸਵੀਰ ਲਓ", cancel: "ਰੱਦ ਕਰੋ", typeName: "ਜਾਂ ਦਵਾਈ ਦਾ ਨਾਮ ਲਿਖੋ:", whatFor: "ਇਹ ਕਿਸ ਕੰਮ ਆਉਂਦੀ ਹੈ? 🔊", reading: "ਦਵਾਈ ਦਾ ਲੇਬਲ ਪੜ੍ਹਿਆ ਜਾ ਰਿਹਾ ਹੈ…", notMedicine: "ਇਹ ਦਵਾਈ ਨਹੀਂ ਹੈ। ਇਹ ਇੱਕ ਆਮ ਤਸਵੀਰ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਦਵਾਈ ਦੀ ਤਸਵੀਰ ਵਰਤੋ।", unclear: "ਤਸਵੀਰ ਇੰਨੀ ਸਾਫ਼ ਨਹੀਂ ਹੈ ਕਿ ਪੜ੍ਹੀ ਜਾ ਸਕੇ। ਕਿਰਪਾ ਕਰਕੇ ਦਵਾਈ ਦੇ ਲੇਬਲ ਦੀ ਨੇੜੇ ਤੋਂ ਸਾਫ਼ ਤਸਵੀਰ ਲਓ।", generic: "ਘਟਕ:", about: "ਇਸ ਤਸਵੀਰ ਬਾਰੇ:", labelText: "ਤਸਵੀਰ ਤੋਂ ਪੜ੍ਹਿਆ ਪਾਠ:", benefits: "ਫਾਇਦੇ ਅਤੇ ਵਰਤੋਂ:", how: "ਆਮ ਤੌਰ 'ਤੇ ਕਦੋਂ ਅਤੇ ਕਿਵੇਂ ਵਰਤੀ ਜਾਂਦੀ ਹੈ:", side: "ਸੰਭਾਵੀ ਮਾੜੇ ਪ੍ਰਭਾਵ:", warnings: "ਚੇਤਾਵਨੀ:", disclaimer: "ਨੋਟ:", clear: "✕ ਸਾਫ਼ ਕਰੋ — ਹੋਰ ਦਵਾਈ ਖੋਜੋ" },
+  zh: { intro: "点按“扫描药品”，拍一张清晰的药品标签照片，即可听到它的功效、用途、可能的副作用和警告。", listen: "🔊 用哪种语言收听？", scan: "📷 扫描药品", phoneCam: "📸 使用手机相机", upload: "上传照片", takePhoto: "拍照", cancel: "取消", typeName: "或输入药品名称：", whatFor: "它有什么用途？ 🔊", reading: "正在读取药品标签…", notMedicine: "这不是药品。这是一张普通图片。请使用药品图片。", unclear: "图片不够清晰，无法辨认。请近距离拍一张更明亮的药品标签照片。", generic: "成分：", about: "关于这张图片：", labelText: "从图片中读到的文字：", benefits: "功效和用途：", how: "一般何时以及如何使用：", side: "可能的副作用：", warnings: "警告：", disclaimer: "声明：", clear: "✕ 清除 — 搜索其他药品" },
+};
 
 const MALE_NAMES = /(male|david|daniel|george|james|ryan|christopher|eric|guy|alex|fred|thomas|arthur|brian|matthew|justin|joey|kevin|aaron|nathan|oliver|liam|noah|william|henry|charles|michael|john|paul|mark|steven|andrew|joshua|adam|sam|ben|tom|jack|harry|leo|oscar|alfie|charlie)/i;
 const FEMALE_NAMES = /(female|zira|samantha|karen|moira|fiona|veena|serena|allison|ava|susan|catherine|joanna|salli|kendra|kimberly|amy|emma|aria|jenny|michelle|ana|hazel|heather|lucy|kate|emily|olivia|sophie|isabella|mia|evelyn|abigail|ella|grace|chloe|victoria|riley|lily|aubrey|zoey|penelope|hannah|nora|camila)/i;
@@ -87,7 +99,7 @@ function unlockSpeech() {
     }
   } catch { /* ignore */ }
 }
-function loadVoices(timeoutMs = 700) {
+function loadVoices(timeoutMs = 300) {
   return new Promise((resolve) => {
     if (!("speechSynthesis" in window)) return resolve();
     if ((window.speechSynthesis.getVoices() || []).length) return resolve();
@@ -132,7 +144,7 @@ async function speak(text, langCode, onStatus) {
     const u = new SpeechSynthesisUtterance(chunks[i]);
     u.lang = (voice && voice.lang) || langCode || "en-US";
     if (voice) u.voice = voice;
-    u.rate = 0.82; u.pitch = 0.9; u.volume = 0.95;
+    u.rate = 0.95; u.pitch = 1; u.volume = 0.95;
     u.onstart = () => { started = true; clearTimeout(watchdog); onStatus && onStatus(true); };
     u.onend = () => speakChunk(i + 1);
     u.onerror = (e) => {
@@ -227,16 +239,15 @@ async function voiceTextInLanguage(result, lang) {
   // that section rather than dropping it or stopping early.
   const t = TEMPLATES[lang.short] || TEMPLATES.en;
   const headings = [null, t.benefits, t.how, t.side, t.warnings, null];
-  const out = [];
-  for (let i = 0; i < sections.length; i++) {
+  const out = await Promise.all(sections.map(async (section, i) => {
     try {
-      out.push(await browserTranslate(sections[i], lang.short));
+      return await browserTranslate(section, lang.short);
     } catch {
-      out.push(i === 0 && result.name ? t.intro(result.name)
+      return i === 0 && result.name ? t.intro(result.name)
         : i === sections.length - 1 ? t.disclaimer
-        : `${headings[i] || ""} ${sections[i].replace(/^[^:]+:\s*/, "")}`.trim());
+        : `${headings[i] || ""} ${section.replace(/^[^:]+:\s*/, "")}`.trim();
     }
-  }
+  }));
   return out.filter(Boolean).join(" ");
 }
 
@@ -306,8 +317,8 @@ function extractMedicineName(text) {
       }
     }
   }
-  const first = lines.map(cleanLine).find((l) => /[A-Za-z]{3,}/.test(l)) || "";
-  return first.slice(0, 60);
+  // No known medicine name read: do not guess from a random line of text.
+  return "";
 }
 
 export default function MedicineScanner() {
@@ -329,6 +340,7 @@ export default function MedicineScanner() {
   const playToken = useRef(0);
   const [playing, setPlaying] = useState(false);
   const lang = LANGUAGES.find((l) => l.code === langCode) || LANGUAGES[0];
+  const ui = UI[lang.short] || UI.en;
 
   useEffect(() => {
     try {
@@ -360,7 +372,7 @@ export default function MedicineScanner() {
         if (token !== playToken.current) return; // stopped / superseded
         if (i >= chunks.length) { setPlaying(false); audioRef.current = null; return; }
         const a = new Audio("/api/medicine-tts?lang=" + encodeURIComponent(short) + "&text=" + encodeURIComponent(chunks[i]));
-        a.playbackRate = 0.9; // soft, slightly slow
+        a.playbackRate = 1;
         audioRef.current = a;
         a.onplaying = () => { setPlaying(true); done(true);
           if (i + 1 < chunks.length) { const n = new Audio("/api/medicine-tts?lang=" + encodeURIComponent(short) + "&text=" + encodeURIComponent(chunks[i + 1])); n.preload = "auto"; n.load(); }
@@ -543,17 +555,20 @@ export default function MedicineScanner() {
 
   async function analyse(dataUrl, blob) {
     setPhoto(dataUrl); setResult(null); setOcrText(""); setError("");
-    setBusy("Reading the medicine label…");
+    setBusy(ui.reading);
     try {
       const res = await fetch("/api/medicine-scan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ imageBase64: dataUrl.split(",")[1], mimeType: "image/jpeg" }),
+        body: JSON.stringify({ imageBase64: dataUrl.split(",")[1], mimeType: "image/jpeg", language: lang.short }),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && data.configured && data.result && data.result.name && data.result.name !== "Label not clear") {
+      if (res.ok && data.configured && data.result) {
+        // Complete image recognition: random image -> immediate
+        // not-a-medicine message; blurry medicine -> clearer-photo
+        // message; readable medicine -> full information.
         setResult(data.result);
-        setName(data.result.name);
+        if (data.result.name) setName(data.result.name);
         prepareVoice(data.result);
         return;
       }
@@ -563,7 +578,14 @@ export default function MedicineScanner() {
       setOcrText(text);
       const found = extractMedicineName(text);
       setName(found);
-      if (!text) { setError("No text could be read from that photo. Take a closer, brighter photo of the label, or type the medicine name below."); return; }
+      if (!found) {
+        // OCR found no known medicine name: this is not a readable
+        // medicine image — say so immediately, in the chosen language.
+        const msg = text ? ui.notMedicine : ui.unclear;
+        const r = { isMedicine: false, name: "", message: msg, voiceText: msg, disclaimer: TEMPLATES[lang.short].disclaimer };
+        setResult(r); prepareVoice(r);
+        return;
+      }
       if (found) {
         // Recognised (e.g. Brufen Pediatric Syrup): explain it straight away.
         setBusy("Found " + found + " — looking up general information…");
@@ -603,12 +625,12 @@ export default function MedicineScanner() {
   return (
     <section style={box} aria-label="AI Medicine Scanner">
       <p style={{ marginTop: 0, fontSize: 17, lineHeight: 1.55 }}>
-        Tap <b>Scan Medicine</b>, take a clear photo of the medicine label, and hear its benefits and uses, when and how it is generally used, possible side effects, and warnings.
+        {ui.intro}
       </p>
 
       <div style={{ ...glassSoft, borderRadius: 20, padding: 14, margin: "0 0 14px" }}>
         <label htmlFor="listen-lang" style={{ fontWeight: 800, display: "block", marginBottom: 8 }}>
-          🔊 Listen in which language? / کس زبان میں سنیں؟
+          {ui.listen}
         </label>
         <select
           id="listen-lang"
@@ -625,24 +647,24 @@ export default function MedicineScanner() {
 
       <input ref={captureRef} type="file" accept="image/*" capture="environment" hidden onChange={onFile} />
       <input ref={fileRef} type="file" accept="image/*" hidden onChange={onFile} />
-      {!cameraOn && <button type="button" style={primary} onClick={startCamera}>📷 Scan Medicine</button>}
+      {!cameraOn && <button type="button" style={primary} onClick={startCamera}>{ui.scan}</button>}
       {cameraOn && (
         <div>
           <video ref={videoRef} playsInline muted style={{ width: "100%", borderRadius: 20, background: "rgba(0,0,0,.55)", border: "1px solid var(--stroke)", boxShadow: "0 18px 40px rgba(0,0,0,.35)" }} />
           {voiceNotice && <p role="status" style={{ fontWeight: 700, color: "#fde68a" }}>{voiceNotice}</p>}
           <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
-            <button type="button" style={primary} onClick={capture}>Take Photo</button>
-            <button type="button" style={secondary} onClick={stopCamera}>Cancel</button>
+            <button type="button" style={primary} onClick={capture}>{ui.takePhoto}</button>
+            <button type="button" style={secondary} onClick={stopCamera}>{ui.cancel}</button>
           </div>
         </div>
       )}
       {!cameraOn && (
         <div style={{ display: "grid", gap: 10, marginTop: 10 }}>
           <button type="button" style={secondary} onClick={() => captureRef.current && captureRef.current.click()}>
-            📸 Use Phone Camera
+            {ui.phoneCam}
           </button>
           <button type="button" style={secondary} onClick={() => fileRef.current && fileRef.current.click()}>
-            Upload a Photo Instead
+            {ui.upload}
           </button>
         </div>
       )}
@@ -669,23 +691,23 @@ export default function MedicineScanner() {
           <label htmlFor="med-name" style={{ fontWeight: 800 }}>Name read from the label — check / correct it:</label>
           <input id="med-name" value={name} onChange={(e) => setName(e.target.value)}
             style={input} />
-          <button type="button" style={primary} onClick={lookup} disabled={!!busy}>What Is It For? 🔊</button>
+          <button type="button" style={primary} onClick={lookup} disabled={!!busy}>{ui.whatFor}</button>
           <details style={{ marginTop: 10 }}><summary>Text read from photo (OCR)</summary><pre style={{ whiteSpace: "pre-wrap" }}>{ocrText}</pre></details>
         </div>
       )}
       {!ocrText && (
         <div style={{ marginTop: 14 }}>
-          <label htmlFor="med-name2" style={{ fontWeight: 800 }}>Or type the medicine name:</label>
+          <label htmlFor="med-name2" style={{ fontWeight: 800 }}>{ui.typeName}</label>
           <input id="med-name2" value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. paracetamol — type a new medicine to search again"
             style={input} onKeyDown={(e) => { if (e.key === "Enter") lookup(); }} />
-          <button type="button" style={secondary} onClick={lookup} disabled={!!busy || !name.trim()}>What Is It For? 🔊</button>
+          <button type="button" style={secondary} onClick={lookup} disabled={!!busy || !name.trim()}>{ui.whatFor}</button>
         </div>
       )}
 
       {result && (
         <article style={{ ...glassSoft, marginTop: 18, borderRadius: 22, padding: 18 }} aria-live="polite">
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
-            <h2 style={{ margin: "0 0 6px" }}>{result.name || "Medicine"}</h2>
+            <h2 style={{ margin: "0 0 6px" }}>{result.name || result.message || "Medicine"}</h2>
             <button type="button" aria-label="Clear result and search another medicine" title="Clear / search again" onClick={clearAll}
               style={{ flexShrink: 0, width: 38, height: 38, borderRadius: "50%", border: "1px solid rgba(255,255,255,.55)", background: "rgba(10,25,47,.72)", color: "#fff", fontSize: 19, fontWeight: 800, lineHeight: 1, cursor: "pointer" }}>✕</button>
           </div>
@@ -694,15 +716,17 @@ export default function MedicineScanner() {
             {playing ? "⏸ Playing…" : "▶ Play"}
           </button>
           {voiceNotice && <p role="status" style={{ fontWeight: 800, color: "#fde68a", margin: "0 0 10px" }}>{voiceNotice}</p>}
-          {result.generic && <p style={{ margin: "0 0 8px" }}><b>Generic / ingredient:</b> {result.generic}</p>}
-          {(result.benefits || result.generalUse) && <p style={{ lineHeight: 1.6 }}><b>Benefits / uses:</b> {result.benefits || result.generalUse}</p>}
-          {result.howUsed && <p style={{ lineHeight: 1.6 }}><b>When / how generally used:</b> {result.howUsed}</p>}
-          {result.sideEffects && <p style={{ lineHeight: 1.6 }}><b>Possible side effects:</b> {result.sideEffects}</p>}
-          {result.warnings && <p style={{ lineHeight: 1.6 }}><b>Warnings:</b> {result.warnings}</p>}
-          {result.disclaimer && <p style={{ lineHeight: 1.6, fontSize: 14 }}><b>Disclaimer:</b> {result.disclaimer}</p>}
+          {result.generic && <p style={{ margin: "0 0 8px" }}><b>{ui.generic}</b> {result.generic}</p>}
+          {result.description && <p style={{ lineHeight: 1.6 }}><b>{ui.about}</b> {result.description}</p>}
+          {result.labelText && <p style={{ lineHeight: 1.6 }}><b>{ui.labelText}</b> {result.labelText}</p>}
+          {(result.benefits || result.generalUse) && <p style={{ lineHeight: 1.6 }}><b>{ui.benefits}</b> {result.benefits || result.generalUse}</p>}
+          {result.howUsed && <p style={{ lineHeight: 1.6 }}><b>{ui.how}</b> {result.howUsed}</p>}
+          {result.sideEffects && <p style={{ lineHeight: 1.6 }}><b>{ui.side}</b> {result.sideEffects}</p>}
+          {result.warnings && <p style={{ lineHeight: 1.6 }}><b>{ui.warnings}</b> {result.warnings}</p>}
+          {result.disclaimer && <p style={{ lineHeight: 1.6, fontSize: 14 }}><b>{ui.disclaimer}</b> {result.disclaimer}</p>}
           {result.source && <p style={{ fontSize: 13, opacity: 0.75 }}>Source: {result.source}</p>}
           <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
-            <button type="button" style={secondary} onClick={clearAll}>✕ Clear — Search Another Medicine</button>
+            <button type="button" style={secondary} onClick={clearAll}>{ui.clear}</button>
           </div>
         </article>
       )}

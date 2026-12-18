@@ -33,16 +33,16 @@ const remedies = [
 // fetched 15 Dec 2026): intro video first, then latest channel videos.
 // Real titles/thumbnails/links — nothing invented.
 const videos = [
-  { title: "Is Homeopathy Safe or Dangerous? Truth for Canadians!", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=GTp2STmKXDA", img: "https://i.ytimg.com/vi/GTp2STmKXDA/hqdefault.jpg" },
-  { title: "November 21, 2026", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=2q0TPR-6Zms", img: "https://i.ytimg.com/vi/2q0TPR-6Zms/hqdefault.jpg" },
-  { title: "What is Relation between Arthritis and Honey Bee? Listen unique treatment by Dr. Murtaza", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=YO_MNOWxBw0", img: "https://i.ytimg.com/vi/YO_MNOWxBw0/hqdefault.jpg" },
-  { title: "A Thing of Beauty is a joy forever. Dr. Murtaza gave simple tips for beautiful face.", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=mm9gXSiHY8I", img: "https://i.ytimg.com/vi/mm9gXSiHY8I/hqdefault.jpg" },
-  { title: "Dr. Murtaza on Digestion Issues.", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=dYMwHlY4mtE", img: "https://i.ytimg.com/vi/dYMwHlY4mtE/hqdefault.jpg" },
-  { title: "March 31, 2026", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=fw1EgP9BK78", img: "https://i.ytimg.com/vi/fw1EgP9BK78/hqdefault.jpg" },
-  { title: "Watch Dr. Murtaza Canada", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=LY13qNhmcPw", img: "https://i.ytimg.com/vi/LY13qNhmcPw/hqdefault.jpg" },
-  { title: "January 25, 2026", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=ZiZClh1HeCA", img: "https://i.ytimg.com/vi/ZiZClh1HeCA/hqdefault.jpg" },
-  { title: "Vericose Veins, watch Dr. Murtaza Canada.", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=w_JKuUotNMs", img: "https://i.ytimg.com/vi/w_JKuUotNMs/hqdefault.jpg" },
-  { title: "Simple Tips to Stay Fit – Easy Diet Plan for Everyday Life | Stay Healthy Daily", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=FRpxP63oOOk", img: "https://i.ytimg.com/vi/FRpxP63oOOk/hqdefault.jpg" },
+  { title: "Is Homeopathy Safe or Dangerous? Truth for Canadians!", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=GTp2STmKXDA", img: "https://i.ytimg.com/vi/GTp2STmKXDA/mqdefault.jpg" },
+  { title: "November 21, 2026", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=2q0TPR-6Zms", img: "https://i.ytimg.com/vi/2q0TPR-6Zms/mqdefault.jpg" },
+  { title: "What is Relation between Arthritis and Honey Bee? Listen unique treatment by Dr. Murtaza", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=YO_MNOWxBw0", img: "https://i.ytimg.com/vi/YO_MNOWxBw0/mqdefault.jpg" },
+  { title: "A Thing of Beauty is a joy forever. Dr. Murtaza gave simple tips for beautiful face.", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=mm9gXSiHY8I", img: "https://i.ytimg.com/vi/mm9gXSiHY8I/mqdefault.jpg" },
+  { title: "Dr. Murtaza on Digestion Issues.", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=dYMwHlY4mtE", img: "https://i.ytimg.com/vi/dYMwHlY4mtE/mqdefault.jpg" },
+  { title: "March 31, 2026", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=fw1EgP9BK78", img: "https://i.ytimg.com/vi/fw1EgP9BK78/mqdefault.jpg" },
+  { title: "Watch Dr. Murtaza Canada", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=LY13qNhmcPw", img: "https://i.ytimg.com/vi/LY13qNhmcPw/mqdefault.jpg" },
+  { title: "January 25, 2026", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=ZiZClh1HeCA", img: "https://i.ytimg.com/vi/ZiZClh1HeCA/mqdefault.jpg" },
+  { title: "Vericose Veins, watch Dr. Murtaza Canada.", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=w_JKuUotNMs", img: "https://i.ytimg.com/vi/w_JKuUotNMs/mqdefault.jpg" },
+  { title: "Simple Tips to Stay Fit – Easy Diet Plan for Everyday Life | Stay Healthy Daily", caption: "Dr Murtaza Clinic Canada — tap to watch on YouTube.", href: "https://www.youtube.com/watch?v=FRpxP63oOOk", img: "https://i.ytimg.com/vi/FRpxP63oOOk/mqdefault.jpg" },
 ];
 
 function useReveal() {
@@ -83,7 +83,7 @@ function Slider({ items, interval, render, label }) {
         else if (dx >= 40) setI((v) => (v - 1 + items.length) % items.length);
       }}>
       <div className="sliderTrack" style={{ transform: `translateX(-${i * 100}%)` }}>
-        {items.map((item, idx) => <div className="slide" key={idx}>{render(item)}</div>)}
+        {items.map((item, idx) => { const dist = Math.min(Math.abs(idx - i), items.length - Math.abs(idx - i)); return <div className="slide" key={idx}>{render(item, idx, dist <= 1)}</div>; })}
       </div>
       <div className="dots">
         <button type="button" className="slideArrow" aria-label="Previous slide"
@@ -123,16 +123,15 @@ function LazyPhotoSlider({ load, interval, label, alt }) {
     const el = ref.current; if (!el) return;
     let done = false;
     const go = () => { if (!done) { done = true; load().then(setItems).catch(() => {}); } };
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { go(); io.disconnect(); } }, { rootMargin: "700px 0px" });
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { go(); io.disconnect(); } }, { rootMargin: "500px 0px" });
     io.observe(el);
-    const idle = window.requestIdleCallback ? window.requestIdleCallback(go, { timeout: 4000 }) : setTimeout(go, 2500);
-    return () => { io.disconnect(); if (window.cancelIdleCallback) window.cancelIdleCallback(idle); else clearTimeout(idle); };
+    return () => io.disconnect();
   }, [load]);
   return (
     <div ref={ref}>
       {items.length ? (
         <Slider items={items} interval={interval} label={label}
-          render={(src) => (<figure className="galleryCard"><img src={src} alt={alt} loading="lazy" decoding="async" /></figure>)} />
+          render={(src, idx, near) => (<figure className="galleryCard">{near ? <img src={src} alt={alt} loading="lazy" decoding="async" /> : null}</figure>)} />
       ) : (
         <div className="slider" aria-label={label}><figure className="galleryCard" aria-hidden="true" /></div>
       )}
@@ -148,15 +147,14 @@ function NatureHelpersSlider() {
     const el = ref.current; if (!el) return;
     let done = false;
     const go = () => { if (!done) { done = true; import("../lib/natureHelpersPhotos").then((m) => setItems([...remedies, ...m.natureHelpersPhotos.map((photo) => ({ photo }))])).catch(() => {}); } };
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { go(); io.disconnect(); } }, { rootMargin: "700px 0px" });
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { go(); io.disconnect(); } }, { rootMargin: "500px 0px" });
     io.observe(el);
-    const idle = window.requestIdleCallback ? window.requestIdleCallback(go, { timeout: 4000 }) : setTimeout(go, 2500);
-    return () => { io.disconnect(); if (window.cancelIdleCallback) window.cancelIdleCallback(idle); else clearTimeout(idle); };
+    return () => io.disconnect();
   }, []);
   return (
     <div ref={ref}>
-      <Slider label="Natural remedies benefits" interval={2000} items={items} render={(r) => r.photo ? (
-        <figure className="galleryCard"><img src={r.photo} alt="Dr Murtaza photo" loading="lazy" decoding="async" /></figure>
+      <Slider label="Natural remedies benefits" interval={2000} items={items} render={(r, idx, near) => r.photo ? (
+        <figure className="galleryCard">{near ? <img src={r.photo} alt="Dr Murtaza photo" loading="lazy" decoding="async" /> : null}</figure>
       ) : (
         <article className="remedyCard">
           <img src={r.img} alt={r.name} loading="lazy" />
@@ -216,7 +214,7 @@ export default function Home() {
               <circle cx="100" cy="100" r="62" fill="none" stroke="rgba(147,197,253,.45)" strokeDasharray="3 6" />
               <text><textPath href="#orbitCircle" textLength="458" lengthAdjust="spacingAndGlyphs">DR MURTAZA CLINIC CANADA • CARE HEAL INSPIRE •</textPath></text>
             </svg>
-            <img src="/dr-murtaza-portrait.jpg" alt="" />
+            <img src="/_next/image?url=%2Fdr-murtaza-portrait.jpg&w=256&q=70" alt="" width="256" height="256" />
           </div>
           <div className="ui2Name"><strong>Dr Murtaza</strong><small>CLINIC · CANADA</small></div>
           <h1 className="ui2Headline">Care that starts<br />with <em>Love.</em></h1>
@@ -246,11 +244,11 @@ export default function Home() {
 
         <div className="serviceSliderWrap ytSliderWrap" id="treatments">
           <span id="videos" aria-hidden="true" />
-          <Slider label="YouTube videos" interval={2000} items={videos} render={(v) => (
+          <Slider label="YouTube videos" interval={2000} items={videos} render={(v, idx, near) => (
             <a className="ytSlideCard" data-yt-slider="youtube-in-poster-spot" href={v.href} target="_blank" rel="noreferrer">
               <span className="ytSlideThumb">
-                <img src={v.img} alt={v.title} loading="eager" referrerPolicy="no-referrer"
-                onError={(e) => { const el = e.currentTarget; if (!el.dataset.fbk) { el.dataset.fbk = "1"; el.src = v.img.replace("hqdefault","mqdefault"); } }} />
+                <img src={near ? v.img : undefined} alt={v.title} loading={idx === 0 ? "eager" : "lazy"} decoding="async" referrerPolicy="no-referrer"
+                onError={(e) => { const el = e.currentTarget; if (!el.dataset.fbk) { el.dataset.fbk = "1"; el.src = v.img; } }} />
                 <span className="playBtn" aria-hidden="true">▶</span>
                 <span className="ytSlideLabel">YOUTUBE</span>
               </span>

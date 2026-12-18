@@ -14,7 +14,7 @@ const LANGUAGES = {
 };
 
 export async function POST(req) {
-  const key = process.env.GEMINI_API_KEY;
+  const key = process.env.GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY || process.env.GOOGLE_GENERATIVE_AI_API_KEY;
   if (!key) return Response.json({ configured: false });
 
   let body;
@@ -24,7 +24,7 @@ export async function POST(req) {
   if (!text || !language) return Response.json({ configured: true, error: "text and language required" }, { status: 400 });
   if (String(body.language).startsWith("en")) return Response.json({ configured: true, translated: text });
 
-  const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
   const prompt = [
     `Translate the following medicine general-information text into ${language}, for listening aloud.`,
     "Use simple, clear, spoken sentences. Keep the medicine/brand name unchanged.",

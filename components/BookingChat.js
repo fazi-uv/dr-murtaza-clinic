@@ -81,8 +81,8 @@ export default function BookingChat({ open, onClose }) {
     const text = step < questions.length ? questions[step].text : "Please choose one time below. Then press the button to confirm on WhatsApp.";
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "en-CA"; u.rate = 0.92;
-    u.onend = () => { if (mode === "voice" && step < questions.length) setTimeout(() => listenRef.current?.(), 350); };
+    u.lang = "en-CA"; u.rate = 1.0;
+    u.onend = () => { if (mode === "voice" && step < questions.length) setTimeout(() => listenRef.current?.(), 120); };
     window.speechSynthesis.speak(u);
     return () => window.speechSynthesis?.cancel();
   }, [open, step, done, voiceOn, mode]);
@@ -114,14 +114,8 @@ export default function BookingChat({ open, onClose }) {
     if (!SR) { setMicMsg("Voice is not available on this phone. Please type your answer below."); return; }
     window.speechSynthesis?.cancel(); // assistant voice must not block/confuse the mic
     setMicMsg("");
-    // Ask mic permission first (clear prompt); release stream, recognition opens its own.
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      stream.getTracks().forEach((t) => t.stop());
-    } catch {
-      setMicMsg("The microphone is off. Please allow the microphone for this website, then press the microphone again. Or type your answer below.");
-      return;
-    }
+    // No getUserMedia pre-check: it added seconds of delay before every
+    // answer. SpeechRecognition asks for mic permission itself.
     const rec = new SR();
     recRef.current = rec; heardRef.current = ""; sentRef.current = false;
     rec.lang = "en-CA"; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 1;
@@ -143,7 +137,7 @@ export default function BookingChat({ open, onClose }) {
       heardRef.current = (finalText + interim).trim();
       if (heardRef.current) { setInput(heardRef.current); setMicMsg("Listening… " + heardRef.current); }
       clearTimeout(silenceTimer);
-      if (heardRef.current) silenceTimer = setTimeout(() => { try { rec.stop(); } catch {} }, 1800); // bolna chhode/pause ho to auto-send
+      if (heardRef.current) silenceTimer = setTimeout(() => { try { rec.stop(); } catch {} }, 900); // bolna chhode/pause ho to auto-send
     };
     rec.onerror = (e) => {
       clearTimeout(silenceTimer); clearTimeout(noSpeechTimer); setListening(false);
