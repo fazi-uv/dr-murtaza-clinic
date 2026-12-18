@@ -1,4 +1,5 @@
 import { googleGroundedInfo } from "../../../lib/googleGrounding";
+import { HOMEOPATHIC_REMEDIES } from "../../../lib/homeopathicRemedies";
 
 export const runtime = "nodejs";
 
@@ -40,105 +41,13 @@ const ALIASES = {
 // Only exact, well-known remedies get cautious traditional-use wording;
 // anything else homeopathic/ambiguous returns an uncertain result that
 // asks for the full exact name / clear picture instead of guessing.
-const HOMEOPATHIC = {
-  "arnica montana": "Traditionally used in homeopathy for bruises, soreness and minor injury discomfort.",
-  "arnica": "Traditionally used in homeopathy for bruises, soreness and minor injury discomfort.",
-  "magnesia phosphorica": "Traditionally used in homeopathy for cramps and spasmodic, shooting pains.",
-  "mag phos": "Traditionally used in homeopathy for cramps and spasmodic, shooting pains.",
-  "nux vomica": "Traditionally used in homeopathy for digestive upset and irritability after overindulgence.",
-  "pulsatilla": "Traditionally used in homeopathy for colds with thick discharge and changeable symptoms.",
-  "bryonia": "Traditionally used in homeopathy for dry cough and pains that worsen with movement.",
-  "rhus toxicodendron": "Traditionally used in homeopathy for stiff, aching joints and skin eruptions.",
-  "rhus tox": "Traditionally used in homeopathy for stiff, aching joints and skin eruptions.",
-  "calcarea carbonica": "Traditionally used in homeopathy for slow development, sweating and chilliness in some constitutions.",
-  "belladonna": "Traditionally used in homeopathy for sudden high fever with redness and throbbing pain.",
-  "aconitum napellus": "Traditionally used in homeopathy for sudden onset of fever, fear and restlessness.",
-  "aconite": "Traditionally used in homeopathy for sudden onset of fever, fear and restlessness.",
-  "chamomilla": "Traditionally used in homeopathy for teething pain and irritability in children.",
-  "apis mellifica": "Traditionally used in homeopathy for swelling, stinging pain and allergic-type reactions.",
-  "ledum palustre": "Traditionally used in homeopathy for puncture wounds and insect bites.",
-  "hypericum": "Traditionally used in homeopathy for nerve-rich area injuries and shooting pains.",
-  "calendula": "Traditionally used in homeopathy for minor cuts, wounds and skin healing support.",
-  "gelsemium": "Traditionally used in homeopathy for flu-like weakness, drowsiness and anticipatory anxiety.",
-  "ignatia": "Traditionally used in homeopathy for emotional distress, grief, stress and sighing.",
-  "ignatia amara": "Traditionally used in homeopathy for emotional distress, grief, stress and sighing.",
-  "lycopodium": "Traditionally used in homeopathy for bloating and digestive weakness.",
-  "sulphur": "Traditionally used in homeopathy for itchy skin conditions and burning sensations.",
-  "silicea": "Traditionally used in homeopathy for slow-healing skin, brittle nails and splinters.",
-  "natrum muriaticum": "Traditionally used in homeopathy for headaches, cold sores and grief held inwardly.",
-  "phosphorus": "Traditionally used in homeopathy for bleeding tendency, cough and anxiety.",
-  "hepar sulphuris": "Traditionally used in homeopathy for painful, sensitive suppurating conditions.",
-  "mercurius solubilis": "Traditionally used in homeopathy for sore throat, mouth ulcers and excess salivation.",
-  "cantharis": "Traditionally used in homeopathy for burning urinary discomfort.",
-  "colocynthis": "Traditionally used in homeopathy for cramping abdominal pain relieved by pressure.",
-  "china officinalis": "Traditionally used in homeopathy for weakness after fluid loss and bloating.",
-  "ipecacuanha": "Traditionally used in homeopathy for persistent nausea and vomiting.",
-  "antimonium tartaricum": "Traditionally used in homeopathy for rattling cough with difficult expectoration.",
-  "drosera": "Traditionally used in homeopathy for spasmodic, barking cough.",
-  "spongia tosta": "Traditionally used in homeopathy for dry, croupy cough.",
-  "ferrum phosphoricum": "Traditionally used in homeopathy for early stages of fever and inflammation.",
-  "kali bichromicum": "Traditionally used in homeopathy for thick, stringy nasal discharge and sinus congestion.",
-  "allium cepa": "Traditionally used in homeopathy for watery cold with burning nasal discharge.",
-  "euphrasia": "Traditionally used in homeopathy for eye irritation with watery discharge.",
-  "ruta graveolens": "Traditionally used in homeopathy for tendon and ligament strain.",
-  "symphytum": "Traditionally used in homeopathy for bone injury recovery support.",
-  "staphysagria": "Traditionally used in homeopathy for suppressed anger and post-surgical pain.",
-  "sepia": "Traditionally used in homeopathy for hormonal and menstrual complaints with exhaustion.",
-  "lachesis": "Traditionally used in homeopathy for throat and hormonal complaints worse after sleep.",
-  "thu ja": "Traditionally used in homeopathy for warts and skin growths.",
-  "thuja occidentalis": "Traditionally used in homeopathy for warts and skin growths.",
-  "graphites": "Traditionally used in homeopathy for cracked, oozing skin eruptions.",
-  "petroleum": "Traditionally used in homeopathy for dry, cracked skin worse in winter.",
-  "dulcamara": "Traditionally used in homeopathy for complaints from damp, cold weather.",
-  "argentum nitricum": "Traditionally used in homeopathy for anticipatory anxiety and digestive upset.",
-  "carbo vegetabilis": "Traditionally used in homeopathy for bloating, gas and sluggish digestion.",
-  "veratrum album": "Traditionally used in homeopathy for severe diarrhoea and vomiting with cold sweat.",
-  "podophyllum": "Traditionally used in homeopathy for watery diarrhoea.",
-  "aloe socotrina": "Traditionally used in homeopathy for urgent diarrhoea and haemorrhoids.",
-  "hamamelis": "Traditionally used in homeopathy for varicose veins and bruising.",
-  "millefolium": "Traditionally used in homeopathy for bleeding from minor injuries.",
-  "eupatorium perfoliatum": "Traditionally used in homeopathy for flu with deep bone aches.",
-  "baptisia": "Traditionally used in homeopathy for severe flu-like prostration.",
-  "pyrogenium": "Traditionally used in homeopathy for septic fever states.",
-  "tarentula hispanica": "Traditionally used in homeopathy for restlessness and nervous excitement.",
-  "coffea cruda": "Traditionally used in homeopathy for sleeplessness from an overactive mind.",
-  "passiflora": "Traditionally used in homeopathy for restlessness and sleeplessness.",
-  "valeriana": "Traditionally used in homeopathy for nervous restlessness and insomnia.",
-  "zincum metallicum": "Traditionally used in homeopathy for restless legs and nervous exhaustion.",
-  "cuprum metallicum": "Traditionally used in homeopathy for severe cramps and spasms.",
-  "cicuta virosa": "Traditionally used in homeopathy for convulsive conditions.",
-  "stramonium": "Traditionally used in homeopathy for fear, agitation and night terrors.",
-  "hyoscyamus": "Traditionally used in homeopathy for agitation, jealousy and sleeplessness.",
-  "opium": "Traditionally used in homeopathy for drowsiness, constipation and shock after fright.",
-  "cannabis indica": "Traditionally used in homeopathy for altered perception and anxiety states.",
-  "agaricus muscarius": "Traditionally used in homeopathy for twitching and chilblain-type itching.",
-  "baryta carbonica": "Traditionally used in homeopathy for slow development and enlarged tonsils in children.",
-  "calcarea phosphorica": "Traditionally used in homeopathy for bone growth and delayed dentition.",
-  "calcarea fluorica": "Traditionally used in homeopathy for hard swellings and dental enamel weakness.",
-  "kali phosphoricum": "Traditionally used in homeopathy for nervous exhaustion and mental fatigue.",
-  "natrum phosphoricum": "Traditionally used in homeopathy for acidity and sour eructations.",
-  "natrum sulphuricum": "Traditionally used in homeopathy for complaints worse in damp weather and asthma.",
-  "magnesia carbonica": "Traditionally used in homeopathy for sour diarrhoea and digestive complaints in infants.",
-  "magnesia muriatica": "Traditionally used in homeopathy for liver and constipation complaints.",
-  "borax": "Traditionally used in homeopathy for mouth ulcers and fear of downward motion.",
-  "kreosotum": "Traditionally used in homeopathy for dental decay pain and offensive discharges.",
-  "nitricum acidum": "Traditionally used in homeopathy for splinter-like pains and fissures.",
-  "fluoricum acidum": "Traditionally used in homeopathy for varicose veins and bone complaints.",
-  "iodum": "Traditionally used in homeopathy for thyroid-type complaints with restlessness and hunger.",
-  "spigelia": "Traditionally used in homeopathy for neuralgic and eye pains.",
-  "verbascum": "Traditionally used in homeopathy for facial neuralgia and ear complaints.",
-  "plantago major": "Traditionally used in homeopathy for toothache and earache.",
-  "chelidonium": "Traditionally used in homeopathy for liver and gallbladder-type complaints.",
-  "carduus marianus": "Traditionally used in homeopathy for liver congestion and varicose veins.",
-  "berberis vulgaris": "Traditionally used in homeopathy for kidney and urinary tract complaints.",
-  "ocimum canum": "Traditionally used in homeopathy for kidney stone-type pains.",
-  "sarsaparilla": "Traditionally used in homeopathy for urinary pain at the end of urination.",
-  "apis": "Traditionally used in homeopathy for swelling, stinging pain and allergic-type reactions.",
-  "urtica urens": "Traditionally used in homeopathy for hives and minor burns.",
-  "radium bromatum": "Traditionally used in homeopathy for rheumatic pains and skin eruptions.",
-  "x ray": "Traditionally used in homeopathy for skin conditions after radiation exposure.",
-  "xray": "Traditionally used in homeopathy for skin conditions after radiation exposure.",
-};
+// 400+ curated remedies (lib/homeopathicRemedies.js): exact name or alias.
+const HOMEOPATHIC = {};
+for (const [name, use, aliases] of HOMEOPATHIC_REMEDIES) {
+  const text = `Traditionally used in homeopathy for ${use}.`;
+  const keys = [name.toLowerCase(), ...String(aliases || "").split(",").map((a) => a.trim().toLowerCase()).filter(Boolean)];
+  for (const k of keys) if (!HOMEOPATHIC[k]) HOMEOPATHIC[k] = text;
+}
 const HOMEOPATHIC_HINTS = ["homeopathic","homoeopathic","mother tincture","mother tinctures","biochemic","schuessler","tissue salt","dilution","globules","pellets"];
 // Single words that are ambiguous between systems — never guess from these.
 const AMBIGUOUS = new Set(["magnesia","calcarea","natrum","kali","ferrum","sulphur","phosphorus","china","apis","arnica","belladonna","aconite","opium","iodum","borax","silicea","graphites","sepia","lachesis","gelsemium","bryonia","pulsatilla","chamomilla","calendula","hypericum","ledum","cantharis","drosera","spongia","dulcamara","petroleum","hamamelis","millefolium","baptisia","coffea","passiflora","valeriana","chelidonium","sarsaparilla","verbascum","spigelia"]);
@@ -202,7 +111,8 @@ export async function GET(req) {
   if (!raw) return Response.json({ error: "name required" }, { status: 400 });
   const name = resolveName(raw);
   const disclaimer0 = "This is general information only, not medical advice and not a prescription or personal dose. Confirm with Dr. Murtaza, your doctor, or a pharmacist before taking any medicine.";
-  const norm = normName(raw);
+  const bcMatch = raw.toLowerCase().match(/\b(?:bc|bio[- ]?combination(?:\s*no\.?)?)\s*-?\s*(\d{1,2})\b/);
+  const norm = bcMatch ? `bc${bcMatch[1]}` : normName(raw);
   // D/X/C/CH/LM/M/Q potency in either order (D6, 6D, 6X, 30C, 1M, LM1, Q).
   // Vitamin D2/D3 excluded — that is allopathic, not a D-potency.
   const rawNoVitaminD = raw.replace(/\bvitamin\s*d\s*\d+\b/gi, "vitamin");
@@ -212,7 +122,7 @@ export async function GET(req) {
   const hasBareNumber = /\b\d+\b/.test(raw);
   const hinted = HOMEOPATHIC_HINTS.some((h) => raw.toLowerCase().includes(h));
   const homeoUse = HOMEOPATHIC[norm];
-  if (homeoUse && (norm.includes(" ") || hasPotency || hasBareNumber || hinted || !AMBIGUOUS.has(norm))) {
+  if (homeoUse) {
     const groundedHomeo = await googleGroundedInfo(norm === "ignatia" ? "Ignatia Amara" : raw, "homeopathic");
     const potency = potencyOf(rawNoVitaminD);
     const display = (norm === "ignatia" || norm === "ignatia amara")

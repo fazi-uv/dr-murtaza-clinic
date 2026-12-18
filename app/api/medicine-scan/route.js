@@ -1,4 +1,23 @@
 import { googleGroundedInfo } from "../../../lib/googleGrounding";
+import { HOMEOPATHIC_REMEDIES } from "../../../lib/homeopathicRemedies";
+
+// Curated remedy reference (400+): if the label name exactly matches a
+// known homeopathic remedy/alias, its cautious traditional-use wording
+// replaces model memory, so scan and typed search agree.
+const REMEDY_USE = {};
+for (const [name, use, aliases] of HOMEOPATHIC_REMEDIES) {
+  const keys = [name.toLowerCase(), ...String(aliases || "").split(",").map((a) => a.trim().toLowerCase()).filter(Boolean)];
+  for (const k of keys) if (!REMEDY_USE[k]) REMEDY_USE[k] = `Traditionally used in homeopathy for ${use}.`;
+}
+function curatedRemedyUse(rawName) {
+  const bc = String(rawName || "").toLowerCase().match(/\b(?:bc|bio[- ]?combination(?:\s*no\.?)?)\s*-?\s*(\d{1,2})\b/);
+  if (bc) return REMEDY_USE[`bc${bc[1]}`] || "";
+  const norm = String(rawName || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ")
+    .replace(/\b(mother tinctures?|homeopathic|homoeopathic|tablets?|globules|pellets|drops?|mt)\b/g, " ")
+    .replace(/\b(?:\d+\s*(?:d|x|c|ch|lm|m)|(?:d|x|c|ch|lm)\s*\d+|cm|lm|q)\b/g, " ")
+    .replace(/\b\d+\b/g, " ").replace(/\s+/g, " ").trim();
+  return REMEDY_USE[norm] || "";
+}
 
 export const runtime = "nodejs";
 
@@ -75,7 +94,7 @@ export async function POST(req) {
     "medicineType ('homeopathic', 'allopathic', 'herbal', 'other', or 'unknown' — decide from the label: potency like 30C/200C/6X, mother tincture, or words homeopathic/homoeopathic mean homeopathic),",
     "potency (homeopathic potency exactly as printed e.g. '30C', else empty string),",
     "confidence ('high', 'medium', or 'low': high only if the full exact name is clearly readable AND you are certain of its generally stated uses).",
-    "ACCURACY RULES, equally strict for homeopathic, allopathic, herbal and every medicine type: (1) Read the EXACT full name and potency printed on the label first, letter by letter; never complete a partial name from memory. (2) Never guess uses from a similar-sounding or partial name — similar names can be completely different medicines (for example a homeopathic remedy name must never be treated as a similarly named allopathic drug, or the reverse). (3) If any part of the name is unclear, cut off, or ambiguous, set readable=false, name empty, confidence='low' — asking for a clear picture is correct, guessing is wrong. (4) For homeopathic remedies, state uses ONLY cautiously as 'Traditionally used in homeopathy for ...' and only when certain of that exact remedy; never claim proven cure/effect. If not certain, benefits must say the use is not certain from this photo and to consult Dr. Murtaza. (5) For allopathic medicines, give only generally stated label uses for that exact product/ingredient. (6) Never diagnose, prescribe, give a personal dose, or claim cure. If it is not a medicine, set isMedicine=false, readable=false, name empty, and still describe what the image actually shows in description. If it looks like a medicine but the label is blurry/unreadable, set isMedicine=true, readable=false, name empty. Do not invent a name or facts you cannot see.",
+    "Homeopathic remedies you may see include (not limited to): Arnica Montana, Ignatia Amara, Nux Vomica, Pulsatilla, Bryonia, Rhus Toxicodendron, Calcarea Carbonica, Sulphur, Lycopodium, Sepia, Natrum Muriaticum, Kali Phosphoricum, Magnesia Phosphorica, Ferrum Phosphoricum, Syzygium Jambolanum, Uranium Nitricum, Cephalandra Indica, Gymnema Sylvestre, Abroma Augusta (diabetes-related), tissue salts and Bio-Combination BC1-BC28. Abbreviations like Rhus Tox, Nux Vom, Calc Carb, Nat Mur, Mag Phos are homeopathic. D6/6X/30C/200/Q/mother tincture potencies mean homeopathic.", "ACCURACY RULES, equally strict for homeopathic, allopathic, herbal and every medicine type: (1) Read the EXACT full name and potency printed on the label first, letter by letter; never complete a partial name from memory. (2) Never guess uses from a similar-sounding or partial name — similar names can be completely different medicines (for example a homeopathic remedy name must never be treated as a similarly named allopathic drug, or the reverse). (3) If any part of the name is unclear, cut off, or ambiguous, set readable=false, name empty, confidence='low' — asking for a clear picture is correct, guessing is wrong. (4) For homeopathic remedies, state uses ONLY cautiously as 'Traditionally used in homeopathy for ...' and only when certain of that exact remedy; never claim proven cure/effect. If not certain, benefits must say the use is not certain from this photo and to consult Dr. Murtaza. (5) For allopathic medicines, give only generally stated label uses for that exact product/ingredient. (6) Never diagnose, prescribe, give a personal dose, or claim cure. If it is not a medicine, set isMedicine=false, readable=false, name empty, and still describe what the image actually shows in description. If it looks like a medicine but the label is blurry/unreadable, set isMedicine=true, readable=false, name empty. Do not invent a name or facts you cannot see.",
   ].join(" ");
 
   const recognise = async (promptText = prompt) => {
@@ -195,6 +214,12 @@ export async function POST(req) {
       language: langShort,
       source: "AI image recognition of your photo (Gemini) — general information only",
     };
+    const curated = curatedRemedyUse(result.name);
+    if (curated) {
+      result.medicineType = "homeopathic";
+      result.benefits = curated; result.generalUse = curated;
+      result.source = "Label read from your photo, matched to traditional homeopathic reference — general information only";
+    }
     // Google-verify the EXACT label name (Faraz 19 Dec 2026): grounded
     // factual data replaces model memory when available; never a
     // combination product merely containing this ingredient.
