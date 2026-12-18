@@ -190,7 +190,7 @@ export default function Home() {
           <video
             id="heroIntroVideo"
             data-intro-clip="self-hosted-ends-at-dr-murtaza-name-continuous-loop-flow"
-            src="/api/intro?v=continuous-loop-3"
+            src="/api/intro?v=continuous-loop-4"
             poster={INTRO_POSTER}
             autoPlay
             muted
