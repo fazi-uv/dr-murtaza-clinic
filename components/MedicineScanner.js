@@ -350,6 +350,9 @@ export default function MedicineScanner() {
   const [voiceNotice, setVoiceNotice] = useState("");
   const spokenCache = useRef({ key: "", text: "" });
   const audioRef = useRef(null);
+  const audioCtxRef = useRef(null);
+  const audioUnlockedRef = useRef(false);
+  const welcomeInFlightRef = useRef(false);
   const sectionRef = useRef(null);
   const welcomeDoneRef = useRef(false);
   const playToken = useRef(0);
@@ -383,7 +386,45 @@ export default function MedicineScanner() {
     try { a.preservesPitch = true; } catch {}
     return a;
   }
+  // First-tap sound fix (Faraz 19 Dec 2026: sound did not open on first
+  // click, second tap worked). Mobile browsers only unlock audio inside a
+  // user gesture, so on the FIRST tap anywhere in the scanner we
+  // synchronously resume an AudioContext with a silent buffer and prime
+  // the persistent <audio> element with a silent clip. After that, Play /
+  // welcome play() calls — even async retries — are allowed immediately.
+  const SILENT_CLIP = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+  function unlockAudio() {
+    unlockSpeech();
+    if (audioUnlockedRef.current && audioCtxRef.current && audioCtxRef.current.state === "running") return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) {
+        if (!audioCtxRef.current) audioCtxRef.current = new AC();
+        const ctx = audioCtxRef.current;
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        const src = ctx.createBufferSource();
+        src.buffer = ctx.createBuffer(1, 1, 22050);
+        src.connect(ctx.destination);
+        src.start(0);
+      }
+    } catch {}
+    try {
+      const a = getAudio();
+      if (!audioUnlockedRef.current && !a.src) {
+        a.src = SILENT_CLIP;
+        const p = a.play();
+        if (p && p.then) p.then(() => {
+          audioUnlockedRef.current = true;
+          try {
+            a.pause(); a.currentTime = 0;
+            if (a.src === SILENT_CLIP || a.src.startsWith("data:audio")) { a.removeAttribute("src"); preloadedUrlRef.current = ""; }
+          } catch {}
+        }).catch(() => { try { if (a.src.startsWith("data:audio")) a.removeAttribute("src"); } catch {} });
+      }
+    } catch {}
+  }
   function stopVoice() {
+    welcomeInFlightRef.current = false;
     playToken.current += 1;
     queueRef.current.token = playToken.current;
     queueRef.current.pending = false; queueRef.current.waiting = false;
@@ -442,7 +483,9 @@ export default function MedicineScanner() {
     if (preloadedUrlRef.current !== url || !a.src) { a.src = url; preloadedUrlRef.current = url; }
     a.onplaying = () => {
       if (token !== playToken.current) return;
-      q.started = true; setPlaying(true); setVoiceNotice("");
+      q.started = true; audioUnlockedRef.current = true;
+      if (q.isWelcome) welcomeInFlightRef.current = false;
+      setPlaying(true); setVoiceNotice("");
       // Warm the next chunk while this one plays — no gap between sections.
       const next = q.chunks[q.idx + 1];
       if (next) { try { fetch(ttsUrl(q.short, next)).catch(() => {}); } catch {} }
@@ -450,7 +493,7 @@ export default function MedicineScanner() {
     a.onended = () => { if (token === playToken.current) { q.idx += 1; playNext(token); } };
     const fail = () => {
       if (token !== playToken.current) return;
-      if (q.isWelcome && !q.started) { setPlaying(false); setVoiceNotice(""); return; } // autoplay blocked: first-tap fallback plays it once
+      if (q.isWelcome && !q.started) { welcomeInFlightRef.current = false; setPlaying(false); setVoiceNotice(""); return; } // autoplay blocked: stays armed, next tap retries welcome once
       if (attempt < 1) { preloadedUrlRef.current = ""; setTimeout(() => playNext(token, attempt + 1), 250); return; }
       if (!q.started && q.idx === 0) {
         // Audio blocked/failed: soft speechSynthesis fallback, same tap.
@@ -471,6 +514,8 @@ export default function MedicineScanner() {
     } catch { fail(); }
   }
   function speakResult(r, chosenLang) {
+    unlockAudio(); // synchronous in the Play tap: first tap must speak
+    if (!welcomeDoneRef.current) markWelcomeDone(); // user chose result voice; don't replay welcome over it
     const useLang = chosenLang || lang;
     const english = resultVoice(r);
     const cached = useLang.short === "en" ? english : cachedText(r, useLang, english);
@@ -531,8 +576,9 @@ export default function MedicineScanner() {
     try { window.sessionStorage.setItem(WELCOME_KEY, "1"); } catch {}
   }
   function playWelcome() {
-    if (welcomeDoneRef.current) return;
+    if (welcomeDoneRef.current || welcomeInFlightRef.current) return;
     try { if (window.sessionStorage.getItem(WELCOME_KEY)) { welcomeDoneRef.current = true; return; } } catch {}
+    welcomeInFlightRef.current = true;
     playToken.current += 1;
     const token = playToken.current;
     const q = queueRef.current;
@@ -546,9 +592,9 @@ export default function MedicineScanner() {
     // blocked, the armed first-tap handler below will play it once.
     const check = setInterval(() => {
       if (q.started && token === playToken.current) { markWelcomeDone(); clearInterval(check); }
-      else if (token !== playToken.current) clearInterval(check);
+      else if (token !== playToken.current) { welcomeInFlightRef.current = false; clearInterval(check); }
     }, 200);
-    setTimeout(() => clearInterval(check), 8000);
+    setTimeout(() => { clearInterval(check); if (!q.started) welcomeInFlightRef.current = false; }, 8000);
   }
   useEffect(() => {
     let played = false;
@@ -561,17 +607,10 @@ export default function MedicineScanner() {
       if (preloadedUrlRef.current !== url) { a.src = url; preloadedUrlRef.current = url; a.load(); }
     } catch {}
     const t = setTimeout(() => playWelcome(), 600);
-    // Autoplay fallback: first interaction inside the scanner plays it once.
-    const el = sectionRef.current;
-    const onFirstTap = () => {
-      if (!welcomeDoneRef.current && !queueRef.current.started) playWelcome();
-      cleanup();
-    };
-    const cleanup = () => {
-      if (el) { el.removeEventListener("pointerdown", onFirstTap); el.removeEventListener("keydown", onFirstTap); }
-    };
-    if (el) { el.addEventListener("pointerdown", onFirstTap); el.addEventListener("keydown", onFirstTap); }
-    return () => { clearTimeout(t); cleanup(); };
+    // Autoplay fallback is the section onPointerDownCapture handler below:
+    // it unlocks audio in the tap and retries welcome until it actually
+    // starts (the old one-shot listener disarmed after a blocked tap).
+    return () => { clearTimeout(t); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -778,7 +817,14 @@ export default function MedicineScanner() {
   );
 
   return (
-    <section ref={sectionRef} style={box} aria-label="AI Medicine Scanner">
+    <section ref={sectionRef} style={box} aria-label="AI Medicine Scanner"
+      onPointerDownCapture={() => {
+        // First tap inside scanner: unlock audio synchronously in the
+        // gesture, and play the one-time welcome if autoplay was blocked.
+        unlockAudio();
+        if (!result && !welcomeDoneRef.current && !welcomeInFlightRef.current && !queueRef.current.started) playWelcome();
+      }}
+      onKeyDownCapture={() => unlockAudio()}>
       <p style={{ marginTop: 0, marginBottom: 16, fontSize: 18, lineHeight: 1.5, fontWeight: 600 }}>
         {ui.intro}
       </p>

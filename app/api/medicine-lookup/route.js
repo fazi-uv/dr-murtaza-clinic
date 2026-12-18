@@ -137,14 +137,31 @@ const HOMEOPATHIC = {
   "urtica urens": "Traditionally used in homeopathy for hives and minor burns.",
   "radium bromatum": "Traditionally used in homeopathy for rheumatic pains and skin eruptions.",
   "x ray": "Traditionally used in homeopathy for skin conditions after radiation exposure.",
+  "xray": "Traditionally used in homeopathy for skin conditions after radiation exposure.",
 };
 const HOMEOPATHIC_HINTS = ["homeopathic","homoeopathic","mother tincture","mother tinctures","biochemic","schuessler","tissue salt","dilution","globules","pellets"];
 // Single words that are ambiguous between systems — never guess from these.
 const AMBIGUOUS = new Set(["magnesia","calcarea","natrum","kali","ferrum","sulphur","phosphorus","china","apis","arnica","belladonna","aconite","opium","iodum","borax","silicea","graphites","sepia","lachesis","gelsemium","bryonia","pulsatilla","chamomilla","calendula","hypericum","ledum","cantharis","drosera","spongia","dulcamara","petroleum","hamamelis","millefolium","baptisia","coffea","passiflora","valeriana","chelidonium","sarsaparilla","verbascum","spigelia"]);
+// Homeopathic potency tokens in every common notation (Faraz 19 Dec 2026:
+// "Arnica D6" typed search failed while scanning worked). Strip them all
+// before remedy matching so any potency resolves to the remedy itself:
+// D6 / 6D / D 6, 6X / 3X, 30C / 30CH, 200, 1M / 10M / CM, LM1, Q,
+// mother tincture. Vitamin D2/D3 is allopathic, never a D-potency.
+const POTENCY_RE = /\b(?:\d+\s*(?:d|x|c|ch|lm|m)|(?:d|x|c|ch|lm)\s*\d+|cm|lm|q)\b/g;
 function normName(raw) {
   return raw.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim()
-    .replace(/\b(\d+)\s*(c|x|ch|lm|q)\b/g, "").replace(/\b(mother tincture|homeopathic|homoeopathic|tablets?|globules|pellets|drops?)\b/g, "")
+    .replace(/\bx ray\b/g, "xray")
+    .replace(/\bvitamin\s+d\d+\b/g, "vitamin")
+    .replace(/\b(mother tinctures?|homeopathic|homoeopathic|tablets?|globules|pellets|drops?|mt)\b/g, "")
+    .replace(POTENCY_RE, "")
+    .replace(/\b\d+\b/g, "")
+    .replace(/\b(d|x|c|ch|q)\b/g, "")
     .replace(/\s+/g, " ").trim();
+}
+function potencyOf(raw) {
+  const m = raw.match(/\b(?:\d+\s*(?:d|x|c|ch|lm|m)|(?:d|x|c|ch|lm)\s*\d+|cm|q)\b/i)
+    || raw.match(/\bmother tincture\b/i);
+  return m ? m[0].replace(/\s+/g, "").toUpperCase().replace("MOTHERTINCTURE", "Mother Tincture") : "";
 }
 
 // Did-you-mean choices (user confirms by tapping; never auto-searched).
@@ -186,13 +203,20 @@ export async function GET(req) {
   const name = resolveName(raw);
   const disclaimer0 = "This is general information only, not medical advice and not a prescription or personal dose. Confirm with Dr. Murtaza, your doctor, or a pharmacist before taking any medicine.";
   const norm = normName(raw);
-  const hasPotency = /\b\d+\s*(c|x|ch|lm)\b/i.test(raw) || /\bQ\b/.test(raw);
+  // D/X/C/CH/LM/M/Q potency in either order (D6, 6D, 6X, 30C, 1M, LM1, Q).
+  // Vitamin D2/D3 excluded — that is allopathic, not a D-potency.
+  const rawNoVitaminD = raw.replace(/\bvitamin\s*d\s*\d+\b/gi, "vitamin");
+  const hasPotency = /\b(?:\d+\s*(?:d|x|c|ch|lm|m)|(?:d|x|c|ch|lm)\s*\d+|cm|q)\b/i.test(rawNoVitaminD);
+  // Bare number potency ("Arnica 200") only counts when the name itself is
+  // a known remedy, so "Panadol 500" still goes to the allopathic lookup.
+  const hasBareNumber = /\b\d+\b/.test(raw);
   const hinted = HOMEOPATHIC_HINTS.some((h) => raw.toLowerCase().includes(h));
   const homeoUse = HOMEOPATHIC[norm];
-  if (homeoUse && (norm.includes(" ") || hasPotency || hinted || !AMBIGUOUS.has(norm))) {
+  if (homeoUse && (norm.includes(" ") || hasPotency || hasBareNumber || hinted || !AMBIGUOUS.has(norm))) {
     const groundedHomeo = await googleGroundedInfo(norm === "ignatia" ? "Ignatia Amara" : raw, "homeopathic");
+    const potency = potencyOf(rawNoVitaminD);
     const display = (norm === "ignatia" || norm === "ignatia amara")
-      ? "Ignatia Amara" + (raw.match(/\b\d+\s*(?:c|x|ch|lm)\b/i) ? " " + raw.match(/\b\d+\s*(?:c|x|ch|lm)\b/i)[0].toUpperCase() : "")
+      ? "Ignatia Amara" + (potency ? " " + potency : "")
       : raw.replace(/\s+/g, " ").trim().slice(0, 120);
     return Response.json({ result: {
       name: display, generic: "Homeopathic remedy", medicineType: "homeopathic",
