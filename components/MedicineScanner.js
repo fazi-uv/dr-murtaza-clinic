@@ -25,12 +25,15 @@ const LANGUAGES = [
   { code: "pa-IN", short: "pa", label: "ਪੰਜਾਬੀ (Punjabi)" },
   { code: "zh-CN", short: "zh", label: "中文 (Chinese)" },
 ];
+// Faraz 18 Dec: one-time soft English welcome when the scanner opens.
+const WELCOME_TEXT = "Welcome to Dr Murtaza Clinic Canada. This AI scanner will help you identify your medicine and learn about its uses and benefits. Choose your language, then upload a photo or take a photo to scan your medicine.";
+const WELCOME_KEY = "medicine-scanner-welcome-played-v1";
 const TEMPLATES = {
-  en: { intro: (n) => `This is ${n}.`, benefits: "Benefits and uses:", how: "When and how it is generally used:", side: "Possible side effects:", warnings: "Warnings:", disclaimer: "This is general information only, not medical advice. Confirm with Dr. Murtaza, your doctor, or a pharmacist before taking any medicine." },
-  ur: { intro: (n) => `یہ ${n} ہے۔`, benefits: "فوائد اور استعمال:", how: "عام طور پر کب اور کیسے استعمال ہوتی ہے:", side: "ممکنہ مضر اثرات:", warnings: "احتیاط:", disclaimer: "یہ صرف عمومی معلومات ہے، طبی مشورہ نہیں ہے۔ کوئی بھی دوا لینے سے پہلے ڈاکٹر مرتضیٰ، اپنے ڈاکٹر یا فارماسسٹ سے ضرور تصدیق کریں۔" },
-  hi: { intro: (n) => `यह ${n} है।`, benefits: "फायदे और उपयोग:", how: "आम तौर पर कब और कैसे इस्तेमाल होती है:", side: "संभव दुष्प्रभाव:", warnings: "चेतावनी:", disclaimer: "यह केवल सामान्य जानकारी है, चिकित्सा सलाह नहीं है। कोई भी दवा लेने से पहले डॉक्टर मुर्तज़ा, अपने डॉक्टर या फार्मासिस्ट से ज़रूर पुष्टि करें।" },
-  pa: { intro: (n) => `ਇਹ ${n} ਹੈ।`, benefits: "ਫਾਇਦੇ ਅਤੇ ਵਰਤੋਂ:", how: "ਆਮ ਤੌਰ 'ਤੇ ਕਦੋਂ ਅਤੇ ਕਿਵੇਂ ਵਰਤੀ ਜਾਂਦੀ ਹੈ:", side: "ਸੰਭਾਵੀ ਮਾੜੇ ਪ੍ਰਭਾਵ:", warnings: "ਚੇਤਾਵਨੀ:", disclaimer: "ਇਹ ਸਿਰਫ਼ ਆਮ ਜਾਣਕਾਰੀ ਹੈ, ਡਾਕਟਰੀ ਸਲਾਹ ਨਹੀਂ ਹੈ। ਕੋਈ ਵੀ ਦਵਾਈ ਲੈਣ ਤੋਂ ਪਹਿਲਾਂ ਡਾਕਟਰ ਮੁਰਤਜ਼ਾ, ਆਪਣੇ ਡਾਕਟਰ ਜਾਂ ਫਾਰਮਾਸਿਸਟ ਤੋਂ ਜ਼ਰੂਰ ਪੁਸ਼ਟੀ ਕਰੋ।" },
-  zh: { intro: (n) => `这是 ${n}。`, benefits: "功效和用途：", how: "一般何时以及如何使用：", side: "可能的副作用：", warnings: "警告：", disclaimer: "这只是一般信息，不是医疗建议。服用任何药物之前，请务必向穆尔塔扎医生、您的医生或药剂师确认。" },
+  en: { intro: (n) => `This is ${n}.`, benefits: "Benefits and uses:", how: "When and how it is generally used:", side: "Possible side effects:", warnings: "Warnings:", disclaimer: "This is general information only, not medical advice. Confirm with Dr. Murtaza, your doctor, or a pharmacist before taking any medicine.", consult: "Please consult Dr Murtaza about this medicine." },
+  ur: { intro: (n) => `یہ ${n} ہے۔`, benefits: "فوائد اور استعمال:", how: "عام طور پر کب اور کیسے استعمال ہوتی ہے:", side: "ممکنہ مضر اثرات:", warnings: "احتیاط:", disclaimer: "یہ صرف عمومی معلومات ہے، طبی مشورہ نہیں ہے۔ کوئی بھی دوا لینے سے پہلے ڈاکٹر مرتضیٰ، اپنے ڈاکٹر یا فارماسسٹ سے ضرور تصدیق کریں۔", consult: "براہ کرم اس دوا کے بارے میں ڈاکٹر مرتضیٰ سے مشورہ کریں۔" },
+  hi: { intro: (n) => `यह ${n} है।`, benefits: "फायदे और उपयोग:", how: "आम तौर पर कब और कैसे इस्तेमाल होती है:", side: "संभव दुष्प्रभाव:", warnings: "चेतावनी:", disclaimer: "यह केवल सामान्य जानकारी है, चिकित्सा सलाह नहीं है। कोई भी दवा लेने से पहले डॉक्टर मुर्तज़ा, अपने डॉक्टर या फार्मासिस्ट से ज़रूर पुष्टि करें।", consult: "कृपया इस दवा के बारे में डॉक्टर मुर्तज़ा से सलाह लें।" },
+  pa: { intro: (n) => `ਇਹ ${n} ਹੈ।`, benefits: "ਫਾਇਦੇ ਅਤੇ ਵਰਤੋਂ:", how: "ਆਮ ਤੌਰ 'ਤੇ ਕਦੋਂ ਅਤੇ ਕਿਵੇਂ ਵਰਤੀ ਜਾਂਦੀ ਹੈ:", side: "ਸੰਭਾਵੀ ਮਾੜੇ ਪ੍ਰਭਾਵ:", warnings: "ਚੇਤਾਵਨੀ:", disclaimer: "ਇਹ ਸਿਰਫ਼ ਆਮ ਜਾਣਕਾਰੀ ਹੈ, ਡਾਕਟਰੀ ਸਲਾਹ ਨਹੀਂ ਹੈ। ਕੋਈ ਵੀ ਦਵਾਈ ਲੈਣ ਤੋਂ ਪਹਿਲਾਂ ਡਾਕਟਰ ਮੁਰਤਜ਼ਾ, ਆਪਣੇ ਡਾਕਟਰ ਜਾਂ ਫਾਰਮਾਸਿਸਟ ਤੋਂ ਜ਼ਰੂਰ ਪੁਸ਼ਟੀ ਕਰੋ।", consult: "ਕਿਰਪਾ ਕਰਕੇ ਇਸ ਦਵਾਈ ਬਾਰੇ ਡਾਕਟਰ ਮੁਰਤਜ਼ਾ ਨਾਲ ਸਲਾਹ ਕਰੋ।" },
+  zh: { intro: (n) => `这是 ${n}。`, benefits: "功效和用途：", how: "一般何时以及如何使用：", side: "可能的副作用：", warnings: "警告：", disclaimer: "这只是一般信息，不是医疗建议。服用任何药物之前，请务必向穆尔塔扎医生、您的医生或药剂师确认。", consult: "请就这种药物咨询穆尔塔扎医生。" },
 };
 
 // Always build the spoken text from ALL sections (never a possibly
@@ -46,6 +49,7 @@ function resultSections(r) {
     `Possible side effects: ${r.sideEffects || "Side effects are not clear from this label. Ask your doctor or pharmacist what to watch for."}`,
     `Warnings: ${r.warnings || "Confirm with your doctor or pharmacist before taking any medicine."}`,
     r.disclaimer || "This is general information only, not medical advice. Confirm with Dr. Murtaza, your doctor, or a pharmacist before taking any medicine.",
+    "Please consult Dr Murtaza about this medicine.",
   ];
 }
 function resultVoice(r) { return resultSections(r).join(" "); }
@@ -221,9 +225,12 @@ async function browserTranslate(text, short) {
 // server when configured, else free browser translation, else localised
 // headings + disclaimer around the English label text.
 async function voiceTextInLanguage(result, lang, sectionsOverride) {
-  const sections = sectionsOverride || resultSections(result);
+  const allSections = sectionsOverride || resultSections(result);
+  const hasConsult = /consult Dr Murtaza/i.test(allSections[allSections.length - 1] || "");
+  const sections = hasConsult ? allSections.slice(0, -1) : allSections;
   const english = sections.join(" ");
-  if (!lang || lang.short === "en") return english;
+  if (!lang || lang.short === "en") return allSections.join(" ");
+  const consultLine = (TEMPLATES[lang.short] || TEMPLATES.en).consult;
   try {
     const res = await fetch("/api/medicine-translate", {
       method: "POST",
@@ -234,7 +241,7 @@ async function voiceTextInLanguage(result, lang, sectionsOverride) {
     // Accept only a plausibly complete translation (Chinese is naturally
     // shorter); a truncated one falls through to section-wise translation.
     const minRatio = lang.short === "zh" ? 0.18 : 0.4;
-    if (res.ok && data.configured && data.translated && data.translated.length >= english.length * minRatio) return data.translated;
+    if (res.ok && data.configured && data.translated && data.translated.length >= english.length * minRatio) return data.translated + " " + consultLine;
   } catch { /* fall through */ }
   // Translate section by section so every section is spoken. If one
   // section fails, speak its localised heading + the English body for
@@ -250,7 +257,7 @@ async function voiceTextInLanguage(result, lang, sectionsOverride) {
         : `${headings[i] || ""} ${section.replace(/^[^:]+:\s*/, "")}`.trim();
     }
   }));
-  return out.filter(Boolean).join(" ");
+  return out.filter(Boolean).join(" ") + " " + consultLine;
 }
 
 async function fileToResizedBase64(file) {
@@ -339,6 +346,8 @@ export default function MedicineScanner() {
   const [voiceNotice, setVoiceNotice] = useState("");
   const spokenCache = useRef({ key: "", text: "" });
   const audioRef = useRef(null);
+  const sectionRef = useRef(null);
+  const welcomeDoneRef = useRef(false);
   const playToken = useRef(0);
   const [playing, setPlaying] = useState(false);
   const lang = LANGUAGES.find((l) => l.code === langCode) || LANGUAGES[0];
@@ -379,7 +388,7 @@ export default function MedicineScanner() {
     setPlaying(false);
   }
   function cacheKeyFor(r, useLang, english) {
-    return "v4soft|" + useLang.code + "|" + (r.name || "") + "|" + english.length + "|" + english.slice(0, 80);
+    return "v5consult|" + useLang.code + "|" + (r.name || "") + "|" + english.length + "|" + english.slice(0, 80);
   }
   function cachedText(r, useLang, english) {
     const key = cacheKeyFor(r, useLang, english);
@@ -437,6 +446,7 @@ export default function MedicineScanner() {
     a.onended = () => { if (token === playToken.current) { q.idx += 1; playNext(token); } };
     const fail = () => {
       if (token !== playToken.current) return;
+      if (q.isWelcome && !q.started) { setPlaying(false); setVoiceNotice(""); return; } // autoplay blocked: first-tap fallback plays it once
       if (attempt < 1) { preloadedUrlRef.current = ""; setTimeout(() => playNext(token, attempt + 1), 250); return; }
       if (!q.started && q.idx === 0) {
         // Audio blocked/failed: soft speechSynthesis fallback, same tap.
@@ -466,7 +476,7 @@ export default function MedicineScanner() {
     const q = queueRef.current;
     q.token = token; q.idx = 0; q.short = useLang.short; q.langCode = useLang.code;
     q.started = false; q.waiting = false;
-    q.fullText = cached || english;
+    q.fullText = cached || english; q.isWelcome = false;
     if (messageOnly) {
       q.chunks = [firstChunk(r, useLang, "")]; q.pending = false;
     } else if (cached) {
@@ -505,6 +515,61 @@ export default function MedicineScanner() {
       preloadFirst(r, useLang);
     })();
   }
+
+
+  // One-time welcome voice (Faraz 18 Dec): try to play softly in English
+  // as soon as the scanner opens; if the browser blocks autoplay, play on
+  // the first tap/interaction inside the scanner. sessionStorage guard so
+  // it never repeats in the same visit/session (re-render, language
+  // change, scan result, in-page navigation).
+  function markWelcomeDone() {
+    welcomeDoneRef.current = true;
+    try { window.sessionStorage.setItem(WELCOME_KEY, "1"); } catch {}
+  }
+  function playWelcome() {
+    if (welcomeDoneRef.current) return;
+    try { if (window.sessionStorage.getItem(WELCOME_KEY)) { welcomeDoneRef.current = true; return; } } catch {}
+    playToken.current += 1;
+    const token = playToken.current;
+    const q = queueRef.current;
+    q.token = token; q.idx = 0; q.short = "en"; q.langCode = "en-US";
+    q.started = false; q.waiting = false; q.pending = false;
+    q.fullText = WELCOME_TEXT; q.isWelcome = true;
+    q.chunks = chunkText(WELCOME_TEXT);
+    setPlaying(true); setVoiceNotice("");
+    playNext(token);
+    // Only count it as played once sound actually starts; if autoplay is
+    // blocked, the armed first-tap handler below will play it once.
+    const check = setInterval(() => {
+      if (q.started && token === playToken.current) { markWelcomeDone(); clearInterval(check); }
+      else if (token !== playToken.current) clearInterval(check);
+    }, 200);
+    setTimeout(() => clearInterval(check), 8000);
+  }
+  useEffect(() => {
+    let played = false;
+    try { played = !!window.sessionStorage.getItem(WELCOME_KEY); } catch {}
+    if (played) { welcomeDoneRef.current = true; return; }
+    // Preload first chunk, then attempt autoplay on scanner entry.
+    try {
+      const a = getAudio();
+      const url = ttsUrl("en", chunkText(WELCOME_TEXT)[0]);
+      if (preloadedUrlRef.current !== url) { a.src = url; preloadedUrlRef.current = url; a.load(); }
+    } catch {}
+    const t = setTimeout(() => playWelcome(), 600);
+    // Autoplay fallback: first interaction inside the scanner plays it once.
+    const el = sectionRef.current;
+    const onFirstTap = () => {
+      if (!welcomeDoneRef.current && !queueRef.current.started) playWelcome();
+      cleanup();
+    };
+    const cleanup = () => {
+      if (el) { el.removeEventListener("pointerdown", onFirstTap); el.removeEventListener("keydown", onFirstTap); }
+    };
+    if (el) { el.addEventListener("pointerdown", onFirstTap); el.addEventListener("keydown", onFirstTap); }
+    return () => { clearTimeout(t); cleanup(); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function changeLanguage(code) {
     unlockSpeech();
@@ -668,7 +733,7 @@ export default function MedicineScanner() {
   }
 
   return (
-    <section style={box} aria-label="AI Medicine Scanner">
+    <section ref={sectionRef} style={box} aria-label="AI Medicine Scanner">
       <p style={{ marginTop: 0, fontSize: 17, lineHeight: 1.55 }}>
         {ui.intro}
       </p>
