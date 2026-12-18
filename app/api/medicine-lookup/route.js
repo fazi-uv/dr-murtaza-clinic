@@ -1,3 +1,5 @@
+import { googleGroundedInfo } from "../../../lib/googleGrounding";
+
 export const runtime = "nodejs";
 
 // General-information lookup by medicine name from openFDA drug labels
@@ -188,18 +190,20 @@ export async function GET(req) {
   const hinted = HOMEOPATHIC_HINTS.some((h) => raw.toLowerCase().includes(h));
   const homeoUse = HOMEOPATHIC[norm];
   if (homeoUse && (norm.includes(" ") || hasPotency || hinted || !AMBIGUOUS.has(norm))) {
+    const groundedHomeo = await googleGroundedInfo(norm === "ignatia" ? "Ignatia Amara" : raw, "homeopathic");
     const display = (norm === "ignatia" || norm === "ignatia amara")
       ? "Ignatia Amara" + (raw.match(/\b\d+\s*(?:c|x|ch|lm)\b/i) ? " " + raw.match(/\b\d+\s*(?:c|x|ch|lm)\b/i)[0].toUpperCase() : "")
       : raw.replace(/\s+/g, " ").trim().slice(0, 120);
     return Response.json({ result: {
       name: display, generic: "Homeopathic remedy", medicineType: "homeopathic",
-      benefits: homeoUse, generalUse: homeoUse,
+      benefits: groundedHomeo?.benefits || homeoUse, generalUse: groundedHomeo?.benefits || homeoUse,
       howUsed: "Homeopathic remedies are chosen for the individual person. Use only as directed by Dr. Murtaza or on the label; no personal dose is given here.",
-      sideEffects: "If symptoms worsen or do not improve, stop and consult Dr. Murtaza or your doctor.",
-      warnings: "Traditional homeopathic use only — this is not a proven cure claim. Consult Dr. Murtaza about this medicine.",
+      sideEffects: groundedHomeo?.sideEffects || "If symptoms worsen or do not improve, stop and consult Dr. Murtaza or your doctor.",
+      warnings: groundedHomeo?.warnings || "Traditional homeopathic use only — this is not a proven cure claim. Consult Dr. Murtaza about this medicine.",
+      sources: groundedHomeo?.sources || [],
       disclaimer: disclaimer0,
-      voiceText: `This is ${display}, a homeopathic remedy. ${homeoUse} Please consult Dr. Murtaza about this medicine.`,
-      source: "Traditional homeopathic reference — general information only",
+      voiceText: `This is ${display}, a homeopathic remedy. ${groundedHomeo?.benefits || homeoUse} Please consult Dr. Murtaza about this medicine.`,
+      source: groundedHomeo ? "Google Search verified (Gemini grounding) — general information only" : "Traditional homeopathic reference — general information only",
     }});
   }
   if (hasPotency || hinted || AMBIGUOUS.has(norm)) {
@@ -216,6 +220,20 @@ export async function GET(req) {
     }});
   }
 
+  const grounded = await googleGroundedInfo(raw, "");
+  if (grounded) {
+    const strip = (t) => String(t || "").replace(/\b\d+(\.\d+)?\s*(mg|mcg|g|ml|tablets?|capsules?|caplets?|drops?|puffs?)\b/gi, "the labelled amount");
+    return Response.json({ result: {
+      name: grounded.exactName, generic: name !== raw.toLowerCase() ? name : "",
+      benefits: grounded.benefits, generalUse: grounded.benefits,
+      howUsed: strip(grounded.howUsed) || "Use only as directed on the package label or by your doctor or pharmacist.",
+      sideEffects: grounded.sideEffects || "Ask your doctor or pharmacist what to watch for.",
+      warnings: grounded.warnings || "Confirm with your doctor or pharmacist before taking any medicine.",
+      disclaimer: disclaimer0, sources: grounded.sources,
+      voiceText: `This is ${grounded.exactName}. ${grounded.benefits} Please consult Dr. Murtaza about this medicine.`,
+      source: "Google Search verified (Gemini grounding) — general information only",
+    }});
+  }
   const candidates = [...new Set([name, raw.toLowerCase()])].filter(Boolean);
   try {
     let label = null;

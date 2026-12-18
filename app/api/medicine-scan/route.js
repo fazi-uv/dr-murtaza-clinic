@@ -1,3 +1,5 @@
+import { googleGroundedInfo } from "../../../lib/googleGrounding";
+
 export const runtime = "nodejs";
 
 // Complete image recognition for the Medicine Scanner using Gemini vision.
@@ -193,6 +195,18 @@ export async function POST(req) {
       language: langShort,
       source: "AI image recognition of your photo (Gemini) — general information only",
     };
+    // Google-verify the EXACT label name (Faraz 19 Dec 2026): grounded
+    // factual data replaces model memory when available; never a
+    // combination product merely containing this ingredient.
+    const grounded = await googleGroundedInfo(result.name, result.medicineType);
+    if (grounded) {
+      result.benefits = grounded.benefits; result.generalUse = grounded.benefits;
+      if (grounded.howUsed) result.howUsed = grounded.howUsed;
+      if (grounded.sideEffects) result.sideEffects = grounded.sideEffects;
+      if (grounded.warnings) result.warnings = grounded.warnings;
+      result.sources = grounded.sources;
+      result.source = "Label read from your photo, verified with Google Search (Gemini grounding) — general information only";
+    }
     result.voiceText = [result.description, result.benefits, result.howUsed, result.sideEffects, result.warnings].filter(Boolean).join(" ");
     return Response.json({ configured: true, result });
   } catch (e) {

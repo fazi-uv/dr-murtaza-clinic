@@ -903,6 +903,11 @@ export default function MedicineScanner() {
           {result.warnings && <p style={{ lineHeight: 1.6 }}><b>{ui.warnings}</b> {result.warnings}</p>}
           {result.disclaimer && <p style={{ lineHeight: 1.6, fontSize: 14 }}><b>{ui.disclaimer}</b> {result.disclaimer}</p>}
           {result.source && <p style={{ fontSize: 13, opacity: 0.75 }}>Source: {result.source}</p>}
+          {Array.isArray(result.sources) && result.sources.length > 0 && (
+            <p style={{ fontSize: 13, lineHeight: 1.6 }}>Sources: {result.sources.map((src, i) => (
+              <span key={src.url}>{i > 0 ? " · " : ""}<a href={src.url} target="_blank" rel="noreferrer" style={{ color: "var(--sky)" }}>{src.title}</a></span>
+            ))}</p>
+          )}
           {suggestionList(didYouMean, "Did you mean — yeh medicine search karna chah rahe hain?")}
           <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
             <button type="button" style={secondary} onClick={clearAll}>{ui.clear}</button>
