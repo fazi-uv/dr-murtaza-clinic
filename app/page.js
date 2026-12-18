@@ -90,7 +90,7 @@ function Slider({ items, interval, render, label }) {
           onClick={() => setI((v) => (v - 1 + items.length) % items.length)}><span aria-hidden="true">‹</span></button>
         {items.length > 20 ? (() => {
           // Reviews-style dots (Faraz 17 Dec 2026): brackets + dots in middle.
-          // Windowed to 9 dots so 63/106 slides never overflow; edge dots shrink.
+          // Windowed to 9 dots so 55/79 slides never overflow; edge dots shrink.
           const W = 9;
           const start = Math.max(0, Math.min(i - Math.floor(W / 2), items.length - W));
           return (
@@ -130,7 +130,7 @@ function LazyPhotoSlider({ load, interval, label, alt }) {
     // Progressive (Faraz 18 Dec 2026, phone images not loading): show the
     // first chunk of photos as soon as it arrives instead of waiting for
     // every megabyte of base64 chunks, then append the rest in order.
-    // Same selected images, same final count (Meetups 63 / Life 106).
+    // Same selected images, same final count (Meetups 55 / Life 79).
     const go = async () => {
       if (done) return; done = true;
       const parts = Array.isArray(load) ? load : [load];
@@ -182,17 +182,17 @@ function NatureHelpersSlider() {
     </div>
   );
 }
-// Faraz 17 Dec 2026: former separate Moments slider merged into Meetups
-// (14 gallery + 43 meetup-zip + 6 moments = 63 images, one slider;
-// slides 63-70, 72, 73 moved to Nature's everyday helpers).
+// Faraz 17 Dec 2026: former separate Moments slider merged into Meetups;
+// 19 Dec 2026 Faraz removed Meetups #35, #36 and #58-63 (the 6 moments),
+// leaving 14 gallery + 41 meetup-zip = 55 images, one slider.
 const loadGallery = [
   () => import("../lib/galleryImages").then((m) => m.galleryImages),
   () => import("../lib/meetupsImages").then((m) => m.meetupsImages),
   () => import("../lib/meetupsImages2").then((m) => m.meetupsImages2),
-  () => import("../lib/momentsImages").then((m) => m.momentsImages),
 ];
 // Faraz 17 Dec 2026: Dr Murtaza Life Moments — his selected edited images
-// from Zip A (31, #24 excluded), Zip B (26), Zip C (27) and Zip D (22) = 106 images.
+// from Zip A (31, #24 excluded), Zip B (26), Zip C (27) and Zip D (22) = 106 images;
+// 19 Dec 2026 Faraz removed 27 (2,3,9,16,22,25,29,32,33,34,37,38,49,51,53,54,55,56,57,70,72,73,76,80,82,84,105), leaving 79.
 const loadLifeMoments = [
   () => import("../lib/lifeMomentsA").then((m) => m.lifeMomentsA),
   () => import("../lib/lifeMomentsB").then((m) => m.lifeMomentsB),
