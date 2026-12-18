@@ -123,8 +123,12 @@ export async function POST(req) {
           "Be strict: partial, similar-sounding, or ambiguous names do NOT match. Never guess. No dose, diagnosis, prescription, or cure claim.",
         ].join(" ");
         const v = await recognise(verifyPrompt);
-        const norm = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
-        if (!v.exactName || v.nameMatches !== true || norm(v.exactName) !== norm(parsed.name)) {
+        const norm = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ")
+          .replace(/\b\d+\s*(c|x|ch|lm|mg|ml|g)\b/g, " ").replace(/\b(homeopathic|remedy|tablets?|globules|pellets|drops?)\b/g, " ")
+          .replace(/\s+/g, " ").trim();
+        const namesAgree = norm(v.exactName) && (norm(v.exactName) === norm(parsed.name) ||
+          norm(v.exactName).includes(norm(parsed.name)) || norm(parsed.name).includes(norm(v.exactName)));
+        if (!v.exactName || v.nameMatches !== true || !namesAgree) {
           parsed = { ...parsed, readable: false, name: "" };
         } else if (v.usesCorrect !== true) {
           if (v.correctedBenefits) parsed.benefits = v.correctedBenefits;
