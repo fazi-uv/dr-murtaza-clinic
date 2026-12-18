@@ -58,8 +58,8 @@ const HOMEOPATHIC = {
   "hypericum": "Traditionally used in homeopathy for nerve-rich area injuries and shooting pains.",
   "calendula": "Traditionally used in homeopathy for minor cuts, wounds and skin healing support.",
   "gelsemium": "Traditionally used in homeopathy for flu-like weakness, drowsiness and anticipatory anxiety.",
-  "ignatia": "Traditionally used in homeopathy for grief, emotional upset and sighing.",
-  "ignatia amara": "Traditionally used in homeopathy for grief, emotional upset and sighing.",
+  "ignatia": "Traditionally used in homeopathy for emotional distress, grief, stress and sighing.",
+  "ignatia amara": "Traditionally used in homeopathy for emotional distress, grief, stress and sighing.",
   "lycopodium": "Traditionally used in homeopathy for bloating and digestive weakness.",
   "sulphur": "Traditionally used in homeopathy for itchy skin conditions and burning sensations.",
   "silicea": "Traditionally used in homeopathy for slow-healing skin, brittle nails and splinters.",
@@ -188,7 +188,9 @@ export async function GET(req) {
   const hinted = HOMEOPATHIC_HINTS.some((h) => raw.toLowerCase().includes(h));
   const homeoUse = HOMEOPATHIC[norm];
   if (homeoUse && (norm.includes(" ") || hasPotency || hinted || !AMBIGUOUS.has(norm))) {
-    const display = raw.replace(/\s+/g, " ").trim().slice(0, 120);
+    const display = (norm === "ignatia" || norm === "ignatia amara")
+      ? "Ignatia Amara" + (raw.match(/\b\d+\s*(?:c|x|ch|lm)\b/i) ? " " + raw.match(/\b\d+\s*(?:c|x|ch|lm)\b/i)[0].toUpperCase() : "")
+      : raw.replace(/\s+/g, " ").trim().slice(0, 120);
     return Response.json({ result: {
       name: display, generic: "Homeopathic remedy", medicineType: "homeopathic",
       benefits: homeoUse, generalUse: homeoUse,
