@@ -921,3 +921,9 @@ img{max-width:100%}
   .gSliderDots .gDot.on::after{width:16px}
 }
 .galleryLoading{color:var(--muted);font-weight:700;font-size:15px}
+
+/* 19 Dec 2026 Faraz: doctor-getup photos fitted per section; slider photos enhanced look, full photo visible, no crop */
+.doctorSectionPhoto{margin:26px auto;max-width:760px;border-radius:28px;overflow:hidden;border:1px solid rgba(191,219,254,.45);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.doctorSectionPhoto img{width:100%;height:auto;display:block;object-fit:cover;aspect-ratio:4/3;object-position:center 28%}
+.galleryCard img{filter:saturate(1.06) contrast(1.04) brightness(1.02);border-radius:18px}
+.ui2Portrait img{object-position:center 22%}

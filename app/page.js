@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { doctorPortrait, doctorConsultation, doctorDiabetes } from "../lib/doctorPhotos";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 const BookingForm = dynamic(() => import("../components/BookingForm"), { ssr: false });
@@ -239,7 +240,7 @@ export default function Home() {
               <circle cx="100" cy="100" r="62" fill="none" stroke="rgba(147,197,253,.45)" strokeDasharray="3 6" />
               <text><textPath href="#orbitCircle" textLength="458" lengthAdjust="spacingAndGlyphs">DR MURTAZA CLINIC CANADA • CARE HEAL INSPIRE •</textPath></text>
             </svg>
-            <img src="/_next/image?url=%2Fdr-murtaza-portrait.jpg&w=256&q=70" alt="" width="256" height="256" loading="eager" fetchPriority="high" decoding="async" />
+            <img src={doctorPortrait} alt="" width="256" height="256" loading="eager" fetchPriority="high" decoding="async" />
           </div>
           <div className="ui2Name"><strong>Dr Murtaza</strong><small>CLINIC · CANADA</small></div>
           <h1 className="ui2Headline">Care that starts<br />with <em>Love.</em></h1>
@@ -342,6 +343,7 @@ export default function Home() {
             <h2 className="sectionTitle diabetesTitle">Diabetes care,<br />every minute <em>counts.</em></h2>
             <p className="sectionLede diabetesLede">Living with diabetes needs steady, personal support. At Dr Murtaza Clinic Canada we take time to understand your history, your routine and your goals, and build a homeopathic care plan alongside your regular medical care.</p>
           </div>
+          <figure className="doctorSectionPhoto"><img src={doctorDiabetes} alt="Dr Murtaza in doctor coat checking blood sugar" loading="lazy" /></figure>
           <div className="diabetesPosterText">
             <span className="diabetesPosterEyebrow">Specialist Clinic of Diabetes</span>
             <p className="diabetesPosterBig">In Diabetes…</p>
@@ -372,6 +374,7 @@ export default function Home() {
         <span className="eyebrowNavy">Our inspiration</span>
         <h2 className="sectionTitle">The Hoffman <em>tradition</em></h2>
         <p className="sectionLede">Dr Murtaza Clinic Canada follows the classical homeopathic tradition associated with Hoffman — careful case-taking, one remedy chosen for the whole person, and honest follow-up. The clinic&apos;s full Hoffman profile will be shared here once confirmed by Dr. Murtaza.</p>
+        <figure className="doctorSectionPhoto"><img src={doctorConsultation} alt="Dr Murtaza in doctor coat listening to a patient" loading="lazy" /></figure>
         <div className="hoffmanGrid">
           {["Listen first, prescribe second.", "Treat the person, not only the symptom.", "Gentle remedies, honest follow-up."].map((q, idx) => (
             <blockquote className={`quoteCard reveal ${idx % 2 ? "fromRight" : "fromLeft"}`} key={q} style={{ transitionDelay: `${idx * 90}ms` }}>
