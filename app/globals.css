@@ -927,3 +927,9 @@ img{max-width:100%}
 .doctorSectionPhoto img{width:100%;height:auto;display:block;object-fit:cover;aspect-ratio:4/3;object-position:center 28%}
 .galleryCard img{filter:saturate(1.06) contrast(1.04) brightness(1.02);border-radius:18px}
 .ui2Portrait img{object-position:center 22%}
+
+/* 22 Dec 2026 Faraz: premium Three.js navy background, scroll par ghoomta hai */
+.threeBg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:radial-gradient(900px 620px at 85% -5%,rgba(47,111,208,.30),transparent 60%),radial-gradient(820px 620px at -10% 32%,rgba(59,130,214,.16),transparent 60%),linear-gradient(180deg,#0a1729,#081222 60%,#0a1729)}
+.threeBg canvas{display:block;width:100%;height:100%}
+.site{position:relative;z-index:1;background:radial-gradient(900px 600px at 85% -5%,rgba(47,111,208,.16),transparent 60%),linear-gradient(180deg,rgba(10,23,41,.42),rgba(8,18,34,.55) 60%,rgba(10,23,41,.42))}
+.phone{position:relative;z-index:1;background:radial-gradient(800px 520px at 90% -5%,rgba(47,111,208,.18),transparent 60%),linear-gradient(180deg,rgba(12,29,54,.45),rgba(8,18,34,.58))}
