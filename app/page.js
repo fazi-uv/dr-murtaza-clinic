@@ -203,11 +203,6 @@ const loadLifeMoments = [
 
 export default function Home() {
   const [formOpen, setFormOpen] = useState(false);
-  // Half-hide dock (Faraz 22 Dec 2026): buttons sit half-hidden on the
-  // right edge (icon + half label visible); first tap slides them fully
-  // out, next tap does the real action.
-  const [dockOpen, setDockOpen] = useState(false);
-  const guardDock = (e) => { if (!dockOpen) { e.preventDefault(); setDockOpen(true); } };
   useReveal();
   // Self-hosted cut intro clip (Faraz 15 Dec 00:11 PKT: ye clip upload
   // karo). It ENDS at the full Dr Murtaza name — no Singh/studio segment
@@ -421,21 +416,20 @@ export default function Home() {
         </div>
       </footer>
 
-      <div className={`floatActions${dockOpen ? " dockOpen" : ""}`} data-floating-actions="call-booking-and-scan-half-hide-dock">
-        <button className="floatDockToggle" type="button" aria-expanded={dockOpen} aria-label={dockOpen ? "Hide call, booking and scan buttons" : "Show call, booking and scan buttons"} onClick={() => setDockOpen((v) => !v)}>{dockOpen ? "›" : "‹"}</button>
-        <a className="floatBtn floatCall" href="tel:+17788855548" onClick={guardDock} aria-label={`Call the clinic ${clinic.phone}`}>
+      <div className="floatActions" data-floating-actions="call-booking-and-scan">
+        <a className="floatBtn floatCall" href="tel:+17788855548" aria-label={`Call the clinic ${clinic.phone}`}>
           <span className="floatIcon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6.6 10.8a15.9 15.9 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1Z"/></svg>
           </span>
           <span>Call<span className="floatExtra"> {clinic.phone}</span></span>
         </a>
-        <button className="floatBtn floatBook" type="button" onClick={(e) => { if (!dockOpen) { guardDock(e); } else { setFormOpen(true); } }} aria-label="Book Consultation">
+        <button className="floatBtn floatBook" type="button" onClick={() => setFormOpen(true)} aria-label="Book Consultation">
           <span className="floatIcon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
           </span>
           <span>Book<span className="floatExtra"> Consultation</span></span>
         </button>
-        <a className="floatBtn floatScan" href="/product?scan=1" onClick={guardDock} aria-label="Scan Medicine — open camera">
+        <a className="floatBtn floatScan" href="/product?scan=1" aria-label="Scan Medicine — open camera">
           <span className="floatIcon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="14" r="3.5"/></svg>
           </span>
