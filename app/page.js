@@ -416,7 +416,7 @@ export default function Home() {
         </div>
       </footer>
 
-      <div className="floatActions" data-floating-actions="call-and-booking">
+      <div className="floatActions" data-floating-actions="call-booking-and-scan">
         <a className="floatBtn floatCall" href="tel:+17788855548" aria-label={`Call the clinic ${clinic.phone}`}>
           <span className="floatIcon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6.6 10.8a15.9 15.9 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1Z"/></svg>
@@ -429,6 +429,12 @@ export default function Home() {
           </span>
           <span>Book<span className="floatExtra"> Consultation</span></span>
         </button>
+        <a className="floatBtn floatScan" href="/product?scan=1" aria-label="Scan Medicine — open camera">
+          <span className="floatIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="14" r="3.5"/></svg>
+          </span>
+          <span>Scan Medicine</span>
+        </a>
       </div>
 
       <BottomNav />

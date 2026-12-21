@@ -355,6 +355,7 @@ export default function MedicineScanner() {
   const welcomeInFlightRef = useRef(false);
   const sectionRef = useRef(null);
   const welcomeDoneRef = useRef(false);
+  const autoScanDoneRef = useRef(false);
   const playToken = useRef(0);
   const [playing, setPlaying] = useState(false);
   const lang = LANGUAGES.find((l) => l.code === langCode) || LANGUAGES[0];
@@ -637,6 +638,23 @@ export default function MedicineScanner() {
     return () => { document.body.style.overflow = prev; window.removeEventListener("keydown", onKey); };
   }, [cameraOn]);
   useEffect(() => () => { stopCamera(); if (audioRef.current) { try { audioRef.current.pause(); } catch {} } if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }, []);
+
+  // Homepage floating "Scan Medicine" button (Faraz 22 Dec 2026) links to
+  // /product?scan=1 — open the full-screen camera immediately on arrival.
+  // Capturing a photo then flows into analyse() / scanner result as usual.
+  useEffect(() => {
+    if (autoScanDoneRef.current) return;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("scan") !== "1") return;
+      autoScanDoneRef.current = true;
+      params.delete("scan");
+      const qs = params.toString();
+      window.history.replaceState(null, "", window.location.pathname + (qs ? "?" + qs : "") + window.location.hash);
+      startCamera();
+    } catch { /* ignore */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function startCamera() {
     unlockSpeech();
