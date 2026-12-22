@@ -5,7 +5,7 @@ import IntroSound from "../components/IntroSound";
 import ThreeBackground from "../components/ThreeBackground";
 export const viewport={width:"device-width",initialScale:1,viewportFit:"cover"};
 export const metadata = {
-  metadataBase: new URL("https://dr-murtaza-clinic.vercel.app"),
+  metadataBase: new URL("https://drmurtaza.ca"),
   title: "Dr Murtaza Clinic Canada | White Rock, BC",
   description: "Dr Murtaza Clinic Canada, 15388 24 Ave, White Rock, BC. Book a 30-minute homeopathic consultation, in-person or online. Care, Heal, Inspire.",
   alternates: { canonical: "/" },
@@ -15,14 +15,14 @@ export const metadata = {
     siteName: "Dr Murtaza Clinic Canada",
     title: "Dr Murtaza Clinic Canada | White Rock, BC",
     description: "Book a 30-minute homeopathic consultation with Dr Murtaza, in-person in White Rock, BC or online. Booking form first, completed on WhatsApp.",
-    url: "https://dr-murtaza-clinic.vercel.app/",
-    images: [{ url: "/clinic.jpg", alt: "Dr Murtaza Clinic Canada, White Rock, BC" }],
+    url: "https://drmurtaza.ca/",
+    images: [{ url: "/og-banner.jpg", width: 1200, height: 630, alt: "Dr Murtaza Clinic Canada, White Rock, BC" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Dr Murtaza Clinic Canada | White Rock, BC",
     description: "Book a 30-minute homeopathic consultation, in-person in White Rock, BC or online.",
-    images: ["/clinic.jpg"],
+    images: ["/og-banner.jpg"],
   },
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg", apple: "/favicon.svg" },
 };
@@ -31,11 +31,11 @@ const clinicSchema = {
   "@graph": [
     {
       "@type": "MedicalClinic",
-      "@id": "https://dr-murtaza-clinic.vercel.app/#clinic",
+      "@id": "https://drmurtaza.ca/#clinic",
       name: "Dr Murtaza Clinic Canada",
-      url: "https://dr-murtaza-clinic.vercel.app/",
+      url: "https://drmurtaza.ca/",
       telephone: "+1-778-885-5548",
-      image: "https://dr-murtaza-clinic.vercel.app/clinic.jpg",
+      image: "https://drmurtaza.ca/og-banner.jpg",
       address: {
         "@type": "PostalAddress",
         streetAddress: "15388 24 Ave",
@@ -54,10 +54,10 @@ const clinicSchema = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://dr-murtaza-clinic.vercel.app/#website",
-      url: "https://dr-murtaza-clinic.vercel.app/",
+      "@id": "https://drmurtaza.ca/#website",
+      url: "https://drmurtaza.ca/",
       name: "Dr Murtaza Clinic Canada",
-      publisher: { "@id": "https://dr-murtaza-clinic.vercel.app/#clinic" },
+      publisher: { "@id": "https://drmurtaza.ca/#clinic" },
       inLanguage: "en",
     },
   ],
