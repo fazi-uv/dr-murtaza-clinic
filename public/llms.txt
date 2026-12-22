@@ -1,0 +1,62 @@
+# Dr Murtaza Clinic Canada
+
+> Dr Murtaza Clinic Canada is a homeopathic clinic in White Rock, BC, Canada, led by Dr Murtaza. Consultations are 30 minutes, in-person at the clinic or online. Booking starts with a form on the website and is completed on WhatsApp.
+
+## About
+
+- Name: Dr Murtaza Clinic Canada
+- Doctor: Dr Murtaza
+- Address: 15388 24 Ave, White Rock, BC V4A 2J2, Canada
+- Phone / WhatsApp: +1 778-885-5548
+- Website: https://dr-murtaza-clinic.vercel.app/
+- Facebook: https://www.facebook.com/DrMurtazaIqbal/
+- YouTube: https://www.youtube.com/c/drmurtaza
+
+## Hours (as listed on the website)
+
+- Sunday to Thursday: 11:00 am – 6:00 pm
+- Friday: Closed
+- Saturday: 11:00 am – 6:00 pm
+- Online consultations: 9:00 am – 5:00 pm daily
+
+## How booking works
+
+- Open Book Consultation on the website and fill the form first: patient details, problem, preferred date and consultation type (in-person or online).
+- Review the details, then Confirm — WhatsApp opens with the booking details prefilled.
+- The patient presses Send on WhatsApp to send the booking to the clinic at +1 778-885-5548.
+- Booking is intake only. No diagnosis or medical advice is given online. In an emergency, call 911.
+
+## Services and pages
+
+- Home: https://dr-murtaza-clinic.vercel.app/ — clinic introduction, patient reviews, gallery and clinic details.
+- Book a Consultation: https://dr-murtaza-clinic.vercel.app/booking — 30-minute homeopathic consultation, in-person in White Rock, BC or online.
+- AI Medicine Scanner: https://dr-murtaza-clinic.vercel.app/product — take a photo of a medicine label and hear a simple general explanation. General information only, not medical advice.
+- Patient Reviews: https://dr-murtaza-clinic.vercel.app/reviews — patient reviews for the clinic.
+
+## Reviews
+
+- Google rating: 4.6 out of 5 from 442 Google reviews.
+- Individual experiences vary — no treatment outcome is guaranteed.
+
+## Important notes
+
+- This website does not provide medical advice or diagnosis.
+- No treatment can guarantee reversal or cure of any condition, including diabetes. Never stop or change prescribed medication without your doctor's advice.
+- For emergencies, call 911.
+
+## Frequently asked questions
+
+### Where is Dr Murtaza Clinic Canada?
+15388 24 Ave, White Rock, BC V4A 2J2, Canada.
+
+### How do I book a consultation?
+Fill the Book Consultation form on the website, review it, then Confirm — WhatsApp opens with your details prefilled and you press Send. You can also call or WhatsApp +1 778-885-5548.
+
+### Are online consultations available?
+Yes. Online consultations are listed on the website as 9:00 am – 5:00 pm daily, and in-person consultations at the White Rock clinic.
+
+### How long is a consultation?
+30 minutes.
+
+### Does the medicine scanner give medical advice?
+No. The scanner gives simple general information about a medicine label only. It is not medical advice or diagnosis — always ask the clinic what is right for you.
