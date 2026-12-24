@@ -230,6 +230,9 @@ export default function Home() {
 
         <header className="siteHeader">
           <Logo />
+          <nav className="mainNav" aria-label="Main">
+            <Link href="/blog">Blog</Link>
+          </nav>
         </header>
 
         <div className="ui2BandSpacer" aria-hidden="true" />
@@ -426,6 +429,9 @@ export default function Home() {
 
       <footer className="siteFoot">
         <Logo />
+        <nav className="mainNav" aria-label="Footer">
+          <Link href="/blog">Blog</Link>
+        </nav>
         <div className="footMeta">
           <span>{clinic.address}</span>
           <span>{clinic.phone} · drmurtaza.ca</span>
