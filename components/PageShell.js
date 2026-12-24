@@ -19,7 +19,7 @@ export default function PageShell({ eyebrow, title, accent, lede, children }) {
       {children}
       <footer className="foot glassSoft">
         <div><b>Dr Murtaza Clinic Canada</b><br />15388 24 Ave, White Rock, BC</div>
-        <div className="r">{clinic.phone}<br />drmurtaza.ca</div>
+        <div className="r">{clinic.phone}<br />drmurtaza.ca<br /><Link href="/blog">Blog</Link></div>
       </footer>
       <BottomNav />
     </main>

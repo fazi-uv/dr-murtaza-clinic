@@ -942,3 +942,19 @@ img{max-width:100%}
 .faqItem{background:var(--glass-soft,rgba(255,255,255,.06));border:1px solid var(--stroke);border-radius:22px;padding:20px 22px}
 .faqItem h3{margin:0 0 8px;font-size:19px;color:#fff}
 .faqItem p{margin:0;font-size:16px;line-height:1.65;color:var(--muted)}
+
+/* Blog (SEO/AEO/GEO) */
+.blogList{display:grid;gap:14px}
+.blogCard{background:var(--glass-soft,rgba(255,255,255,.06));border:1px solid var(--stroke);border-radius:22px;padding:20px 22px}
+.blogCard h2{margin:0 0 8px;font-size:24px;line-height:1.2}
+.blogCard h2 a{color:#fff;text-decoration:none}
+.blogCard p{margin:0 0 12px;font-size:16px;line-height:1.65;color:var(--muted)}
+.blogRead{font-weight:800;color:var(--sky,#93c5fd);text-decoration:none}
+.blogArticle h2{font-size:28px;line-height:1.15;margin:26px 0 10px}
+.blogArticle h2:first-child{margin-top:0}
+.blogArticle p,.blogArticle li{font-size:16.5px;line-height:1.75;color:var(--muted)}
+.blogArticle ol,.blogArticle ul{margin:0 0 14px;padding-left:22px}
+.blogArticle a{color:var(--sky,#93c5fd);font-weight:700}
+.blogNote{margin-top:20px;font-size:15.5px;line-height:1.7;color:var(--muted)}
+.blogNote a{color:var(--sky,#93c5fd);font-weight:800}
+.foot a{color:inherit;font-weight:800}
