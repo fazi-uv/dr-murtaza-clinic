@@ -240,11 +240,11 @@ export default function Home() {
               <circle cx="100" cy="100" r="62" fill="none" stroke="rgba(147,197,253,.45)" strokeDasharray="3 6" />
               <text><textPath href="#orbitCircle" textLength="458" lengthAdjust="spacingAndGlyphs">DR MURTAZA CLINIC CANADA • CARE HEAL INSPIRE •</textPath></text>
             </svg>
-            <img src={doctorPortrait} alt="Dr Murtaza, Dr Murtaza Clinic Canada" width="256" height="256" loading="eager" fetchPriority="high" decoding="async" />
+            <img src={doctorPortrait} alt="Dr Murtaza, homeopathic doctor in Canada at Dr Murtaza Clinic Canada" width="256" height="256" loading="eager" fetchPriority="high" decoding="async" />
           </div>
           <div className="ui2Name"><strong>Dr Murtaza</strong><small>CLINIC · CANADA</small></div>
           <h1 className="ui2Headline">Care that starts<br />with <em>Love.</em></h1>
-          <p className="ui2Lede">A full conversation about your health, your history and your life — before any remedy is chosen.</p>
+          <p className="ui2Lede">A full conversation about your health, your history and your life — before any remedy is chosen at our homeopathy clinic in Canada.</p>
           <div className="ui2Stats">
             <div><b>30 min</b><span>CONSULTATION</span></div>
             <div><b>9am – 5pm</b><span>ONLINE DAILY</span></div>
@@ -292,7 +292,7 @@ export default function Home() {
               <span>Watch Dr. Murtaza health talks on YouTube</span><i>✦</i>
               <span>Call +1 778-885-5548</span><i>✦</i>
               <span>Online and in-clinic consultations</span><i>✦</i>
-              <span>Simple, personal care in White Rock, BC</span><i>✦</i>
+              <span>Simple, personal care at our clinic in Canada</span><i>✦</i>
             </div>
           ))}
         </div>
@@ -310,7 +310,7 @@ export default function Home() {
         <h2 className="sectionTitle meetupsTitle">Dr Murtaza <em>Meetups</em></h2>
         <p className="sectionLede">Moments from the clinic, talks and community events. Swipe to see more.</p>
         <div className="galleryWrap">
-          <LazyPhotoSlider load={loadGallery} interval={3000} label="Clinic gallery photos" alt="Dr Murtaza Clinic Canada gallery photo" />
+          <LazyPhotoSlider load={loadGallery} interval={3000} label="Clinic gallery photos" alt="Dr Murtaza Clinic Canada, homeopathy clinic in White Rock, BC gallery photo" />
         </div>
       </section>
 
@@ -391,13 +391,15 @@ export default function Home() {
         <h2 className="sectionTitle">Frequently asked <em>questions</em></h2>
         <div className="faqList">
             <div className="faqItem"><h3>Where is Dr Murtaza Clinic Canada?</h3><p>15388 24 Ave, White Rock, BC V4A 2J2, Canada.</p></div>
+            <div className="faqItem"><h3>Are you a homeopathy clinic in Canada?</h3><p>Yes. Dr Murtaza Clinic Canada is a homeopathy clinic in White Rock, British Columbia, Canada. You can visit the clinic in person or book an online consultation.</p></div>
+            <div className="faqItem"><h3>I am looking for a homeopathic doctor near me. Where are you?</h3><p>Our clinic is at 15388 24 Ave, White Rock, BC, Canada. If you are not near White Rock, you can book an online consultation.</p></div>
             <div className="faqItem"><h3>How do I book a consultation?</h3><p>Fill the Book Consultation form on the website, review it, then Confirm — WhatsApp opens with your details prefilled and you press Send. You can also call or WhatsApp +1 778-885-5548.</p></div>
             <div className="faqItem"><h3>Are online consultations available?</h3><p>Yes. Online consultations are listed on the website as 9:00 am – 5:00 pm daily, and in-person consultations at the White Rock clinic.</p></div>
             <div className="faqItem"><h3>What are the clinic hours?</h3><p>Sunday to Thursday and Saturday, 11:00 am – 6:00 pm. Friday is closed.</p></div>
             <div className="faqItem"><h3>How long is a consultation?</h3><p>30 minutes.</p></div>
             <div className="faqItem"><h3>Does the medicine scanner give medical advice?</h3><p>No. The scanner gives simple general information about a medicine label only. It is not medical advice or diagnosis — always ask the clinic what is right for you.</p></div>
         </div>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Where is Dr Murtaza Clinic Canada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"15388 24 Ave, White Rock, BC V4A 2J2, Canada.\"}}, {\"@type\": \"Question\", \"name\": \"How do I book a consultation?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fill the Book Consultation form on the website, review it, then Confirm \\u2014 WhatsApp opens with your details prefilled and you press Send. You can also call or WhatsApp +1 778-885-5548.\"}}, {\"@type\": \"Question\", \"name\": \"Are online consultations available?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Online consultations are listed on the website as 9:00 am \\u2013 5:00 pm daily, and in-person consultations at the White Rock clinic.\"}}, {\"@type\": \"Question\", \"name\": \"What are the clinic hours?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sunday to Thursday and Saturday, 11:00 am \\u2013 6:00 pm. Friday is closed.\"}}, {\"@type\": \"Question\", \"name\": \"How long is a consultation?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"30 minutes.\"}}, {\"@type\": \"Question\", \"name\": \"Does the medicine scanner give medical advice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The scanner gives simple general information about a medicine label only. It is not medical advice or diagnosis \\u2014 always ask the clinic what is right for you.\"}}]}" }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Where is Dr Murtaza Clinic Canada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"15388 24 Ave, White Rock, BC V4A 2J2, Canada.\"}}, {\"@type\": \"Question\", \"name\": \"Are you a homeopathy clinic in Canada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Dr Murtaza Clinic Canada is a homeopathy clinic in White Rock, British Columbia, Canada. You can visit the clinic in person or book an online consultation.\"}}, {\"@type\": \"Question\", \"name\": \"I am looking for a homeopathic doctor near me. Where are you?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Our clinic is at 15388 24 Ave, White Rock, BC, Canada. If you are not near White Rock, you can book an online consultation.\"}}, {\"@type\": \"Question\", \"name\": \"How do I book a consultation?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fill the Book Consultation form on the website, review it, then Confirm \\u2014 WhatsApp opens with your details prefilled and you press Send. You can also call or WhatsApp +1 778-885-5548.\"}}, {\"@type\": \"Question\", \"name\": \"Are online consultations available?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Online consultations are listed on the website as 9:00 am \\u2013 5:00 pm daily, and in-person consultations at the White Rock clinic.\"}}, {\"@type\": \"Question\", \"name\": \"What are the clinic hours?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sunday to Thursday and Saturday, 11:00 am \\u2013 6:00 pm. Friday is closed.\"}}, {\"@type\": \"Question\", \"name\": \"How long is a consultation?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"30 minutes.\"}}, {\"@type\": \"Question\", \"name\": \"Does the medicine scanner give medical advice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The scanner gives simple general information about a medicine label only. It is not medical advice or diagnosis \\u2014 always ask the clinic what is right for you.\"}}]}" }} />
       </section>
 
       <section className="section reveal fromLeft" id="contact">

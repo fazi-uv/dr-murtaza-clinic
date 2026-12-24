@@ -1,11 +1,13 @@
 # Dr Murtaza Clinic Canada
 
-> Dr Murtaza Clinic Canada is a homeopathic clinic in White Rock, BC, Canada, led by Dr Murtaza. Consultations are 30 minutes, in-person at the clinic or online. Booking starts with a form on the website and is completed on WhatsApp.
+> Dr Murtaza Clinic Canada is a homeopathy clinic in Canada, in White Rock, BC, led by Dr Murtaza, a homeopathic doctor in Canada. People looking for a clinic in Canada, a homeopathic doctor near me in White Rock, or homeopathy in British Columbia can visit in person or book online. Consultations are 30 minutes, in-person at the clinic or online. Booking starts with a form on the website and is completed on WhatsApp.
 
 ## About
 
 - Name: Dr Murtaza Clinic Canada
-- Doctor: Dr Murtaza
+- Type: Homeopathy clinic in Canada (White Rock, British Columbia)
+- Doctor: Dr Murtaza, homeopathic doctor in Canada
+- Area served: White Rock and British Columbia in person; online consultations in Canada
 - Address: 15388 24 Ave, White Rock, BC V4A 2J2, Canada
 - Phone / WhatsApp: +1 778-885-5548
 - Website: https://drmurtaza.ca/
@@ -29,9 +31,9 @@
 ## Services and pages
 
 - Home: https://drmurtaza.ca/ — clinic introduction, patient reviews, gallery and clinic details.
-- Book a Consultation: https://drmurtaza.ca/booking — 30-minute homeopathic consultation, in-person in White Rock, BC or online.
+- Book a Consultation: https://drmurtaza.ca/booking — book a homeopathic doctor in Canada for a 30-minute consultation, in-person at the homeopathy clinic in White Rock, BC or online.
 - AI Medicine Scanner: https://drmurtaza.ca/product — take a photo of a medicine label and hear a simple general explanation. General information only, not medical advice.
-- Patient Reviews: https://drmurtaza.ca/reviews — patient reviews for the clinic.
+- Patient Reviews: https://drmurtaza.ca/reviews — patient reviews for this homeopathy clinic in Canada.
 
 ## Reviews
 
@@ -48,6 +50,12 @@
 
 ### Where is Dr Murtaza Clinic Canada?
 15388 24 Ave, White Rock, BC V4A 2J2, Canada.
+
+### Are you a homeopathy clinic in Canada?
+Yes. Dr Murtaza Clinic Canada is a homeopathy clinic in White Rock, British Columbia, Canada. You can visit the clinic in person or book an online consultation.
+
+### I am looking for a homeopathic doctor near me. Where are you?
+Our clinic is at 15388 24 Ave, White Rock, BC, Canada. If you are not near White Rock, you can book an online consultation.
 
 ### How do I book a consultation?
 Fill the Book Consultation form on the website, review it, then Confirm — WhatsApp opens with your details prefilled and you press Send. You can also call or WhatsApp +1 778-885-5548.
