@@ -5,6 +5,9 @@ import GoogleReviews from "../../components/GoogleReviews";
 export const metadata = {
   title: "Patient Reviews | Dr Murtaza Clinic Canada",
   description: "Patient reviews for Dr Murtaza Clinic Canada, White Rock, BC. Share your experience — approved reviews are published here.",
+  alternates: { canonical: "/reviews" },
+  openGraph: { type: "website", siteName: "Dr Murtaza Clinic Canada", title: "Patient Reviews | Dr Murtaza Clinic Canada", description: "Patient reviews for Dr Murtaza Clinic Canada, White Rock, BC. Share your experience — approved reviews are published here.", url: "https://drmurtaza.ca/reviews", images: [{ url: "/og-banner.jpg", width: 1200, height: 630, alt: "Dr Murtaza Clinic Canada, White Rock, BC" }] },
+  twitter: { card: "summary_large_image", title: "Patient Reviews | Dr Murtaza Clinic Canada", description: "Patient reviews for Dr Murtaza Clinic Canada, White Rock, BC. Share your experience — approved reviews are published here.", images: ["/og-banner.jpg"] },
 };
 
 export default function ReviewsPage() {

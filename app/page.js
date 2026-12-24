@@ -240,7 +240,7 @@ export default function Home() {
               <circle cx="100" cy="100" r="62" fill="none" stroke="rgba(147,197,253,.45)" strokeDasharray="3 6" />
               <text><textPath href="#orbitCircle" textLength="458" lengthAdjust="spacingAndGlyphs">DR MURTAZA CLINIC CANADA • CARE HEAL INSPIRE •</textPath></text>
             </svg>
-            <img src={doctorPortrait} alt="" width="256" height="256" loading="eager" fetchPriority="high" decoding="async" />
+            <img src={doctorPortrait} alt="Dr Murtaza, Dr Murtaza Clinic Canada" width="256" height="256" loading="eager" fetchPriority="high" decoding="async" />
           </div>
           <div className="ui2Name"><strong>Dr Murtaza</strong><small>CLINIC · CANADA</small></div>
           <h1 className="ui2Headline">Care that starts<br />with <em>Love.</em></h1>
@@ -386,6 +386,20 @@ export default function Home() {
 
 
 
+      <section className="section reveal fromRight" id="faq">
+        <span className="eyebrowNavy">Questions</span>
+        <h2 className="sectionTitle">Frequently asked <em>questions</em></h2>
+        <div className="faqList">
+            <div className="faqItem"><h3>Where is Dr Murtaza Clinic Canada?</h3><p>15388 24 Ave, White Rock, BC V4A 2J2, Canada.</p></div>
+            <div className="faqItem"><h3>How do I book a consultation?</h3><p>Fill the Book Consultation form on the website, review it, then Confirm — WhatsApp opens with your details prefilled and you press Send. You can also call or WhatsApp +1 778-885-5548.</p></div>
+            <div className="faqItem"><h3>Are online consultations available?</h3><p>Yes. Online consultations are listed on the website as 9:00 am – 5:00 pm daily, and in-person consultations at the White Rock clinic.</p></div>
+            <div className="faqItem"><h3>What are the clinic hours?</h3><p>Sunday to Thursday and Saturday, 11:00 am – 6:00 pm. Friday is closed.</p></div>
+            <div className="faqItem"><h3>How long is a consultation?</h3><p>30 minutes.</p></div>
+            <div className="faqItem"><h3>Does the medicine scanner give medical advice?</h3><p>No. The scanner gives simple general information about a medicine label only. It is not medical advice or diagnosis — always ask the clinic what is right for you.</p></div>
+        </div>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: "{\"@context\": \"https://schema.org\", \"@type\": \"FAQPage\", \"mainEntity\": [{\"@type\": \"Question\", \"name\": \"Where is Dr Murtaza Clinic Canada?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"15388 24 Ave, White Rock, BC V4A 2J2, Canada.\"}}, {\"@type\": \"Question\", \"name\": \"How do I book a consultation?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Fill the Book Consultation form on the website, review it, then Confirm \\u2014 WhatsApp opens with your details prefilled and you press Send. You can also call or WhatsApp +1 778-885-5548.\"}}, {\"@type\": \"Question\", \"name\": \"Are online consultations available?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Yes. Online consultations are listed on the website as 9:00 am \\u2013 5:00 pm daily, and in-person consultations at the White Rock clinic.\"}}, {\"@type\": \"Question\", \"name\": \"What are the clinic hours?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"Sunday to Thursday and Saturday, 11:00 am \\u2013 6:00 pm. Friday is closed.\"}}, {\"@type\": \"Question\", \"name\": \"How long is a consultation?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"30 minutes.\"}}, {\"@type\": \"Question\", \"name\": \"Does the medicine scanner give medical advice?\", \"acceptedAnswer\": {\"@type\": \"Answer\", \"text\": \"No. The scanner gives simple general information about a medicine label only. It is not medical advice or diagnosis \\u2014 always ask the clinic what is right for you.\"}}]}" }} />
+      </section>
+
       <section className="section reveal fromLeft" id="contact">
         <div className="contactGlass">
           <span className="eyebrowNavy">Visit or call</span>
@@ -398,7 +412,7 @@ export default function Home() {
               <div key={h.days}><dt>{h.days}</dt><dd>{h.time}</dd></div>
             ))}
             <div><dt>Phone</dt><dd><a href={clinic.phoneHref}>{clinic.phone}</a></dd></div>
-            <div><dt>Website</dt><dd><a href="https://chclinic.ca">chclinic.ca</a></dd></div>
+            <div><dt>Website</dt><dd><a href="https://drmurtaza.ca">drmurtaza.ca</a></dd></div>
           </dl>
           <div className="heroBtns">
             <button className="btnBlue" type="button" onClick={() => setFormOpen(true)}>Book Consultation →</button>
@@ -412,7 +426,7 @@ export default function Home() {
         <Logo />
         <div className="footMeta">
           <span>{clinic.address}</span>
-          <span>{clinic.phone} · chclinic.ca</span>
+          <span>{clinic.phone} · drmurtaza.ca</span>
         </div>
       </footer>
 

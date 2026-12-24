@@ -18,4 +18,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://dr-murtaza-clinic.vercel.app/sitemap.xml
+Sitemap: https://drmurtaza.ca/sitemap.xml

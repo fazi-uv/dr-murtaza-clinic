@@ -47,10 +47,27 @@ const clinicSchema = {
       openingHoursSpecification: [
         { "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday","Monday","Tuesday","Wednesday","Thursday","Saturday"], opens: "11:00", closes: "18:00" },
       ],
+      geo: { "@type": "GeoCoordinates", latitude: 49.04542, longitude: -122.7964 },
       sameAs: [
         "https://www.facebook.com/DrMurtazaIqbal/",
         "https://www.youtube.com/c/drmurtaza",
       ],
+    },
+    {
+      "@type": "Physician",
+      "@id": "https://drmurtaza.ca/#doctor",
+      name: "Dr Murtaza",
+      url: "https://drmurtaza.ca/",
+      telephone: "+1-778-885-5548",
+      worksFor: { "@id": "https://drmurtaza.ca/#clinic" },
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "15388 24 Ave",
+        addressLocality: "White Rock",
+        addressRegion: "BC",
+        postalCode: "V4A 2J2",
+        addressCountry: "CA",
+      },
     },
     {
       "@type": "WebSite",
