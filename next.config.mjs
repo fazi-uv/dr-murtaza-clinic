@@ -2,6 +2,16 @@
 const nextConfig = {
   compress: true,
   images: { formats: ["image/webp"], minimumCacheTTL: 31536000 },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "dr-murtaza-clinic.vercel.app" }],
+        destination: "https://drmurtaza.ca/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [{ source: "/favicon.ico", destination: "/favicon.svg" }];
   },
