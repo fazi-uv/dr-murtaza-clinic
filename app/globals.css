@@ -958,3 +958,32 @@ img{max-width:100%}
 .blogNote{margin-top:20px;font-size:15.5px;line-height:1.7;color:var(--muted)}
 .blogNote a{color:var(--sky,#93c5fd);font-weight:800}
 .foot a{color:inherit;font-weight:800}
+
+/* Header menu + call (25 Dec 2026, Faraz): three lines one corner, Call other corner */
+.headerIconBtn{flex:0 0 auto;width:48px;height:48px;border-radius:16px;border:1px solid rgba(147,197,253,.35);background:rgba(16,38,68,.62);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.headerMenuBtn{flex-direction:column;gap:5px;padding:0}
+.headerMenuBtn span{display:block;width:20px;height:2px;border-radius:2px;background:#fff}
+.headerCallBtn{width:auto;padding:0 14px;gap:7px;font:800 13px Manrope,system-ui,sans-serif}
+.siteHeader{display:grid;grid-template-columns:48px 1fr auto;align-items:center;gap:12px}
+.siteHeader .logo{justify-self:center}
+.topbar{justify-content:space-between}
+.topbar .headerIconBtn{position:relative;z-index:2}
+.menuOverlay{position:fixed;inset:0;z-index:200;background:rgba(4,12,24,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.menuDrawer{position:absolute;top:calc(10px + env(safe-area-inset-top));left:12px;width:min(320px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border-radius:24px;padding:14px;background:linear-gradient(165deg,rgba(23,52,92,.97),rgba(10,25,47,.97));border:1px solid rgba(147,197,253,.35);box-shadow:0 24px 60px rgba(0,0,0,.45);color:#fff}
+.menuDrawerHead{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 12px}
+.menuDrawerHead b{font-size:18px;letter-spacing:-.01em}
+.menuCloseBtn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(147,197,253,.35);background:rgba(255,255,255,.07);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.menuLink{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 14px;border-radius:16px;color:#eaf2ff;text-decoration:none;font-weight:800;font-size:16px}
+.menuLink:hover,.menuLink:active{background:rgba(59,130,214,.22)}
+.menuLink span{color:var(--sky,#93c5fd);font-size:22px;line-height:1}
+.menuCallLink{display:flex;align-items:center;justify-content:center;min-height:50px;margin-top:10px;border-radius:16px;background:linear-gradient(145deg,#3b82d6,#2563b8);color:#fff;text-decoration:none;font-weight:800;font-size:15px}
+@media(max-width:640px){
+  .siteHeader{flex-direction:row;text-align:left;gap:10px}
+  .siteHeader .logo{flex-direction:column;align-items:center;gap:5px;margin:0}
+  .siteHeader .logo svg{width:38px;height:38px}
+  .siteHeader .logoText{align-items:center;text-align:center}
+  .siteHeader .logoText b{font-size:20px;white-space:nowrap}
+  .headerCallBtn{padding:0 11px}
+  .headerCallBtn span{display:none}
+  .headerCallBtn{width:48px;padding:0}
+}

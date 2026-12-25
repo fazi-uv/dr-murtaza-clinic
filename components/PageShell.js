@@ -2,14 +2,15 @@ import Link from "next/link";
 import BottomNav from "./BottomNav";
 import { clinic } from "../lib/clinic";
 import Logo from "./Logo";
+import HeaderMenu, { CallButton } from "./HeaderMenu";
 
 export default function PageShell({ eyebrow, title, accent, lede, children }) {
   return (
     <main className="phone">
       <header className="topbar glass">
-        <Link className="backBtn" href="/" aria-label="Back to home">←</Link>
+        <HeaderMenu />
         <Logo />
-        <Link className="bookBtn" href="/booking">Book</Link>
+        <CallButton />
       </header>
       <section className="hero glass pageHero">
         <span className="eyebrow glassSoft">{eyebrow}</span>
