@@ -7,7 +7,6 @@ const BookingForm = dynamic(() => import("../components/BookingForm"), { ssr: fa
 import GoogleReviews from "../components/GoogleReviews";
 import BottomNav from "../components/BottomNav";
 import Logo from "../components/Logo";
-import HeaderMenu, { CallButton } from "../components/HeaderMenu";
 import { clinic } from "../lib/clinic";
 import { remedyImages } from "../lib/remedyImages";
 import { INTRO_POSTER } from "../lib/introPoster";
@@ -212,11 +211,6 @@ export default function Home() {
   // after first tap (hero soft-medium, below hero slightly lower).
   return (
     <main className="site">
-      <header className="siteHeader">
-        <HeaderMenu />
-        <Logo />
-        <CallButton />
-      </header>
       <section className="heroStage" id="home">
         <div className="heroVideo" aria-hidden="true">
           <video
@@ -233,6 +227,13 @@ export default function Home() {
           />
         </div>
         <div className="heroShade" aria-hidden="true" />
+
+        <header className="siteHeader">
+          <Logo />
+          <nav className="mainNav" aria-label="Main">
+            <Link href="/blog">Blog</Link>
+          </nav>
+        </header>
 
         <div className="ui2BandSpacer" aria-hidden="true" />
         <div className="ui2GlassCard">
