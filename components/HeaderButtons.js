@@ -7,7 +7,7 @@ import Link from "next/link";
 // Header itself stays transparent; no sticky, no background bar.
 const LINKS = [
   ["Home", "/"],
-  ["Product / Scan Medicine", "/product"],
+  ["Scan Medicine", "/product"],
   ["Reviews", "/reviews"],
   ["Booking", "/booking"],
   ["Blog", "/blog"],

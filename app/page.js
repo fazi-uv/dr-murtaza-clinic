@@ -232,9 +232,6 @@ export default function Home() {
         <header className="siteHeader">
           <HeaderButtons />
           <Logo />
-          <nav className="mainNav" aria-label="Main">
-            <Link href="/blog">Blog</Link>
-          </nav>
         </header>
 
         <div className="ui2BandSpacer" aria-hidden="true" />
