@@ -987,3 +987,8 @@ img{max-width:100%}
   .headerCallBtn span{display:none}
   .headerCallBtn{width:48px;padding:0}
 }
+
+/* Sticky header (25 Dec 2026, Faraz): menu + centred logo + Call stay at top */
+.siteHeader{position:sticky;top:0;z-index:90;max-width:none;margin:0;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;background:linear-gradient(180deg,rgba(10,25,47,.92),rgba(10,25,47,.82));border-bottom:1px solid rgba(147,197,253,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.phone>.topbar{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:90;background:linear-gradient(180deg,rgba(16,38,68,.92),rgba(10,25,47,.88));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html{scroll-padding-top:110px}

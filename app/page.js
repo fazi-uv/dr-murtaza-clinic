@@ -212,6 +212,11 @@ export default function Home() {
   // after first tap (hero soft-medium, below hero slightly lower).
   return (
     <main className="site">
+      <header className="siteHeader">
+        <HeaderMenu />
+        <Logo />
+        <CallButton />
+      </header>
       <section className="heroStage" id="home">
         <div className="heroVideo" aria-hidden="true">
           <video
@@ -228,12 +233,6 @@ export default function Home() {
           />
         </div>
         <div className="heroShade" aria-hidden="true" />
-
-        <header className="siteHeader">
-          <HeaderMenu />
-          <Logo />
-          <CallButton />
-        </header>
 
         <div className="ui2BandSpacer" aria-hidden="true" />
         <div className="ui2GlassCard">
