@@ -972,3 +972,18 @@ img{max-width:100%}
 .hdrDrawer a{color:#fff;text-decoration:none;font-size:17px;font-weight:700;padding:13px 6px;border-bottom:1px solid rgba(147,197,253,.14)}
 .hdrDrawer .hdrDrawerCall{color:var(--sky);border-bottom:0;margin-top:8px}
 .hdrDrawerClose{align-self:flex-end;width:40px;height:40px;border:0;background:transparent;color:#fff;font-size:30px;line-height:1;cursor:pointer;padding:0}
+
+/* Hamburger fix + half-screen luxury glass menu (Faraz 25 Dec 2026).
+   Root cause: header stacking context was z-index:5, below the hero glass
+   card (z6), bottom bar (70) and floating buttons (80), so the opened
+   drawer rendered behind them and looked like the tap did nothing.
+   Header visuals unchanged: transparent, not sticky, centred name as-is. */
+.siteHeader{z-index:120}
+.hdrCornerBtn{z-index:130;pointer-events:auto;touch-action:manipulation;width:48px;height:48px}
+.hdrDrawerWrap{z-index:300}
+.hdrDrawerShade{background:rgba(3,10,22,.45);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.hdrDrawer{width:min(360px,54vw);min-width:228px;padding:calc(20px + env(safe-area-inset-top)) 22px 28px;background:linear-gradient(160deg,rgba(38,76,128,.55),rgba(10,28,54,.72) 55%,rgba(7,20,40,.82));backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);border-right:1px solid rgba(170,214,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset -1px 0 0 rgba(125,211,252,.18),30px 0 70px rgba(0,0,0,.55);border-radius:0 26px 26px 0;animation:hdrDrawerIn .32s cubic-bezier(.22,1,.36,1)}
+@keyframes hdrDrawerIn{from{transform:translateX(-105%)}to{transform:none}}
+.hdrDrawer a{font-size:18px;padding:15px 8px;border-bottom:1px solid rgba(170,214,255,.18);text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.hdrDrawer .hdrDrawerCall{margin-top:14px;padding:14px 16px;border:1px solid rgba(125,211,252,.45);border-radius:999px;background:linear-gradient(145deg,rgba(56,130,200,.45),rgba(18,52,96,.55));text-align:center}
+@media(prefers-reduced-motion:reduce){.hdrDrawer{animation:none}}
