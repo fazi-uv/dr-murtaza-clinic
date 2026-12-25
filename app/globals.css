@@ -958,3 +958,17 @@ img{max-width:100%}
 .blogNote{margin-top:20px;font-size:15.5px;line-height:1.7;color:var(--muted)}
 .blogNote a{color:var(--sky,#93c5fd);font-weight:800}
 .foot a{color:inherit;font-weight:800}
+
+/* Corner hamburger + phone buttons only (Faraz 25 Dec 2026).
+   Absolute inside the existing transparent header: logo/name does not move,
+   no header background, no sticky. */
+.hdrCornerBtn{position:absolute;top:calc(22px + env(safe-area-inset-top));z-index:6;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:#fff;cursor:pointer;text-decoration:none;filter:drop-shadow(0 1px 4px rgba(0,0,0,.55));-webkit-tap-highlight-color:transparent}
+.hdrMenuBtn{left:14px}
+.hdrCallBtn{right:14px}
+@media(min-width:901px){.hdrMenuBtn{left:28px}.hdrCallBtn{right:28px}}
+.hdrDrawerWrap{position:fixed;inset:0;z-index:200}
+.hdrDrawerShade{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:rgba(4,12,24,.55);cursor:pointer}
+.hdrDrawer{position:absolute;top:0;left:0;height:100%;width:min(300px,84vw);display:flex;flex-direction:column;gap:4px;padding:calc(18px + env(safe-area-inset-top)) 20px 24px;background:rgba(8,26,50,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-right:1px solid rgba(147,197,253,.25);box-shadow:24px 0 60px rgba(0,0,0,.45)}
+.hdrDrawer a{color:#fff;text-decoration:none;font-size:17px;font-weight:700;padding:13px 6px;border-bottom:1px solid rgba(147,197,253,.14)}
+.hdrDrawer .hdrDrawerCall{color:var(--sky);border-bottom:0;margin-top:8px}
+.hdrDrawerClose{align-self:flex-end;width:40px;height:40px;border:0;background:transparent;color:#fff;font-size:30px;line-height:1;cursor:pointer;padding:0}

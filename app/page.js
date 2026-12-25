@@ -7,6 +7,7 @@ const BookingForm = dynamic(() => import("../components/BookingForm"), { ssr: fa
 import GoogleReviews from "../components/GoogleReviews";
 import BottomNav from "../components/BottomNav";
 import Logo from "../components/Logo";
+import HeaderButtons from "../components/HeaderButtons";
 import { clinic } from "../lib/clinic";
 import { remedyImages } from "../lib/remedyImages";
 import { INTRO_POSTER } from "../lib/introPoster";
@@ -229,6 +230,7 @@ export default function Home() {
         <div className="heroShade" aria-hidden="true" />
 
         <header className="siteHeader">
+          <HeaderButtons />
           <Logo />
           <nav className="mainNav" aria-label="Main">
             <Link href="/blog">Blog</Link>
